@@ -905,6 +905,294 @@
     }
     .xp-table-mini th:first-child, .xp-table-mini td:first-child { text-align: left; }
     .xp-table-mini th { color: var(--text-muted); font-weight: 700; }
+
+    /* =========================================
+       今日のノルマ達成チェックカード（超低ハードル継続UI）
+       ========================================= */
+    .norma-card {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 15px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+      transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .norma-card.cleared {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.20), rgba(52, 211, 153, 0.08) 55%, var(--bg-surface));
+      border-color: var(--emerald);
+      box-shadow: 0 6px 24px rgba(16, 185, 129, 0.18);
+    }
+    .norma-card.perfect {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(251, 191, 36, 0.14) 55%, var(--bg-surface));
+      border-color: var(--gold);
+      box-shadow: 0 6px 26px rgba(251, 191, 36, 0.20);
+    }
+    .norma-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .norma-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 800;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+    }
+    .norma-card.cleared .norma-status-pill {
+      background: var(--emerald-strong);
+      border-color: var(--emerald-strong);
+      color: #031a12;
+    }
+    [data-theme="light"] .norma-card.cleared .norma-status-pill { color: #ffffff; }
+    .norma-card.perfect .norma-status-pill {
+      background: linear-gradient(135deg, var(--emerald-strong), var(--gold-strong));
+      border-color: var(--gold);
+      color: #0f172a;
+    }
+    .norma-checks {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    @media (max-width: 640px) {
+      .norma-checks { grid-template-columns: 1fr; }
+    }
+    .norma-check-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      font-size: 12px;
+    }
+    .norma-check-item.done {
+      border-color: var(--emerald-border);
+      background: var(--emerald-bg);
+    }
+    .norma-check-mark {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 900;
+      flex-shrink: 0;
+      color: transparent;
+    }
+    .norma-check-item.done .norma-check-mark {
+      background: var(--emerald-strong);
+      border-color: var(--emerald-strong);
+      color: #ffffff;
+    }
+
+    /* 1タップ記録クイックボタン＆前回メニュー複製バー */
+    .quick-tap-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      margin-top: 8px;
+    }
+    .quick-tap-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      min-height: 30px;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      transition: transform 0.08s ease, background 0.14s ease, border-color 0.14s ease;
+    }
+    .quick-tap-btn:active { transform: scale(0.95); }
+    .quick-tap-btn.emerald {
+      background: var(--emerald-bg);
+      border-color: var(--emerald-border);
+      color: var(--emerald);
+    }
+    .quick-tap-btn.emerald:hover { background: rgba(52, 211, 153, 0.25); }
+    .quick-tap-btn.rose {
+      background: var(--rose-bg);
+      border-color: var(--rose-border);
+      color: var(--rose);
+    }
+    .quick-tap-btn.rose:hover { background: rgba(251, 113, 133, 0.25); }
+    .quick-tap-btn.cyan {
+      background: var(--cyan-bg);
+      border-color: var(--cyan-border);
+      color: var(--cyan);
+    }
+    .quick-tap-btn.cyan:hover { background: rgba(34, 211, 238, 0.25); }
+
+    .clone-menu-bar {
+      padding: 11px 13px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.09), var(--bg-elevated));
+      border: 1px solid var(--cyan-border);
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* =========================================
+       GitHub風「草（継続ヒートマップ）」
+       ========================================= */
+    .grass-scroll {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 4px;
+    }
+    .grass-wrap {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 100%;
+    }
+    .grass-months-row {
+      display: flex;
+      padding-left: 26px;
+      gap: 4px;
+      font-size: 10.5px;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+    .grass-month-slot {
+      width: 15px;
+      flex-shrink: 0;
+      white-space: nowrap;
+      overflow: visible;
+    }
+    .grass-body {
+      display: flex;
+      gap: 4px;
+      align-items: flex-start;
+    }
+    .grass-dow-col {
+      display: grid;
+      grid-template-rows: repeat(7, 15px);
+      gap: 4px;
+      width: 22px;
+      flex-shrink: 0;
+      font-size: 9.5px;
+      color: var(--text-muted);
+      font-weight: 700;
+      align-items: center;
+    }
+    .grass-weeks {
+      display: flex;
+      gap: 4px;
+    }
+    .grass-week-col {
+      display: grid;
+      grid-template-rows: repeat(7, 15px);
+      gap: 4px;
+    }
+    .grass-cell {
+      width: 15px;
+      height: 15px;
+      border-radius: 3.5px;
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      background: var(--bg-subtle);
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.1s ease, outline 0.1s ease;
+    }
+    .grass-cell:hover {
+      transform: scale(1.22);
+      outline: 1.5px solid var(--text-primary);
+      z-index: 3;
+    }
+    .grass-cell.future {
+      opacity: 0.22;
+      pointer-events: none;
+    }
+    .grass-cell.is-today {
+      outline: 1.5px solid var(--gold);
+    }
+
+    /* 草の色階調（総合=GitHubエメラルド / 筋トレ=シアン / 読書=エメラルド / 映像=ローズ） */
+    .grass-all .lv-1 { background: rgba(16, 185, 129, 0.30); border-color: rgba(16, 185, 129, 0.38); }
+    .grass-all .lv-2 { background: rgba(16, 185, 129, 0.56); border-color: rgba(16, 185, 129, 0.65); }
+    .grass-all .lv-3 { background: rgba(52, 211, 153, 0.84); border-color: rgba(52, 211, 153, 0.92); }
+    .grass-all .lv-4 { background: #fbbf24; border-color: #f59e0b; box-shadow: 0 0 6px rgba(251, 191, 36, 0.45); }
+
+    .grass-workout .lv-1 { background: rgba(34, 211, 238, 0.28); border-color: rgba(34, 211, 238, 0.38); }
+    .grass-workout .lv-2 { background: rgba(34, 211, 238, 0.54); border-color: rgba(34, 211, 238, 0.65); }
+    .grass-workout .lv-3 { background: rgba(6, 182, 212, 0.82); border-color: rgba(34, 211, 238, 0.9); }
+    .grass-workout .lv-4 { background: #22d3ee; border-color: #67e8f9; }
+
+    .grass-reading .lv-1 { background: rgba(52, 211, 153, 0.28); border-color: rgba(52, 211, 153, 0.38); }
+    .grass-reading .lv-2 { background: rgba(52, 211, 153, 0.54); border-color: rgba(52, 211, 153, 0.65); }
+    .grass-reading .lv-3 { background: rgba(16, 185, 129, 0.84); border-color: rgba(52, 211, 153, 0.92); }
+    .grass-reading .lv-4 { background: #34d399; border-color: #6ee7b7; }
+
+    .grass-media .lv-1 { background: rgba(251, 113, 133, 0.28); border-color: rgba(251, 113, 133, 0.38); }
+    .grass-media .lv-2 { background: rgba(251, 113, 133, 0.54); border-color: rgba(251, 113, 133, 0.65); }
+    .grass-media .lv-3 { background: rgba(244, 63, 94, 0.82); border-color: rgba(251, 113, 133, 0.92); }
+    .grass-media .lv-4 { background: #fb7185; border-color: #fda4af; }
+
+    .grass-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+    }
+    .grass-legend {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .grass-legend-sq {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      display: inline-block;
+    }
+
+    .toast-undo-btn {
+      margin-left: 6px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--gold-border);
+      background: var(--gold-bg);
+      color: var(--gold);
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .toast-undo-btn:hover { background: rgba(251, 191, 36, 0.28); }
   </style>
 </head>
 <body>
@@ -1016,6 +1304,9 @@
           </div>
 
           <div class="section-stack">
+            <!-- 今日のノルマ達成チェックカード（超低ハードル継続UI） -->
+            <div class="norma-card" id="home-daily-norma"></div>
+
             <!-- 総合レベル＆3科目XPサマリーバナー -->
             <div class="level-banner" id="home-level-banner"></div>
 
@@ -1068,6 +1359,24 @@
                 </div>
                 <div class="cal-grid" id="mini-calendar"></div>
               </div>
+            </div>
+
+            <!-- GitHub風「草（継続ヒートマップ）」過去16週間 -->
+            <div class="card" id="home-grass-card">
+              <div class="card-header" style="margin-bottom:10px;">
+                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+                  <h2 class="card-title">🟩 継続ヒートマップ（過去16週間）</h2>
+                  <span style="font-size:11.5px;color:var(--text-muted);">白い穴を空けずに毎日を埋めていこう</span>
+                </div>
+                <div class="chip-group" id="grass-filter-chips">
+                  <button class="chip active" data-grass="all" onclick="setHeatmapFilter('all')">総合</button>
+                  <button class="chip" data-grass="workout" onclick="setHeatmapFilter('workout')">筋トレ</button>
+                  <button class="chip" data-grass="reading" onclick="setHeatmapFilter('reading')">読書</button>
+                  <button class="chip" data-grass="media" onclick="setHeatmapFilter('media')">映像</button>
+                </div>
+              </div>
+              <div class="grass-scroll" id="grass-heatmap-container"></div>
+              <div class="grass-footer" id="grass-heatmap-footer"></div>
             </div>
 
             <!-- 1日ごとの管理テーブル -->
@@ -1160,6 +1469,9 @@
                   <h2 class="card-title" id="workout-form-title">🏋️ クイック記録フォーム</h2>
                   <button class="btn btn-sm btn-ghost" id="workout-cancel-edit-btn" style="display:none;" onclick="cancelWorkoutEdit()">編集をキャンセル</button>
                 </div>
+
+                <!-- 前回メニュー丸ごと複製バー（部位別・直近セッション1タップ複製） -->
+                <div class="clone-menu-bar" id="workout-clone-menu-bar" style="display:none;"></div>
 
                 <div class="chip-group" id="workout-part-filter" style="margin-bottom:12px;"></div>
 
@@ -2366,6 +2678,7 @@
       homeFilter: 'all',
       homeSort: 'desc',
       showAllDays: false,
+      heatmapFilter: 'all',
 
       workoutPartFilter: 'すべて',
       editingWorkoutId: null,
@@ -2493,18 +2806,38 @@
       showToast(state.timerSound ? 'タイマー終了音をONにしました' : 'タイマー終了音をOFFにしました', 'info');
     }
 
-    function showToast(message, type = 'info', duration = 3500) {
+    function showToast(message, type = 'info', duration = 3500, undoFn = null) {
       const container = document.getElementById('toast-container');
       const el = document.createElement('div');
       el.className = `toast ${type}`;
-      el.textContent = message;
-      container.appendChild(el);
-      setTimeout(() => {
+      const span = document.createElement('span');
+      span.textContent = message;
+      el.appendChild(span);
+
+      let dismissed = false;
+      const dismiss = () => {
+        if (dismissed) return;
+        dismissed = true;
         el.style.opacity = '0';
         el.style.transform = 'translateX(16px)';
         el.style.transition = 'all 0.2s ease';
         setTimeout(() => el.remove(), 220);
-      }, duration);
+      };
+
+      if (typeof undoFn === 'function') {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'toast-undo-btn';
+        btn.textContent = '↩ 取り消す';
+        btn.addEventListener('click', () => {
+          dismiss();
+          undoFn();
+        });
+        el.appendChild(btn);
+      }
+
+      container.appendChild(el);
+      setTimeout(dismiss, undoFn ? Math.max(duration, 5500) : duration);
     }
 
     function switchTab(tabName) {
@@ -2556,12 +2889,12 @@
        ========================================================================= */
     const MAX_LEVEL = 100;
 
-    // 1科目あたりの累計XPテーブル（統計データ校正・レベルが上がるごとに必要XPが単調増加）
-    // 目安: Lv.10=1,313 / Lv.30=9,236 / Lv.50=25,448 / Lv.70=52,621 / Lv.100=126,945 XP
+    // 1科目あたりの累計XPテーブル（デイリー初回ボーナス重視・統計校正・レベルが上がるごとに必要XPが単調増加）
+    // 目安: Lv.10=1,457 / Lv.30=10,509 / Lv.50=29,358 / Lv.70=61,320 / Lv.100=149,413 XP
     const SUBJECT_XP_TABLE = (() => {
       const cum = [0, 0];
       for (let lv = 1; lv < MAX_LEVEL; lv++) {
-        const step = Math.round(70 + 14.5 * lv + 0.105 * (lv * lv) + 0.031 * Math.pow(Math.max(0, lv - 42), 2.52));
+        const step = Math.round(75 + 16.5 * lv + 0.135 * (lv * lv) + 0.036 * Math.pow(Math.max(0, lv - 42), 2.52));
         cum.push(cum[lv] + step);
       }
       return cum;
@@ -2767,12 +3100,12 @@
 
       const workoutDays = workoutDatesSet.size;
       const uniqueExercisesCount = Object.keys(exerciseStats).length;
-      // 統計校正: 週3回×半年(Novice)≈Lv.33〜35 / 2年(Intermediate)≈Lv.57〜60 / 5年(Advanced)≈Lv.85 / 8年(Elite)≈Lv.100
-      const volumeXP = Math.round(totalVolume * 0.002);
-      const dayXP = workoutDays * 30;
-      const sessionXP = state.workouts.length * 6;
-      const firstExXP = uniqueExercisesCount * 90;
-      const prBonusXP = weightPRCount * 180 + rmPRCount * 110;
+      // 「毎日開いた日」重視校正: デイリー初回ボーナス +100 XP/日（量XPは控えめにして3科目均衡を実現）
+      const dayXP = workoutDays * 100;
+      const volumeXP = Math.round(totalVolume * 0.001);
+      const sessionXP = state.workouts.length * 5;
+      const firstExXP = uniqueExercisesCount * 80;
+      const prBonusXP = weightPRCount * 160 + rmPRCount * 100;
 
       // BIG3 重量マイルストーンボーナス＆個別重量レベル
       let big3MilestoneXP = 0;
@@ -2851,21 +3184,28 @@
         };
       }).sort((a, b) => b.level - a.level || b.sessions - a.sessions);
 
-      /* -------- 2. 読書 XP ＆ 書籍数・ページ数・カテゴリー別レベル（文化庁統計ベース） -------- */
+      /* -------- 2. 読書 XP ＆ 書籍数・ページ数・カテゴリー別レベル（デイリー初回ボーナス重視＋文化庁統計ベース） -------- */
       const loggedPagesByBook = {};
+      const readingDatesSet = new Set();
+      const readingDatesByGenre = {};
       let orphanReadPages = 0;
       let readingNoteCount = 0;
       const notesByGenre = {};
 
       state.readingLogs.forEach(r => {
+        if (r.date) readingDatesSet.add(r.date);
         const p = Number(r.pages) || 0;
         const b = getBookById(r.bookId);
+        const gName = b ? (b.genre || 'その他') : 'その他';
+        if (r.date) {
+          if (!readingDatesByGenre[gName]) readingDatesByGenre[gName] = new Set();
+          readingDatesByGenre[gName].add(r.date);
+        }
         if (b) {
           loggedPagesByBook[b.id] = (loggedPagesByBook[b.id] || 0) + p;
           if ((r.note || '').trim()) {
             readingNoteCount++;
-            const g = b.genre || 'その他';
-            notesByGenre[g] = (notesByGenre[g] || 0) + 1;
+            notesByGenre[gName] = (notesByGenre[gName] || 0) + 1;
           }
         } else {
           orphanReadPages += p;
@@ -2882,7 +3222,7 @@
       const genreMap = {};
       const ensureReadGenre = (g) => {
         const key = g || 'その他';
-        if (!genreMap[key]) genreMap[key] = { genre: key, pages: 0, booksCount: 0, finishedCount: 0, noteCount: 0 };
+        if (!genreMap[key]) genreMap[key] = { genre: key, pages: 0, booksCount: 0, finishedCount: 0, noteCount: 0, days: 0 };
         return genreMap[key];
       };
       if (orphanReadPages > 0) ensureReadGenre('その他').pages += orphanReadPages;
@@ -2891,7 +3231,15 @@
         const effPages = Math.max(loggedPagesByBook[b.id] || 0, Number(b.currentPages) || 0);
         totalReadPages += effPages;
         const isFin = b.status === 'finished';
-        if (isFin) finishedBooksCount++;
+        if (isFin) {
+          finishedBooksCount++;
+          if (b.finishedDate) {
+            readingDatesSet.add(b.finishedDate);
+            const gKey = b.genre || 'その他';
+            if (!readingDatesByGenre[gKey]) readingDatesByGenre[gKey] = new Set();
+            readingDatesByGenre[gKey].add(b.finishedDate);
+          }
+        }
         const g = ensureReadGenre(b.genre || 'その他');
         g.pages += effPages;
         g.booksCount += 1;
@@ -2900,41 +3248,55 @@
       Object.keys(notesByGenre).forEach(gName => {
         ensureReadGenre(gName).noteCount += notesByGenre[gName];
       });
+      Object.keys(readingDatesByGenre).forEach(gName => {
+        ensureReadGenre(gName).days = readingDatesByGenre[gName].size;
+      });
 
-      // 統計校正: 月1冊×1年(12冊/3,000p・国内上位37.4%)≈Lv.22 / 7,500p(25冊)≈Lv.34 / 15,000p(50冊)≈Lv.49-50 / 月7冊×1年(国内上位1.8%)≈Lv.61 / 280冊≈Lv.100
-      const readPageXP = Math.round(totalReadPages * 1);
+      const readingDays = readingDatesSet.size;
+      // デイリー初回ボーナス +100 XP/日 + ページ量XP(0.5 XP/p) + 節目(登録+35 / 読了+150 / メモ+10)
+      const readDayXP = readingDays * 100;
+      const readPageXP = Math.round(totalReadPages * 0.5);
       const readNewBookXP = totalBooksCount * 35;
-      const readFinishedXP = finishedBooksCount * 145;
-      const readNoteXP = readingNoteCount * 12;
-      const readingTotalXP = readPageXP + readNewBookXP + readFinishedXP + readNoteXP;
+      const readFinishedXP = finishedBooksCount * 150;
+      const readNoteXP = readingNoteCount * 10;
+      const readingTotalXP = readDayXP + readPageXP + readNewBookXP + readFinishedXP + readNoteXP;
       const readingLevelInfo = xpToLevelInfo(readingTotalXP, SUBJECT_XP_TABLE);
       const readingStatTier = getReadingStatTier(totalReadPages, finishedBooksCount);
 
       const readingCategories = Object.values(genreMap).map(g => {
-        const xp = Math.round(g.pages * 1) + g.booksCount * 35 + g.finishedCount * 145 + g.noteCount * 12;
+        const xp = g.days * 60 + Math.round(g.pages * 0.5) + g.booksCount * 35 + g.finishedCount * 150 + g.noteCount * 10;
         const lvInfo = xpToLevelInfo(xp, CATEGORY_XP_TABLE);
         return { ...g, ...lvInfo };
       }).sort((a, b) => b.xp - a.xp);
 
-      /* -------- 3. アニメ・ドラマ（映像）XP ＆ 種別・ジャンル別レベル（DTI全国調査ベース） -------- */
+      /* -------- 3. アニメ・ドラマ（映像）XP ＆ 種別・ジャンル別レベル（デイリー初回ボーナス重視＋DTI全国調査ベース） -------- */
       const loggedEpsByMedia = {};
       const loggedMinByMedia = {};
+      const mediaDatesSet = new Set();
+      const mediaDatesByGenre = {};
+      const mediaDatesByType = { anime: new Set(), drama: new Set() };
       let orphanEps = 0, orphanMin = 0, mediaNoteCount = 0;
       const mediaNotesByGenre = {};
       const mediaNotesByType = { anime: 0, drama: 0 };
 
       state.mediaLogs.forEach(l => {
+        if (l.date) mediaDatesSet.add(l.date);
         const eps = Number(l.episodesWatched) || 0;
         const mins = Number(l.minutes) || 0;
         const item = getMediaById(l.mediaId);
         if (item) {
           loggedEpsByMedia[item.id] = (loggedEpsByMedia[item.id] || 0) + eps;
           loggedMinByMedia[item.id] = (loggedMinByMedia[item.id] || 0) + mins;
+          const g = item.genre || 'その他';
+          const t = item.mediaType === 'drama' ? 'drama' : 'anime';
+          if (l.date) {
+            if (!mediaDatesByGenre[g]) mediaDatesByGenre[g] = new Set();
+            mediaDatesByGenre[g].add(l.date);
+            mediaDatesByType[t].add(l.date);
+          }
           if ((l.note || '').trim()) {
             mediaNoteCount++;
-            const g = item.genre || 'その他';
             mediaNotesByGenre[g] = (mediaNotesByGenre[g] || 0) + 1;
-            const t = item.mediaType === 'drama' ? 'drama' : 'anime';
             mediaNotesByType[t] = (mediaNotesByType[t] || 0) + 1;
           }
         } else {
@@ -2950,12 +3312,12 @@
       const totalMediaCount = state.mediaItems.length;
       const mediaGenreMap = {};
       const mediaTypeMap = {
-        anime: { label: 'アニメ', eps: 0, mins: 0, count: 0, completed: 0, notes: mediaNotesByType.anime },
-        drama: { label: 'ドラマ', eps: 0, mins: 0, count: 0, completed: 0, notes: mediaNotesByType.drama }
+        anime: { label: 'アニメ', eps: 0, mins: 0, count: 0, completed: 0, notes: mediaNotesByType.anime, days: 0 },
+        drama: { label: 'ドラマ', eps: 0, mins: 0, count: 0, completed: 0, notes: mediaNotesByType.drama, days: 0 }
       };
       const ensureMediaGenre = (g) => {
         const key = g || 'その他';
-        if (!mediaGenreMap[key]) mediaGenreMap[key] = { genre: key, eps: 0, mins: 0, count: 0, completed: 0, notes: 0 };
+        if (!mediaGenreMap[key]) mediaGenreMap[key] = { genre: key, eps: 0, mins: 0, count: 0, completed: 0, notes: 0, days: 0 };
         return mediaGenreMap[key];
       };
 
@@ -2965,38 +3327,55 @@
         totalMediaEps += effEps;
         totalMediaMin += effMin;
         const isComp = m.status === 'completed';
-        if (isComp) completedMediaCount++;
+        const gKey = m.genre || 'その他';
+        const tKey = m.mediaType === 'drama' ? 'drama' : 'anime';
+        if (isComp) {
+          completedMediaCount++;
+          if (m.finishedDate) {
+            mediaDatesSet.add(m.finishedDate);
+            if (!mediaDatesByGenre[gKey]) mediaDatesByGenre[gKey] = new Set();
+            mediaDatesByGenre[gKey].add(m.finishedDate);
+            mediaDatesByType[tKey].add(m.finishedDate);
+          }
+        }
 
-        const g = ensureMediaGenre(m.genre || 'その他');
+        const g = ensureMediaGenre(gKey);
         g.eps += effEps; g.mins += effMin; g.count += 1;
         if (isComp) g.completed += 1;
 
-        const t = m.mediaType === 'drama' ? mediaTypeMap.drama : mediaTypeMap.anime;
+        const t = mediaTypeMap[tKey];
         t.eps += effEps; t.mins += effMin; t.count += 1;
         if (isComp) t.completed += 1;
       });
       Object.keys(mediaNotesByGenre).forEach(gName => {
         ensureMediaGenre(gName).notes += mediaNotesByGenre[gName];
       });
+      Object.keys(mediaDatesByGenre).forEach(gName => {
+        ensureMediaGenre(gName).days = mediaDatesByGenre[gName].size;
+      });
+      mediaTypeMap.anime.days = mediaDatesByType.anime.size;
+      mediaTypeMap.drama.days = mediaDatesByType.drama.size;
 
-      // 統計校正: 1作品完走(12話)≈本1冊読了と同等(約500XP) / 中級1年(14本・上位24%)≈Lv.25 / ヘビー1年(48本・上位6.4%)≈Lv.48 / 5年殿堂(250本)≈Lv.98-100
-      const mediaEpXP = totalMediaEps * 14;
-      const mediaMinXP = Math.round(totalMediaMin * 0.3);
-      const mediaNewXP = totalMediaCount * 45;
-      const mediaCompXP = completedMediaCount * 180;
-      const mediaNoteXP = mediaNoteCount * 12;
-      const mediaTotalXP = mediaEpXP + mediaMinXP + mediaNewXP + mediaCompXP + mediaNoteXP;
+      const mediaDays = mediaDatesSet.size;
+      // デイリー初回ボーナス +100 XP/日 + 視聴量XP(1話8XP・1分0.15XP) + 節目(登録+40 / 完走+160 / メモ+10)
+      const mediaDayXP = mediaDays * 100;
+      const mediaEpXP = totalMediaEps * 8;
+      const mediaMinXP = Math.round(totalMediaMin * 0.15);
+      const mediaNewXP = totalMediaCount * 40;
+      const mediaCompXP = completedMediaCount * 160;
+      const mediaNoteXP = mediaNoteCount * 10;
+      const mediaTotalXP = mediaDayXP + mediaEpXP + mediaMinXP + mediaNewXP + mediaCompXP + mediaNoteXP;
       const mediaLevelInfo = xpToLevelInfo(mediaTotalXP, SUBJECT_XP_TABLE);
       const mediaStatTier = getMediaStatTier(totalMediaEps, completedMediaCount);
 
       const mediaCategories = Object.values(mediaGenreMap).map(g => {
-        const xp = g.eps * 14 + Math.round(g.mins * 0.3) + g.count * 45 + g.completed * 180 + g.notes * 12;
+        const xp = g.days * 60 + g.eps * 8 + Math.round(g.mins * 0.15) + g.count * 40 + g.completed * 160 + g.notes * 10;
         return { ...g, ...xpToLevelInfo(xp, CATEGORY_XP_TABLE) };
       }).sort((a, b) => b.xp - a.xp);
 
       const mediaByType = ['anime', 'drama'].map(k => {
         const t = mediaTypeMap[k];
-        const xp = t.eps * 14 + Math.round(t.mins * 0.3) + t.count * 45 + t.completed * 180 + t.notes * 12;
+        const xp = t.days * 60 + t.eps * 8 + Math.round(t.mins * 0.15) + t.count * 40 + t.completed * 160 + t.notes * 10;
         return { key: k, ...t, ...xpToLevelInfo(xp, CATEGORY_XP_TABLE) };
       });
 
@@ -3024,16 +3403,18 @@
         },
         reading: {
           ...readingLevelInfo,
+          readingDays,
           totalPages: totalReadPages,
           totalBooks: totalBooksCount,
           finishedBooks: finishedBooksCount,
           noteCount: readingNoteCount,
           statTier: readingStatTier,
           categories: readingCategories,
-          breakdown: { pageXP: readPageXP, newBookXP: readNewBookXP, finishedXP: readFinishedXP, noteXP: readNoteXP }
+          breakdown: { dayXP: readDayXP, pageXP: readPageXP, newBookXP: readNewBookXP, finishedXP: readFinishedXP, noteXP: readNoteXP }
         },
         media: {
           ...mediaLevelInfo,
+          mediaDays,
           totalEpisodes: totalMediaEps,
           totalMinutes: Math.round(totalMediaMin),
           totalItems: totalMediaCount,
@@ -3042,7 +3423,7 @@
           statTier: mediaStatTier,
           byType: mediaByType,
           categories: mediaCategories,
-          breakdown: { epXP: mediaEpXP, minXP: mediaMinXP, newXP: mediaNewXP, completedXP: mediaCompXP, noteXP: mediaNoteXP }
+          breakdown: { dayXP: mediaDayXP, epXP: mediaEpXP, minXP: mediaMinXP, newXP: mediaNewXP, completedXP: mediaCompXP, noteXP: mediaNoteXP }
         }
       };
     }
@@ -3399,7 +3780,7 @@
 
       document.getElementById('levels-workout-detail').innerHTML = `
         <div class="cell-meta-row" style="margin-bottom:12px;">
-          <span class="badge badge-cyan tabular">実施日XP: +${w.breakdown.dayXP.toLocaleString()} (${w.workoutDays}日)</span>
+          <span class="badge badge-gold tabular">🔥 デイリー初回ボーナス: +${w.breakdown.dayXP.toLocaleString()} (${w.workoutDays}日 × 100XP)</span>
           <span class="badge badge-neutral tabular">ボリュームXP: +${w.breakdown.volumeXP.toLocaleString()} (${Math.round(w.totalVolume / 1000 * 10) / 10}t)</span>
           <span class="badge badge-neutral tabular">種目ログXP: +${w.breakdown.sessionXP.toLocaleString()} (${w.sessions}件)</span>
           <span class="badge badge-cyan tabular">新種目ボーナス: +${w.breakdown.firstExXP.toLocaleString()} (${w.uniqueExercisesCount}種目)</span>
@@ -3437,6 +3818,7 @@
       document.getElementById('levels-reading-detail').innerHTML = `
         <div class="cell-meta-row" style="margin-bottom:10px;">
           <span class="badge badge-emerald">📊 統計水準：${escapeHtml(r.statTier.label)}</span>
+          <span class="badge badge-gold tabular">🔥 デイリー初回ボーナス: +${r.breakdown.dayXP.toLocaleString()} (${r.readingDays}日 × 100XP)</span>
           <span class="badge badge-emerald tabular">ページXP: +${r.breakdown.pageXP.toLocaleString()} (${r.totalPages.toLocaleString()}p)</span>
           <span class="badge badge-gold tabular">📚 新規書籍ボーナス: +${r.breakdown.newBookXP.toLocaleString()} (${r.totalBooks}冊)</span>
           <span class="badge badge-gold tabular">🎉 読了ボーナス: +${r.breakdown.finishedXP.toLocaleString()} (${r.finishedBooks}冊)</span>
@@ -3444,7 +3826,7 @@
         </div>
         <div class="xp-bar-track" style="height:9px;margin-bottom:6px;"><div class="xp-bar-fill emerald" style="width:${r.progressPct}%;"></div></div>
         <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--text-secondary);margin-bottom:14px;" class="tabular">
-          <span>累計 ${r.totalPages.toLocaleString()}ページ ／ 登録 ${r.totalBooks}冊 ／ 読了 ${r.finishedBooks}冊</span>
+          <span>記録 ${r.readingDays}日 ／ 累計 ${r.totalPages.toLocaleString()}ページ ／ 登録 ${r.totalBooks}冊 ／ 読了 ${r.finishedBooks}冊</span>
           <span>${r.isMax ? '👑 MAX到達！' : `Lv.${r.level + 1}まであと ${r.remainingXP.toLocaleString()} XP`}</span>
         </div>
         <div style="font-size:12.5px;font-weight:700;color:var(--text-secondary);margin-bottom:8px;">カテゴリー（ジャンル）別レベル</div>
@@ -3476,6 +3858,7 @@
       document.getElementById('levels-media-detail').innerHTML = `
         <div class="cell-meta-row" style="margin-bottom:10px;">
           <span class="badge badge-rose">📊 統計水準：${escapeHtml(m.statTier.label)}</span>
+          <span class="badge badge-gold tabular">🔥 デイリー初回ボーナス: +${m.breakdown.dayXP.toLocaleString()} (${m.mediaDays}日 × 100XP)</span>
           <span class="badge badge-rose tabular">話数XP: +${m.breakdown.epXP.toLocaleString()} (${m.totalEpisodes}話)</span>
           <span class="badge badge-neutral tabular">視聴時間XP: +${m.breakdown.minXP.toLocaleString()} (${m.totalMinutes}分)</span>
           <span class="badge badge-gold tabular">🎬 新規作品ボーナス: +${m.breakdown.newXP.toLocaleString()} (${m.totalItems}本)</span>
@@ -3484,7 +3867,7 @@
         </div>
         <div class="xp-bar-track" style="height:9px;margin-bottom:6px;"><div class="xp-bar-fill rose" style="width:${m.progressPct}%;"></div></div>
         <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--text-secondary);margin-bottom:14px;" class="tabular">
-          <span>累計 ${m.totalEpisodes}話（約 ${Math.round(m.totalMinutes / 60 * 10) / 10}時間）／ 登録 ${m.totalItems}本 ／ 完走 ${m.completedItems}本</span>
+          <span>記録 ${m.mediaDays}日 ／ 累計 ${m.totalEpisodes}話（約 ${Math.round(m.totalMinutes / 60 * 10) / 10}時間）／ 登録 ${m.totalItems}本 ／ 完走 ${m.completedItems}本</span>
           <span>${m.isMax ? '👑 MAX到達！' : `Lv.${m.level + 1}まであと ${m.remainingXP.toLocaleString()} XP`}</span>
         </div>
         <div class="form-grid" style="margin-bottom:14px;">
@@ -3523,50 +3906,56 @@
         }
       `;
 
-      // XPルール＆必要XPカーブ目安表（統計データ校正済み）
+      // XPルール＆必要XPカーブ目安表（デイリー初回ボーナス重視＋統計データ校正済み）
       const milestoneLvs = [5, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100];
       const lvBenchmarkHint = {
-        5: '1冊読了 / 1作品完走 / 初週筋トレ',
-        10: '習慣スタート期（約1ヶ月）',
-        20: '読書 月1冊×1年(国内上位37%)',
-        30: '読書 約7,500p(25冊) / 筋トレ半年(Novice)',
-        40: '読書 月3-4冊×1年(上位9%) / 筋トレ1年',
-        50: '読書 約15,000p(50冊) / アニメヘビー1年',
-        60: '筋トレ2年(Strength Level中央値50%) / 月7冊×1年(上位1.8%)',
-        70: '筋トレ3年(ベンチ100kg級) / 映像ヘビー2年',
-        80: '多読3年(約180冊) / 筋トレ4-5年',
-        90: '筋トレ5年+(上級 上位20%) / 超多読層',
-        100: 'MAX到達（筋トレエリート上位5% / 多読280冊+ / 殿堂級）'
+        5: '初週（5日継続・10p/日でも到達！）',
+        10: '習慣スタート期（約2〜3週間継続）',
+        20: '約1〜2ヶ月継続（習慣定着）',
+        30: '半年継続（筋トレNovice / 読書月2冊ペース）',
+        40: '約8〜10ヶ月継続（上位10%ペース）',
+        50: '1年継続（筋トレ1年 / 読書25冊・7,500p / 映像20本）',
+        60: '1.5〜2年継続（Strength Level中央値50%）',
+        70: '2〜3年継続（ベンチ100kg級 / 読書50冊+）',
+        80: '3年継続（多読・長期トレーニー）',
+        90: '4〜5年継続（筋トレ上級 上位20%）',
+        100: 'MAX到達（5年以上継続・エリート上位5% / 殿堂級）'
       };
       document.getElementById('levels-xp-guide').innerHTML = `
+        <div style="margin-bottom:12px;padding:11px 13px;border-radius:10px;background:var(--gold-bg);border:1px solid var(--gold-border);font-size:12px;line-height:1.6;">
+          <strong style="color:var(--gold);">🔥 「大量にやった1日」より「毎日開いた日」が圧倒的に報われる設計</strong><br>
+          各科目とも、その日1件でも記録するだけで<strong>デイリー初回記録ボーナス +100 XP</strong>を獲得！
+          （例：読書10p×5日 = <strong>525 XP</strong> ＞ まとめ読み200p×1日 = <strong>200 XP</strong>。忙しい日も5ページ・1セット・1話だけで大きく伸びます）
+        </div>
         <div class="xp-rule-grid">
           <div class="level-item-card">
             <strong style="color:var(--cyan);">🏋️ 筋トレ XP＆節目ボーナス</strong>
             <div style="font-size:12px;color:var(--text-secondary);line-height:1.7;">
-              ・トレーニング実施日：<strong>+30 XP</strong> / 日<br>
-              ・総ボリューム 500kg ごとに <strong>+1 XP</strong> ／ 種目記録：<strong>+6 XP</strong><br>
-              ・🌟 新種目の初記録：<strong>+90 XP</strong><br>
-              ・🏆 最大重量 PR更新：<strong>+180 XP</strong> ／ 推定1RM更新：<strong>+110 XP</strong><br>
+              ・🔥 デイリー初回記録：<strong>+100 XP</strong> / 日<br>
+              ・総ボリューム 1,000kg ごとに <strong>+1 XP</strong> ／ 種目記録：<strong>+5 XP</strong><br>
+              ・🌟 新種目の初記録：<strong>+80 XP</strong><br>
+              ・🏆 最大重量 PR更新：<strong>+160 XP</strong> ／ 推定1RM更新：<strong>+100 XP</strong><br>
               ・💪 BIG3重量節目（Strength Level 70kg階級基準）：<strong>+150〜+2,000 XP</strong>
             </div>
           </div>
           <div class="level-item-card">
             <strong style="color:var(--emerald);">📖 読書 XP＆節目ボーナス</strong>
             <div style="font-size:12px;color:var(--text-secondary);line-height:1.7;">
-              ・読んだページ数：<strong>1p = 1 XP</strong><br>
+              ・🔥 デイリー初回記録：<strong>+100 XP</strong> / 日<br>
+              ・読んだページ数：<strong>2p = 1 XP</strong>（0.5 XP/p）<br>
               ・🌟 新しい本の登録：<strong>+35 XP</strong> / 冊<br>
-              ・🎉 本の読了：<strong>+145 XP</strong> / 冊（250p読了で計約430〜450 XP）<br>
-              ・✍️ ひとことメモ・引用：<strong>+12 XP</strong> / 件<br>
-              ・ジャンル別読書レベルも統計スケールで自動集計
+              ・🎉 本の読了：<strong>+150 XP</strong> / 冊<br>
+              ・✍️ ひとことメモ・引用：<strong>+10 XP</strong> / 件
             </div>
           </div>
           <div class="level-item-card">
             <strong style="color:var(--rose);">🎬 アニメ・ドラマ XP＆節目ボーナス</strong>
             <div style="font-size:12px;color:var(--text-secondary);line-height:1.7;">
-              ・視聴話数：<strong>1話 = 14 XP</strong> ／ 視聴時間：<strong>1分 = 0.3 XP</strong><br>
-              ・🌟 新しい作品の登録：<strong>+45 XP</strong> / 本<br>
-              ・🎉 全話完走：<strong>+180 XP</strong> / 本（12話完走で本1冊読了と同等の約500 XP）<br>
-              ・✍️ 感想・セリフメモ：<strong>+12 XP</strong> / 件
+              ・🔥 デイリー初回記録：<strong>+100 XP</strong> / 日<br>
+              ・視聴話数：<strong>1話 = 8 XP</strong> ／ 視聴時間：<strong>1分 = 0.15 XP</strong><br>
+              ・🌟 新しい作品の登録：<strong>+40 XP</strong> / 本<br>
+              ・🎉 全話完走：<strong>+160 XP</strong> / 本<br>
+              ・✍️ 感想・セリフメモ：<strong>+10 XP</strong> / 件
             </div>
           </div>
         </div>
@@ -3584,7 +3973,7 @@
                 <th>次Lvへの必要XP</th>
                 <th>1科目 累計XP</th>
                 <th>総合 累計XP (3科目計)</th>
-                <th>統計ベース到達目安</th>
+                <th>継続＆統計ベース到達目安</th>
               </tr>
             </thead>
             <tbody>
@@ -3619,7 +4008,7 @@
       const gap = top.lv - low.lv;
       const balanceText = gap <= 5
         ? `3科目のレベル差が ${gap} 以内と非常に美しいトライアングル型！心・技・体のバランスが理想的です。`
-        : `現在は「${top.name}（Lv.${top.lv}）」が牽引中。「${low.name}（Lv.${low.lv}）」を重点的に伸ばすと総合レベルが一気に跳ね上がります。`;
+        : `現在は「${top.name}（Lv.${top.lv}）」が牽引中。「${low.name}（Lv.${low.lv}）」のデイリー初回ボーナス（+100 XP/日）を拾うだけで総合レベルが一気に伸びます。`;
 
       const bench = d.workout.big3['ex-bench'];
       const readingBook = state.books.find(b => b.status === 'reading');
@@ -3630,41 +4019,41 @@
         missions.push({
           subject: '筋トレ',
           title: `ベンチプレスで ${Math.ceil(bench.nextWeight * 2) / 2}kg を更新しよう（現在 ${bench.maxWeight}kg / Lv.${bench.level}・${bench.statTier.short}）`,
-          bonusHint: '重量PR更新 +180 XP'
+          bonusHint: '初回 +100 + PR +160 XP'
         });
       } else {
         missions.push({
           subject: '筋トレ',
-          title: `BIG3（ベンチ・スクワット・デッドリフト）のいずれかを記録しよう`,
-          bonusHint: '新種目 +90 XP + 実施日 +30 XP'
+          title: `まずは1セットだけでも筋トレを記録してデイリー初回ボーナスを獲得しよう`,
+          bonusHint: 'デイリー初回 +100 XP'
         });
       }
       if (readingBook) {
         const remP = Math.max(1, readingBook.totalPages - readingBook.currentPages);
         missions.push({
           subject: '読書',
-          title: `読書中の『${readingBook.title}』をあと ${remP}p 読んで読了を目指そう`,
-          bonusHint: `読了ボーナス +145 XP + ${remP} XP`
+          title: `読書中の『${readingBook.title}』を今日5pだけでも1タップ記録（読了まで残り${remP}p）`,
+          bonusHint: `デイリー初回 +100 XP / 読了 +150 XP`
         });
       } else {
         missions.push({
           subject: '読書',
-          title: `新しい本を1冊本棚に登録して最初の10ページを読もう`,
-          bonusHint: '新規書籍 +35 XP'
+          title: `新しい本を1冊本棚に登録して最初の5ページを読もう`,
+          bonusHint: '初回 +100 + 新規 +35 XP'
         });
       }
       if (watchingMedia) {
         const remE = Math.max(1, watchingMedia.totalEpisodes - watchingMedia.currentEpisode);
         missions.push({
           subject: 'アニメ・ドラマ',
-          title: `視聴中の『${watchingMedia.title}』をあと ${remE}話 見て全話完走しよう`,
-          bonusHint: `完走ボーナス +180 XP`
+          title: `視聴中の『${watchingMedia.title}』を今日+1話タップ記録（完走まで残り${remE}話）`,
+          bonusHint: `デイリー初回 +100 XP / 完走 +160 XP`
         });
       } else {
         missions.push({
           subject: 'アニメ・ドラマ',
           title: `気になるアニメ・ドラマを1作品登録して1話記録しよう`,
-          bonusHint: '新規作品 +45 XP'
+          bonusHint: '初回 +100 + 新規 +40 XP'
         });
       }
 
@@ -3672,12 +4061,12 @@
       const topMediaCat = d.media.categories[0];
 
       return {
-        source: 'スマート自動査定（統計基準）',
+        source: 'スマート自動査定（統計＋継続基準）',
         rankTitle: d.overall.rankTitle,
-        overallComment: `総合 Lv.${d.overall.level}（${d.overall.xp.toLocaleString()} XP）到達中！次の総合 Lv.${Math.min(MAX_LEVEL, d.overall.level + 1)} まであと ${d.overall.remainingXP.toLocaleString()} XP です。節目の記録（PR更新・読了・全話完走）を狙うと効率よくXPが伸びます。`,
+        overallComment: `総合 Lv.${d.overall.level}（${d.overall.xp.toLocaleString()} XP）到達中！次の総合 Lv.${Math.min(MAX_LEVEL, d.overall.level + 1)} まであと ${d.overall.remainingXP.toLocaleString()} XP です。各科目1日1回の記録（+100 XP/日）をコツコツ積むのが最速ルートです。`,
         workoutEval: `Lv.${d.workout.level}（${d.workout.xp.toLocaleString()} XP・実施${d.workout.workoutDays}日）。BIG3合計 ${d.workout.big3.total.maxWeight}kg（Lv.${d.workout.big3.total.level}・${d.workout.big3.total.statTier.short}）、ベンチ ${bench.maxWeight}kg（Lv.${bench.level}・${bench.statTier.short}）。`,
-        readingEval: `Lv.${d.reading.level}（${d.reading.xp.toLocaleString()} XP・${d.reading.statTier.label}）。累計 ${d.reading.totalPages.toLocaleString()}ページ・読了 ${d.reading.finishedBooks}冊。${topReadCat ? `得意カテゴリーは「${topReadCat.genre}（Lv.${topReadCat.level}）」です。` : 'まずは1冊目の登録からスタート！'}`,
-        mediaEval: `Lv.${d.media.level}（${d.media.xp.toLocaleString()} XP・${d.media.statTier.label}）。累計 ${d.media.totalEpisodes}話・完走 ${d.media.completedItems}本。${topMediaCat ? `最も見ているジャンルは「${topMediaCat.genre}（Lv.${topMediaCat.level}）」です。` : 'お気に入り作品を登録して視聴ログを残しましょう。'}`,
+        readingEval: `Lv.${d.reading.level}（${d.reading.xp.toLocaleString()} XP・${d.reading.readingDays}日・${d.reading.statTier.label}）。累計 ${d.reading.totalPages.toLocaleString()}ページ・読了 ${d.reading.finishedBooks}冊。${topReadCat ? `得意カテゴリーは「${topReadCat.genre}（Lv.${topReadCat.level}）」です。` : 'まずは1冊目の登録からスタート！'}`,
+        mediaEval: `Lv.${d.media.level}（${d.media.xp.toLocaleString()} XP・${d.media.mediaDays}日・${d.media.statTier.label}）。累計 ${d.media.totalEpisodes}話・完走 ${d.media.completedItems}本。${topMediaCat ? `最も見ているジャンルは「${topMediaCat.genre}（Lv.${topMediaCat.level}）」です。` : 'お気に入り作品を登録して視聴ログを残しましょう。'}`,
         balanceComment: balanceText,
         nextMissions: missions
       };
@@ -3764,33 +4153,33 @@
             topExercises: d.workout.individualExercises.slice(0, 5).map(e => `${e.name}(Lv.${e.level}, ${e.maxWeight}kg)`)
           },
           reading: {
-            level: d.reading.level, xp: d.reading.xp, statTier: d.reading.statTier.label, totalPages: d.reading.totalPages,
+            level: d.reading.level, xp: d.reading.xp, readingDays: d.reading.readingDays, statTier: d.reading.statTier.label, totalPages: d.reading.totalPages,
             totalBooks: d.reading.totalBooks, finishedBooks: d.reading.finishedBooks,
             categories: d.reading.categories.slice(0, 5).map(c => `${c.genre}(Lv.${c.level}, ${c.pages}p)`),
             readingNow: state.books.filter(b => b.status === 'reading').map(b => `${b.title}(${b.currentPages}/${b.totalPages}p)`).slice(0, 3)
           },
           media: {
-            level: d.media.level, xp: d.media.xp, statTier: d.media.statTier.label, totalEpisodes: d.media.totalEpisodes,
+            level: d.media.level, xp: d.media.xp, mediaDays: d.media.mediaDays, statTier: d.media.statTier.label, totalEpisodes: d.media.totalEpisodes,
             totalItems: d.media.totalItems, completedItems: d.media.completedItems,
             genres: d.media.categories.slice(0, 5).map(c => `${c.genre}(Lv.${c.level}, ${c.eps}話)`),
             watchingNow: state.mediaItems.filter(m => m.status === 'watching').map(m => `${m.title}(${m.currentEpisode}/${m.totalEpisodes}話)`).slice(0, 3)
           }
         };
 
-        const prompt = `あなたは統計データに精通したRPG風のパーソナル習慣コーチAIです。以下のユーザーの筋トレ・読書・アニメ/ドラマの3科目レベルデータ（各MAX 100・統計校正XP制：筋トレはStrength Level 70kg男性統計、読書は文化庁 令和5年度国語に関する世論調査、アニメ・ドラマはDTI全国調査に基づく）を分析し、世間の統計水準を踏まえてモチベーションが上がる的確で具体的な査定レポートをJSONで返してください。
+        const prompt = `あなたは統計データに精通したRPG風のパーソナル習慣コーチAIです。以下のユーザーの筋トレ・読書・アニメ/ドラマの3科目レベルデータ（各MAX 100・デイリー初回記録ボーナス+100XP/日重視＋統計校正XP制：筋トレはStrength Level 70kg男性統計、読書は文化庁 令和5年度国語に関する世論調査、アニメ・ドラマはDTI全国調査に基づく）を分析し、世間の統計水準と継続日数を踏まえてモチベーションが上がる的確で具体的な査定レポートをJSONで返してください。
 データ: ${JSON.stringify(summaryPayload)}
 
 必ず以下のキーを持つJSONオブジェクトのみを出力してください（日本語、各コメントは簡潔に2〜3文）:
 {
-  "overallComment": "総合レベルと統計的な希少性・強みの総評",
+  "overallComment": "総合レベルと統計的な希少性・継続の強みの総評",
   "balanceComment": "3科目のバランス診断",
   "workoutEval": "Strength Level統計基準やBIG3重量・種目レベルの具体的評価",
   "readingEval": "文化庁統計（成人の62.6%が月0冊等）を踏まえたページ数・冊数・カテゴリー傾向の具体的評価",
   "mediaEval": "視聴話数・完走・ジャンル傾向の具体的評価",
   "nextMissions": [
-    { "subject": "筋トレ", "title": "具体的な次の一歩", "bonusHint": "例: PR更新 +180 XP" },
-    { "subject": "読書", "title": "具体的な次の一歩", "bonusHint": "例: 読了 +145 XP" },
-    { "subject": "アニメ・ドラマ", "title": "具体的な次の一歩", "bonusHint": "例: 全話完走 +180 XP" }
+    { "subject": "筋トレ", "title": "具体的な次の一歩", "bonusHint": "例: 初回 +100 + PR +160 XP" },
+    { "subject": "読書", "title": "具体的な次の一歩", "bonusHint": "例: 初回 +100 + 読了 +150 XP" },
+    { "subject": "アニメ・ドラマ", "title": "具体的な次の一歩", "bonusHint": "例: 初回 +100 + 完走 +160 XP" }
   ]
 }`;
         const aiRes = await callGeminiJson(prompt);
@@ -4249,7 +4638,404 @@ JSON配列のみを出力してください。`;
       return map;
     }
 
+    /* =========================================================================
+       🎯 今日のノルマ達成カード / ⚡ 1タップ記録 / 🟩 GitHub風「草」ヒートマップ
+       ========================================================================= */
+    function quickTapReading(bookId, deltaPages) {
+      const book = getBookById(bookId);
+      if (!book) return;
+      const today = getTodayStr();
+      const lvBefore = captureLevelSnapshot();
+
+      const prevState = {
+        currentPages: book.currentPages,
+        status: book.status,
+        finishedDate: book.finishedDate
+      };
+
+      const remaining = book.totalPages > 0 ? Math.max(0, book.totalPages - book.currentPages) : deltaPages;
+      const addPages = book.totalPages > 0 && remaining > 0 ? Math.min(deltaPages, remaining) : deltaPages;
+      if (addPages <= 0) {
+        return showToast(`『${book.title}』はすでに最終ページに到達しています`, 'info');
+      }
+
+      const estMinutes = Math.max(1, Math.round(addPages * 1.2));
+      const newLog = {
+        id: uid('r'),
+        date: today,
+        bookId: book.id,
+        pages: addPages,
+        minutes: estMinutes,
+        note: ''
+      };
+      state.readingLogs.push(newLog);
+      book.currentPages = book.totalPages > 0 ? Math.min(book.totalPages, book.currentPages + addPages) : (book.currentPages + addPages);
+      let autoFinished = false;
+      if (book.totalPages > 0 && book.currentPages >= book.totalPages) {
+        if (book.status !== 'finished') autoFinished = true;
+        book.status = 'finished';
+        if (!book.finishedDate) book.finishedDate = today;
+      } else if (book.status === 'tsundoku') {
+        book.status = 'reading';
+      }
+
+      cachedAiEvalReport = null;
+      saveState();
+      renderAll();
+
+      const afterLv = computeAllLevels();
+      const gained = Math.max(0, afterLv.reading.xp - lvBefore.readingXP);
+      const undoFn = () => {
+        state.readingLogs = state.readingLogs.filter(r => r.id !== newLog.id);
+        const target = getBookById(bookId);
+        if (target) {
+          target.currentPages = prevState.currentPages;
+          target.status = prevState.status;
+          target.finishedDate = prevState.finishedDate;
+        }
+        cachedAiEvalReport = null;
+        saveState();
+        renderAll();
+        showToast(`『${book.title}』の +${addPages}p を取り消しました`, 'info');
+      };
+
+      if (autoFinished) {
+        showToast(`🎉 読了！『${book.title}』+${addPages}p（+${gained} XP）`, 'pr', 5500, undoFn);
+      } else {
+        showToast(`📖 『${book.title}』+${addPages}p 記録！（+${gained} XP）`, 'success', 5500, undoFn);
+      }
+      if (afterLv.reading.level > lvBefore.readingLv) {
+        showToast(`🎉 読書 Lv.${afterLv.reading.level} にレベルアップ！`, 'pr', 4800);
+      }
+      if (afterLv.overall.level > lvBefore.overallLv) {
+        showToast(`⭐ 総合レベル Lv.${afterLv.overall.level} 到達！`, 'pr', 5200);
+      }
+    }
+
+    function quickTapMedia(mediaId, deltaEps = 1) {
+      const item = getMediaById(mediaId);
+      if (!item) return;
+      const today = getTodayStr();
+      const lvBefore = captureLevelSnapshot();
+
+      const prevState = {
+        currentEpisode: item.currentEpisode,
+        status: item.status,
+        finishedDate: item.finishedDate
+      };
+
+      const remaining = item.totalEpisodes > 0 ? Math.max(0, item.totalEpisodes - item.currentEpisode) : deltaEps;
+      const addEps = item.totalEpisodes > 0 && remaining > 0 ? Math.min(deltaEps, remaining) : deltaEps;
+      if (addEps <= 0) {
+        return showToast(`『${item.title}』はすでに最終話まで視聴済みです`, 'info');
+      }
+
+      const estMinutes = addEps * (Number(item.episodeMinutes) || (item.mediaType === 'drama' ? 50 : 24));
+      const newLog = {
+        id: uid('ml'),
+        date: today,
+        mediaId: item.id,
+        episodesWatched: addEps,
+        minutes: estMinutes,
+        note: ''
+      };
+      state.mediaLogs.push(newLog);
+      item.currentEpisode = item.totalEpisodes > 0 ? Math.min(item.totalEpisodes, item.currentEpisode + addEps) : (item.currentEpisode + addEps);
+      let autoCompleted = false;
+      if (item.totalEpisodes > 0 && item.currentEpisode >= item.totalEpisodes) {
+        if (item.status !== 'completed') autoCompleted = true;
+        item.status = 'completed';
+        if (!item.finishedDate) item.finishedDate = today;
+      } else if (item.status === 'plan') {
+        item.status = 'watching';
+      }
+
+      cachedAiEvalReport = null;
+      saveState();
+      renderAll();
+
+      const afterLv = computeAllLevels();
+      const gained = Math.max(0, afterLv.media.xp - lvBefore.mediaXP);
+      const undoFn = () => {
+        state.mediaLogs = state.mediaLogs.filter(m => m.id !== newLog.id);
+        const target = getMediaById(mediaId);
+        if (target) {
+          target.currentEpisode = prevState.currentEpisode;
+          target.status = prevState.status;
+          target.finishedDate = prevState.finishedDate;
+        }
+        cachedAiEvalReport = null;
+        saveState();
+        renderAll();
+        showToast(`『${item.title}』の +${addEps}話 を取り消しました`, 'info');
+      };
+
+      if (autoCompleted) {
+        showToast(`🎉 全話完走！『${item.title}』+${addEps}話（+${gained} XP）`, 'pr', 5500, undoFn);
+      } else {
+        showToast(`🎬 『${item.title}』+${addEps}話 記録！（+${gained} XP）`, 'rose', 5500, undoFn);
+      }
+      if (afterLv.media.level > lvBefore.mediaLv) {
+        showToast(`🎉 アニメ・ドラマ Lv.${afterLv.media.level} にレベルアップ！`, 'pr', 4800);
+      }
+      if (afterLv.overall.level > lvBefore.overallLv) {
+        showToast(`⭐ 総合レベル Lv.${afterLv.overall.level} 到達！`, 'pr', 5200);
+      }
+    }
+
+    function renderDailyNormaCard() {
+      const card = document.getElementById('home-daily-norma');
+      if (!card) return;
+      const today = getTodayStr();
+
+      const todayWorkouts = state.workouts.filter(w => w.date === today);
+      const todaySets = todayWorkouts.reduce((a, w) => a + (w.sets ? w.sets.length : 0), 0);
+      const todayReadPages = state.readingLogs.filter(r => r.date === today).reduce((a, r) => a + (Number(r.pages) || 0), 0);
+      const todayMediaEps = state.mediaLogs.filter(m => m.date === today).reduce((a, m) => a + (Number(m.episodesWatched) || 0), 0);
+
+      const workoutOk = todaySets >= 1;
+      const readingOk = todayReadPages >= 5;
+      const mediaOk = todayMediaEps >= 1;
+      const clearedCount = (workoutOk ? 1 : 0) + (readingOk ? 1 : 0) + (mediaOk ? 1 : 0);
+      const isCleared = clearedCount >= 1;
+      const isPerfect = clearedCount === 3;
+
+      card.classList.toggle('cleared', isCleared && !isPerfect);
+      card.classList.toggle('perfect', isPerfect);
+
+      const activeBook = state.books.find(b => b.status === 'reading') || state.books.find(b => b.status === 'tsundoku') || null;
+      const activeMedia = state.mediaItems.find(m => m.status === 'watching') || state.mediaItems.find(m => m.status === 'plan') || null;
+      const latestWorkoutPart = getRecentWorkoutCloneTargets()[0] || null;
+
+      const statusText = isPerfect
+        ? '🏆 3科目パーフェクト達成！（全デイリーボーナス +300 XP獲得済）'
+        : isCleared
+          ? `✓ 今日のノルマ達成！（${clearedCount}/3科目クリア・あと${3 - clearedCount}科目で追加ボーナス）`
+          : '🎯 今日の超低ハードルノルマ：どれか1つだけでCLEAR！';
+
+      card.innerHTML = `
+        <div class="norma-top">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+            <span class="norma-status-pill">${statusText}</span>
+          </div>
+          <span style="font-size:11.5px;color:var(--text-secondary);" class="tabular">
+            🔥 科目ごと初回記録 <strong>+100 XP/日</strong>
+          </span>
+        </div>
+
+        <div class="norma-checks">
+          <div class="norma-check-item ${readingOk ? 'done' : ''}">
+            <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+              <span class="norma-check-mark">${readingOk ? '✓' : ''}</span>
+              <div style="min-width:0;">
+                <div style="font-weight:800;color:${readingOk ? 'var(--emerald)' : 'var(--text-primary)'};">📖 読書 5p以上</div>
+                <div style="font-size:11px;color:var(--text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" class="tabular">
+                  今日 ${todayReadPages}p${activeBook ? ` ・ ${escapeHtml(activeBook.title)}` : ''}
+                </div>
+              </div>
+            </div>
+            <div style="display:flex;gap:4px;flex-shrink:0;">
+              ${activeBook
+                ? `<button type="button" class="quick-tap-btn emerald" onclick="quickTapReading('${activeBook.id}', 5)">+5p</button>
+                   <button type="button" class="quick-tap-btn emerald" onclick="quickTapReading('${activeBook.id}', 10)">+10p</button>`
+                : `<button type="button" class="quick-tap-btn emerald" onclick="switchTab('reading')">本を登録</button>`}
+            </div>
+          </div>
+
+          <div class="norma-check-item ${workoutOk ? 'done' : ''}">
+            <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+              <span class="norma-check-mark">${workoutOk ? '✓' : ''}</span>
+              <div style="min-width:0;">
+                <div style="font-weight:800;color:${workoutOk ? 'var(--emerald)' : 'var(--text-primary)'};">🏋️ 筋トレ 1セット以上</div>
+                <div style="font-size:11px;color:var(--text-secondary);" class="tabular">
+                  今日 ${todayWorkouts.length}種目 / ${todaySets}セット
+                </div>
+              </div>
+            </div>
+            <div style="display:flex;gap:4px;flex-shrink:0;">
+              ${latestWorkoutPart
+                ? `<button type="button" class="quick-tap-btn cyan" onclick="clonePreviousWorkoutMenu('part', '${escapeHtml(latestWorkoutPart.part)}')">📋 ${escapeHtml(latestWorkoutPart.part)}複製</button>`
+                : `<button type="button" class="quick-tap-btn cyan" onclick="switchTab('workout')">記録へ</button>`}
+            </div>
+          </div>
+
+          <div class="norma-check-item ${mediaOk ? 'done' : ''}">
+            <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+              <span class="norma-check-mark">${mediaOk ? '✓' : ''}</span>
+              <div style="min-width:0;">
+                <div style="font-weight:800;color:${mediaOk ? 'var(--emerald)' : 'var(--text-primary)'};">🎬 映像 1話以上</div>
+                <div style="font-size:11px;color:var(--text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" class="tabular">
+                  今日 ${todayMediaEps}話${activeMedia ? ` ・ ${escapeHtml(activeMedia.title)}` : ''}
+                </div>
+              </div>
+            </div>
+            <div style="display:flex;gap:4px;flex-shrink:0;">
+              ${activeMedia
+                ? `<button type="button" class="quick-tap-btn rose" onclick="quickTapMedia('${activeMedia.id}', 1)">+1話</button>`
+                : `<button type="button" class="quick-tap-btn rose" onclick="switchTab('media')">作品登録</button>`}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function setHeatmapFilter(mode) {
+      ui.heatmapFilter = mode;
+      document.querySelectorAll('#grass-filter-chips .chip').forEach(btn => {
+        btn.classList.remove('active', 'active-cyan', 'active-emerald', 'active-rose');
+        if (btn.dataset.grass === mode) {
+          if (mode === 'workout') btn.classList.add('active-cyan');
+          else if (mode === 'reading') btn.classList.add('active-emerald');
+          else if (mode === 'media') btn.classList.add('active-rose');
+          else btn.classList.add('active');
+        }
+      });
+      renderGrassHeatmap();
+    }
+
+    function renderGrassHeatmap() {
+      const box = document.getElementById('grass-heatmap-container');
+      const footer = document.getElementById('grass-heatmap-footer');
+      if (!box || !footer) return;
+
+      const mode = ui.heatmapFilter || 'all';
+      const todayStr = getTodayStr();
+      const [ty, tm, td] = todayStr.split('-').map(Number);
+      const todayDate = new Date(ty, tm - 1, td);
+      const WEEKS = 16;
+
+      // 今週の土曜日を右端とし、16週間分（112日）を日曜始まりで並べる
+      const endDow = todayDate.getDay(); // 0=Sun..6=Sat
+      const endSaturday = new Date(todayDate.getFullYear(), todayDate.getMonth(), todayDate.getDate() + (6 - endDow));
+      const startSunday = new Date(endSaturday.getFullYear(), endSaturday.getMonth(), endSaturday.getDate() - (WEEKS * 7 - 1));
+      const startStr = formatDateLocal(startSunday);
+
+      // 過去112日分の日別集計マップ
+      const actMap = {};
+      const ensure = (d) => {
+        if (!actMap[d]) actMap[d] = { wCount: 0, wSets: 0, rPages: 0, mEps: 0 };
+        return actMap[d];
+      };
+      state.workouts.forEach(w => {
+        if (w.date >= startStr && w.date <= todayStr) {
+          const a = ensure(w.date);
+          a.wCount += 1;
+          a.wSets += (w.sets || []).length;
+        }
+      });
+      state.readingLogs.forEach(r => {
+        if (r.date >= startStr && r.date <= todayStr) {
+          ensure(r.date).rPages += (Number(r.pages) || 0);
+        }
+      });
+      state.mediaLogs.forEach(m => {
+        if (m.date >= startStr && m.date <= todayStr) {
+          ensure(m.date).mEps += (Number(m.episodesWatched) || 0);
+        }
+      });
+
+      const calcIntensity = (a) => {
+        if (!a) return 0;
+        if (mode === 'workout') {
+          if (a.wCount <= 0) return 0;
+          if (a.wSets >= 12 || a.wCount >= 4) return 4;
+          if (a.wSets >= 7 || a.wCount >= 3) return 3;
+          if (a.wSets >= 3 || a.wCount >= 2) return 2;
+          return 1;
+        }
+        if (mode === 'reading') {
+          if (a.rPages <= 0) return 0;
+          if (a.rPages >= 80) return 4;
+          if (a.rPages >= 40) return 3;
+          if (a.rPages >= 15) return 2;
+          return 1;
+        }
+        if (mode === 'media') {
+          if (a.mEps <= 0) return 0;
+          if (a.mEps >= 5) return 4;
+          if (a.mEps >= 3) return 3;
+          if (a.mEps >= 2) return 2;
+          return 1;
+        }
+        const subCnt = (a.wCount > 0 ? 1 : 0) + (a.rPages > 0 ? 1 : 0) + (a.mEps > 0 ? 1 : 0);
+        if (subCnt === 0) return 0;
+        if (subCnt === 3) return 4;
+        if (subCnt === 2) return 3;
+        const solid = a.wSets >= 4 || a.rPages >= 25 || a.mEps >= 2;
+        return solid ? 2 : 1;
+      };
+
+      const monthLabels = [];
+      let prevMonth = -1;
+      let activeDays = 0;
+      let elapsedDays = 0;
+      let weekColsHtml = '';
+
+      for (let wIdx = 0; wIdx < WEEKS; wIdx++) {
+        let colCells = '';
+        let weekMonthLabel = '';
+        for (let dIdx = 0; dIdx < 7; dIdx++) {
+          const cur = new Date(startSunday.getFullYear(), startSunday.getMonth(), startSunday.getDate() + wIdx * 7 + dIdx);
+          const dStr = formatDateLocal(cur);
+          if (dIdx === 0) {
+            const mNum = cur.getMonth() + 1;
+            if (mNum !== prevMonth) {
+              weekMonthLabel = `${mNum}月`;
+              prevMonth = mNum;
+            }
+          }
+          const isFuture = dStr > todayStr;
+          const a = actMap[dStr];
+          const lv = isFuture ? 0 : calcIntensity(a);
+          if (!isFuture) {
+            elapsedDays++;
+            if (lv > 0) activeDays++;
+          }
+          const parts = [];
+          if (a && a.wCount > 0) parts.push(`筋トレ${a.wCount}種目(${a.wSets}set)`);
+          if (a && a.rPages > 0) parts.push(`読書${a.rPages}p`);
+          if (a && a.mEps > 0) parts.push(`映像${a.mEps}話`);
+          const tip = isFuture ? `${dStr}` : `${formatJapaneseDate(dStr)}: ${parts.length ? parts.join(' / ') : '記録なし（タップで追加）'}`;
+          colCells += `<button type="button" class="grass-cell lv-${lv} ${isFuture ? 'future' : ''} ${dStr === todayStr ? 'is-today' : ''}" title="${escapeHtml(tip)}" aria-label="${escapeHtml(tip)}" ${isFuture ? 'disabled' : `onclick="openDayModal('${dStr}', 'summary')"`}></button>`;
+        }
+        monthLabels.push(`<div class="grass-month-slot">${weekMonthLabel}</div>`);
+        weekColsHtml += `<div class="grass-week-col">${colCells}</div>`;
+      }
+
+      const modeCls = `grass-${mode}`;
+      box.innerHTML = `
+        <div class="grass-wrap ${modeCls}">
+          <div class="grass-months-row">${monthLabels.join('')}</div>
+          <div class="grass-body">
+            <div class="grass-dow-col">
+              <span>日</span><span></span><span>火</span><span></span><span>木</span><span></span><span>土</span>
+            </div>
+            <div class="grass-weeks">${weekColsHtml}</div>
+          </div>
+        </div>
+      `;
+
+      const rate = elapsedDays > 0 ? Math.round((activeDays / elapsedDays) * 100) : 0;
+      const modeName = mode === 'all' ? '総合' : mode === 'workout' ? '筋トレ' : mode === 'reading' ? '読書' : '映像';
+      footer.innerHTML = `
+        <div class="tabular">
+          過去${elapsedDays}日間の${modeName}記録：<strong>${activeDays}日</strong>（継続率 <strong>${rate}%</strong>）
+          <span style="color:var(--text-muted);margin-left:6px;">※マスをタップでその日を編集</span>
+        </div>
+        <div class="grass-legend ${modeCls}">
+          <span>少</span>
+          <span class="grass-legend-sq" style="background:var(--bg-subtle);"></span>
+          <span class="grass-legend-sq lv-1"></span>
+          <span class="grass-legend-sq lv-2"></span>
+          <span class="grass-legend-sq lv-3"></span>
+          <span class="grass-legend-sq lv-4"></span>
+          <span>${mode === 'all' ? '3科目制覇' : '多'}</span>
+        </div>
+      `;
+    }
+
     function renderHome() {
+      renderDailyNormaCard();
       const mKey = ui.selectedMonth;
       const monthLabel = formatMonthLabel(mKey);
       document.getElementById('cal-month-title').textContent = monthLabel;
@@ -4287,6 +5073,7 @@ JSON配列のみを出力してください。`;
       document.getElementById('kpi-streak-sub').textContent = `最長 ${streaks.best}日 / 複数達成 ${multiDays}日`;
 
       renderMiniCalendar(mKey, dayMap);
+      renderGrassHeatmap();
       renderHomeTable(dayMap);
     }
 
@@ -4713,8 +5500,127 @@ JSON配列のみを出力してください。`;
       });
     }
 
+    function getRecentWorkoutCloneTargets() {
+      const today = getTodayStr();
+      const sorted = [...state.workouts].sort((a, b) => b.date.localeCompare(a.date) || (b.createdAt || 0) - (a.createdAt || 0));
+      if (sorted.length === 0) return [];
+
+      // 各部位ごとに「直近の過去日（なければ最新日）」のセッション群を抽出
+      const byPart = {};
+      sorted.forEach(w => {
+        const ex = getExerciseById(w.exerciseId);
+        const part = ex.part || 'その他';
+        if (!byPart[part]) {
+          byPart[part] = { part, date: w.date, items: [w] };
+        } else if (byPart[part].date === today && w.date !== today && byPart[part].items.every(x => x.date === today)) {
+          // 今日すでに記録がある場合でも「前回の別日メニュー」を優先候補に差し替える
+          byPart[part] = { part, date: w.date, items: [w] };
+        } else if (byPart[part].date === w.date) {
+          byPart[part].items.push(w);
+        }
+      });
+
+      return Object.values(byPart)
+        .sort((a, b) => b.date.localeCompare(a.date))
+        .slice(0, 5);
+    }
+
+    function renderWorkoutCloneMenuBar() {
+      const bar = document.getElementById('workout-clone-menu-bar');
+      if (!bar) return;
+      const partTargets = getRecentWorkoutCloneTargets();
+      if (partTargets.length === 0) {
+        bar.style.display = 'none';
+        return;
+      }
+
+      const today = getTodayStr();
+      const sortedDates = [...new Set(state.workouts.map(w => w.date))].sort().reverse();
+      const lastDay = sortedDates.find(d => d !== today) || sortedDates[0];
+      const lastDayCount = state.workouts.filter(w => w.date === lastDay).length;
+
+      bar.style.display = 'flex';
+      bar.innerHTML = `
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;">
+          <strong style="font-size:12.5px;color:var(--cyan);">⚡ 前回メニューを1タップで今日へ丸ごと複製</strong>
+          <span style="font-size:11px;color:var(--text-muted);">複製後、履歴の「編集」で重量・回数だけ3秒修正！</span>
+        </div>
+        <div class="chip-group">
+          <button type="button" class="quick-tap-btn cyan" onclick="clonePreviousWorkoutMenu('lastDay', '${lastDay}')">
+            📋 前回セッション丸ごと（${formatJapaneseDate(lastDay).replace(/（.）/, '')}・${lastDayCount}種目）
+          </button>
+          ${partTargets.map(t => `
+            <button type="button" class="quick-tap-btn cyan" onclick="clonePreviousWorkoutMenu('part', '${escapeHtml(t.part)}')">
+              📋 前回の${escapeHtml(t.part)}トレを複製（${t.items.length}種目）
+            </button>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function clonePreviousWorkoutMenu(mode, key) {
+      const targetDate = (document.getElementById('w-date') && document.getElementById('w-date').value) || getTodayStr();
+      let sourceItems = [];
+      let label = '';
+
+      if (mode === 'lastDay') {
+        sourceItems = state.workouts.filter(w => w.date === key);
+        label = `${formatJapaneseDate(key)}の全メニュー`;
+      } else {
+        const t = getRecentWorkoutCloneTargets().find(x => x.part === key);
+        if (t) {
+          sourceItems = t.items;
+          label = `前回の${t.part}トレ（${formatJapaneseDate(t.date)}）`;
+        }
+      }
+
+      if (sourceItems.length === 0) {
+        return showToast('複製元の前回メニューが見つかりませんでした', 'error');
+      }
+
+      const lvBefore = captureLevelSnapshot();
+      const baseNow = Date.now();
+      const createdIds = [];
+
+      sourceItems.forEach((src, i) => {
+        const newId = uid('w');
+        createdIds.push(newId);
+        state.workouts.push({
+          id: newId,
+          date: targetDate,
+          exerciseId: src.exerciseId,
+          sets: (src.sets || []).map(s => ({ weight: Number(s.weight) || 0, reps: Number(s.reps) || 0, memo: s.memo || '' })),
+          createdAt: baseNow + i
+        });
+      });
+
+      cachedAiEvalReport = null;
+      saveState();
+      renderAll();
+
+      const afterLv = computeAllLevels();
+      const gained = Math.max(0, afterLv.workout.xp - lvBefore.workoutXP);
+      const undoFn = () => {
+        const idSet = new Set(createdIds);
+        state.workouts = state.workouts.filter(w => !idSet.has(w.id));
+        cachedAiEvalReport = null;
+        saveState();
+        renderAll();
+        showToast(`${label}の複製を取り消しました`, 'info');
+      };
+
+      showToast(`📋 ${label}（${sourceItems.length}種目）を複製しました！（+${gained} XP）`, 'success', 6000, undoFn);
+      if (afterLv.workout.level > lvBefore.workoutLv) {
+        showToast(`🎉 筋トレ Lv.${afterLv.workout.level} にレベルアップ！`, 'pr', 4800);
+      }
+      if (afterLv.overall.level > lvBefore.overallLv) {
+        showToast(`⭐ 総合レベル Lv.${afterLv.overall.level} 到達！`, 'pr', 5200);
+      }
+    }
+
     function renderWorkoutTab() {
       initWorkoutFormDefaults();
+      renderWorkoutCloneMenuBar();
       renderWorkoutHistory();
       renderWorkoutLevelInline();
       renderPRBoard();
@@ -5199,8 +6105,15 @@ JSON配列のみを出力してください。`;
               <strong style="color:${b.status === 'finished' ? 'var(--gold)' : 'var(--emerald)'};">${pct}%</strong>
             </div>
             <div class="progress-bar"><div class="progress-fill ${b.status === 'finished' ? 'finished' : ''}" style="width:${pct}%;"></div></div>
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:11px;">
-              <button class="btn btn-sm btn-emerald-soft" onclick="selectQuickReadingBook('${b.id}');window.scrollTo({top:0,behavior:'smooth'});">📖 記録する</button>
+            ${b.status !== 'finished' ? `
+              <div class="quick-tap-row">
+                <button type="button" class="quick-tap-btn emerald" onclick="quickTapReading('${b.id}', 5)">+5p</button>
+                <button type="button" class="quick-tap-btn emerald" onclick="quickTapReading('${b.id}', 10)">+10p</button>
+                <button type="button" class="quick-tap-btn emerald" onclick="quickTapReading('${b.id}', 20)">+20p</button>
+              </div>
+            ` : ''}
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:9px;">
+              <button class="btn btn-sm btn-emerald-soft" onclick="selectQuickReadingBook('${b.id}');window.scrollTo({top:0,behavior:'smooth'});">📖 詳細記録</button>
               <div style="display:flex;gap:4px;">
                 <button class="btn btn-sm btn-ghost" onclick="openBookModal('${b.id}')">編集</button>
                 <button class="btn btn-sm btn-danger-soft" onclick="deleteBook('${b.id}')">削除</button>
@@ -5604,8 +6517,14 @@ JSON配列のみを出力してください。`;
               <strong style="color:${m.status === 'completed' ? 'var(--gold)' : 'var(--rose)'};">${pct}%</strong>
             </div>
             <div class="progress-bar"><div class="progress-fill ${m.status === 'completed' ? 'finished' : 'media'}" style="width:${pct}%;"></div></div>
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:11px;">
-              <button class="btn btn-sm btn-rose-soft" onclick="selectQuickMedia('${m.id}');window.scrollTo({top:0,behavior:'smooth'});">🎬 記録する</button>
+            ${m.status !== 'completed' ? `
+              <div class="quick-tap-row">
+                <button type="button" class="quick-tap-btn rose" onclick="quickTapMedia('${m.id}', 1)">+1話</button>
+                <button type="button" class="quick-tap-btn rose" onclick="quickTapMedia('${m.id}', 2)">+2話</button>
+              </div>
+            ` : ''}
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:9px;">
+              <button class="btn btn-sm btn-rose-soft" onclick="selectQuickMedia('${m.id}');window.scrollTo({top:0,behavior:'smooth'});">🎬 詳細記録</button>
               <div style="display:flex;gap:4px;">
                 <button class="btn btn-sm btn-ghost" onclick="openMediaModal('${m.id}')">編集</button>
                 <button class="btn btn-sm btn-danger-soft" onclick="deleteMediaItem('${m.id}')">削除</button>
