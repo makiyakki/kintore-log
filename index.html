@@ -2556,12 +2556,12 @@
        ========================================================================= */
     const MAX_LEVEL = 100;
 
-    // 1科目あたりの累計XPテーブル（レベルが上がるごとに必要XPが単調増加）
-    // 目安: Lv.10=1,295 / Lv.30=7,520 / Lv.50=18,890 / Lv.100=86,149 XP
+    // 1科目あたりの累計XPテーブル（統計データ校正・レベルが上がるごとに必要XPが単調増加）
+    // 目安: Lv.10=1,313 / Lv.30=9,236 / Lv.50=25,448 / Lv.70=52,621 / Lv.100=126,945 XP
     const SUBJECT_XP_TABLE = (() => {
       const cum = [0, 0];
       for (let lv = 1; lv < MAX_LEVEL; lv++) {
-        const step = Math.round(90 + 10.5 * lv + 0.04 * (lv * lv) + 0.025 * Math.pow(Math.max(0, lv - 48), 2.65));
+        const step = Math.round(70 + 14.5 * lv + 0.105 * (lv * lv) + 0.031 * Math.pow(Math.max(0, lv - 42), 2.52));
         cum.push(cum[lv] + step);
       }
       return cum;
@@ -2575,31 +2575,73 @@
       const cum = [0, 0];
       for (let lv = 1; lv < MAX_LEVEL; lv++) {
         const baseStep = SUBJECT_XP_TABLE[lv + 1] - SUBJECT_XP_TABLE[lv];
-        cum.push(cum[lv] + Math.max(25, Math.round(baseStep * 0.35)));
+        cum.push(cum[lv] + Math.max(25, Math.round(baseStep * 0.30)));
       }
       return cum;
     })();
 
-    // BIG3および主要種目の重量→レベル換算カーブ（ベンチ60kg=Lv.30 / 100kg=Lv.60 / MAX100）
+    // Strength Level（2015-2026 世界数千万リフト統計・日本人成人男性平均体重70kg基準）＆ SmartWorkout 2026実測データに基づく重量→レベル換算カーブ
+    // ベンチ: 初心者47kg / 60kg=Lv.30 / 中級中央値85kg=Lv.50 / 100kg=Lv.60 / 上級110kg=Lv.68 / エリート136kg=Lv.85 / 160kg=Lv.100
     const EXERCISE_WEIGHT_CURVES = {
-      'ex-bench':    [[0, 1], [60, 30], [100, 60], [130, 78], [155, 91], [180, 100]],
-      'ex-squat':    [[0, 1], [80, 30], [140, 60], [180, 78], [210, 91], [240, 100]],
-      'ex-deadlift': [[0, 1], [100, 30], [170, 60], [215, 78], [248, 91], [280, 100]],
-      'big3-total':  [[0, 1], [240, 30], [410, 60], [525, 78], [613, 91], [700, 100]],
-      'ex-incline':  [[0, 1], [24, 30], [40, 60], [52, 78], [62, 91], [72, 100]],
-      'ex-ohp':      [[0, 1], [40, 30], [65, 60], [82, 78], [96, 91], [110, 100]],
-      'ex-latpull':  [[0, 1], [55, 30], [85, 60], [105, 78], [122, 91], [140, 100]],
-      'ex-row':      [[0, 1], [60, 30], [95, 60], [118, 78], [138, 91], [155, 100]],
-      'ex-legpress': [[0, 1], [120, 30], [220, 60], [300, 78], [360, 91], [420, 100]],
-      'ex-curl':     [[0, 1], [12, 30], [22, 60], [28, 78], [34, 91], [40, 100]],
-      'ex-sideraise':[[0, 1], [8, 30], [15, 60], [20, 78], [25, 91], [30, 100]]
+      'ex-bench':    [[0, 1], [47, 23], [60, 30], [85, 50], [100, 60], [110, 68], [136, 85], [160, 100]],
+      'ex-squat':    [[0, 1], [62, 20], [86, 30], [116, 50], [149, 70], [185, 87], [215, 100]],
+      'ex-deadlift': [[0, 1], [75, 20], [103, 30], [137, 50], [175, 70], [216, 87], [250, 100]],
+      'big3-total':  [[0, 1], [184, 20], [253, 30], [348, 50], [434, 70], [537, 87], [625, 100]],
+      'ex-ohp':      [[0, 1], [30, 20], [40, 30], [54, 50], [70, 70], [88, 87], [105, 100]],
+      'ex-incline':  [[0, 1], [16, 20], [22, 30], [32, 50], [42, 70], [52, 87], [62, 100]],
+      'ex-latpull':  [[0, 1], [38, 20], [50, 30], [68, 50], [88, 70], [108, 87], [125, 100]],
+      'ex-row':      [[0, 1], [42, 20], [55, 30], [74, 50], [95, 70], [118, 87], [138, 100]],
+      'ex-legpress': [[0, 1], [90, 20], [130, 30], [190, 50], [260, 70], [330, 87], [400, 100]],
+      'ex-curl':     [[0, 1], [8, 20], [12, 30], [18, 50], [24, 70], [30, 87], [36, 100]],
+      'ex-sideraise':[[0, 1], [5, 20], [8, 30], [12, 50], [16, 70], [20, 87], [25, 100]]
     };
 
-    // BIG3 重量到達 節目マイルストーンボーナス（達成ごとに多めのXP）
+    // Strength Level 体重70kg男性基準のパーセンタイル閾値（Beginner 5% / Novice 20% / Intermediate 50% / Advanced 80% / Elite 95%）
+    const STRENGTH_STAT_BENCHMARKS = {
+      'ex-bench':    { beginner: 47, novice: 64, intermediate: 85, advanced: 110, elite: 136 },
+      'ex-squat':    { beginner: 62, novice: 86, intermediate: 116, advanced: 149, elite: 185 },
+      'ex-deadlift': { beginner: 75, novice: 103, intermediate: 137, advanced: 175, elite: 216 },
+      'big3-total':  { beginner: 184, novice: 253, intermediate: 348, advanced: 434, elite: 537 }
+    };
+
+    function getStrengthStatTier(exId, kg) {
+      const bm = STRENGTH_STAT_BENCHMARKS[exId];
+      const w = Number(kg) || 0;
+      if (!bm || w <= 0) return { label: '未記録', short: '未記録', badgeClass: 'badge-neutral' };
+      if (w >= bm.elite) return { label: 'エリート（トレーニー上位5%）', short: 'エリート 上位5%', badgeClass: 'badge-gold' };
+      if (w >= bm.advanced) return { label: '上級者（トレーニー上位20%）', short: '上級 上位20%', badgeClass: 'badge-gold' };
+      if (w >= bm.intermediate) return { label: '中級者（トレーニー中央値・上位50%）', short: '中級 上位50%', badgeClass: 'badge-cyan' };
+      if (w >= bm.novice) return { label: '初級者（トレーニー下位20%突破）', short: '初級 突破', badgeClass: 'badge-cyan' };
+      if (w >= bm.beginner) return { label: '初心者（一般男性平均超え）', short: '初心者', badgeClass: 'badge-neutral' };
+      return { label: 'スタート段階', short: 'スタート', badgeClass: 'badge-neutral' };
+    }
+
+    // 文化庁 令和5年度「国語に関する世論調査」基準（月0冊 62.6% / 月1-2冊 27.6% / 月3-4冊 6.0% / 月5-6冊 1.5% / 月7冊以上 1.8%、1冊平均250-300p）
+    function getReadingStatTier(totalPages, finishedBooks) {
+      const eqBooks = Math.max(finishedBooks || 0, Math.floor((totalPages || 0) / 270));
+      if (eqBooks <= 0 && (totalPages || 0) <= 0) return { label: '未記録（国内62.6%は月0冊）', short: 'スタート前' };
+      if (eqBooks >= 84 || totalPages >= 23000) return { label: '国内上位 1.8% 級（月7冊×1年相当）', short: '上位1.8%級' };
+      if (eqBooks >= 60 || totalPages >= 16500) return { label: '国内上位 3.3% 級（月5〜6冊×1年相当）', short: '上位3.3%級' };
+      if (eqBooks >= 36 || totalPages >= 10000) return { label: '国内上位 9.3% 級（月3〜4冊×1年相当）', short: '上位9.3%級' };
+      if (eqBooks >= 12 || totalPages >= 3200) return { label: '国内上位 37.4% 級（月1〜2冊×1年相当）', short: '上位37%級' };
+      return { label: '習慣スタート層（日本の読書層入り）', short: '習慣化中' };
+    }
+
+    // DTI エンタミート全国2,000人調査基準（見ない48.3% / 1-2本 28.0% / 3-4本 11.3% / 10本以上 6.4%）
+    function getMediaStatTier(totalEpisodes, completedItems) {
+      const eqTitles = Math.max(completedItems || 0, Math.floor((totalEpisodes || 0) / 12));
+      if (eqTitles <= 0 && (totalEpisodes || 0) <= 0) return { label: '未記録（全国48.3%は未視聴）', short: 'スタート前' };
+      if (eqTitles >= 40) return { label: 'ヘビー視聴層・上位 6.4% 級（10本+/クール相当）', short: '上位6.4%級' };
+      if (eqTitles >= 20) return { label: 'アニメ・ドラマ好き層・上位 12% 級（5本+/クール相当）', short: '上位12%級' };
+      if (eqTitles >= 12) return { label: 'ミドル視聴層・上位 23.7% 級（3〜4本/クール相当）', short: '上位24%級' };
+      return { label: 'ライト視聴層（視聴者グループ入り）', short: 'ライト層' };
+    }
+
+    // BIG3 重量到達 節目マイルストーンボーナス（Strength Level 70kg階級基準に整合）
     const BIG3_MILESTONES = {
-      'ex-bench':    [{ kg: 40, xp: 150 }, { kg: 60, xp: 350 }, { kg: 80, xp: 550 }, { kg: 100, xp: 900 }, { kg: 120, xp: 1300 }, { kg: 140, xp: 1800 }],
-      'ex-squat':    [{ kg: 60, xp: 150 }, { kg: 80, xp: 350 }, { kg: 100, xp: 550 }, { kg: 140, xp: 900 }, { kg: 180, xp: 1400 }, { kg: 200, xp: 1800 }],
-      'ex-deadlift': [{ kg: 80, xp: 150 }, { kg: 100, xp: 350 }, { kg: 140, xp: 550 }, { kg: 170, xp: 900 }, { kg: 200, xp: 1400 }, { kg: 240, xp: 1800 }]
+      'ex-bench':    [{ kg: 45, xp: 150 }, { kg: 60, xp: 300 }, { kg: 85, xp: 550 }, { kg: 100, xp: 850 }, { kg: 110, xp: 1100 }, { kg: 135, xp: 1650 }],
+      'ex-squat':    [{ kg: 60, xp: 150 }, { kg: 85, xp: 300 }, { kg: 115, xp: 550 }, { kg: 150, xp: 1000 }, { kg: 185, xp: 1500 }, { kg: 215, xp: 2000 }],
+      'ex-deadlift': [{ kg: 75, xp: 150 }, { kg: 100, xp: 300 }, { kg: 135, xp: 550 }, { kg: 175, xp: 1000 }, { kg: 215, xp: 1500 }, { kg: 250, xp: 2000 }]
     };
 
     function xpToLevelInfo(rawXp, table = SUBJECT_XP_TABLE) {
@@ -2695,13 +2737,15 @@
     function computeAllLevels() {
       const { prBySessionId, boardByExId } = computeWorkoutAnalytics();
 
-      /* -------- 1. 筋トレ XP ＆ BIG3・個別種目レベル -------- */
+      /* -------- 1. 筋トレ XP ＆ BIG3・個別種目レベル（Strength Level・国内統計ベース） -------- */
       let totalVolume = 0;
       let weightPRCount = 0;
       let rmPRCount = 0;
+      const workoutDatesSet = new Set();
       const exerciseStats = {};
 
       state.workouts.forEach(w => {
+        if (w.date) workoutDatesSet.add(w.date);
         const an = prBySessionId[w.id] || { volume: 0, maxWeight: 0, max1RM: 0, isPR: false, prTypes: [] };
         totalVolume += an.volume;
         const isWPr = an.prTypes && an.prTypes.includes('重量');
@@ -2721,11 +2765,14 @@
         if (an.max1RM > es.max1RM) es.max1RM = an.max1RM;
       });
 
+      const workoutDays = workoutDatesSet.size;
       const uniqueExercisesCount = Object.keys(exerciseStats).length;
-      const volumeXP = Math.round(totalVolume * 0.04);
-      const sessionXP = state.workouts.length * 40;
-      const firstExXP = uniqueExercisesCount * 120;
-      const prBonusXP = weightPRCount * 280 + rmPRCount * 200;
+      // 統計校正: 週3回×半年(Novice)≈Lv.33〜35 / 2年(Intermediate)≈Lv.57〜60 / 5年(Advanced)≈Lv.85 / 8年(Elite)≈Lv.100
+      const volumeXP = Math.round(totalVolume * 0.002);
+      const dayXP = workoutDays * 30;
+      const sessionXP = state.workouts.length * 6;
+      const firstExXP = uniqueExercisesCount * 90;
+      const prBonusXP = weightPRCount * 180 + rmPRCount * 110;
 
       // BIG3 重量マイルストーンボーナス＆個別重量レベル
       let big3MilestoneXP = 0;
@@ -2753,26 +2800,31 @@
         });
         const nextMs = milestones.find(ms => maxWeight < ms.kg) || null;
         const wLv = calcWeightLevel(maxWeight, EXERCISE_WEIGHT_CURVES[exId]);
+        const statTier = getStrengthStatTier(exId, Math.max(maxWeight, max1RM));
         big3[exId] = {
           id: exId,
           name: getExerciseById(exId).name,
           maxWeight,
           max1RM,
           ...wLv,
+          statTier,
           achievedCount,
           nextMilestone: nextMs
         };
       });
 
+      const big3TotalMaxWeight = Math.round(big3TotalWeight * 10) / 10;
+      const big3TotalMax1RM = Math.round(big3Total1RM * 10) / 10;
       big3.total = {
         id: 'big3-total',
         name: 'BIG3 合計重量',
-        maxWeight: Math.round(big3TotalWeight * 10) / 10,
-        max1RM: Math.round(big3Total1RM * 10) / 10,
-        ...calcWeightLevel(big3TotalWeight, EXERCISE_WEIGHT_CURVES['big3-total'])
+        maxWeight: big3TotalMaxWeight,
+        max1RM: big3TotalMax1RM,
+        ...calcWeightLevel(big3TotalMaxWeight, EXERCISE_WEIGHT_CURVES['big3-total']),
+        statTier: getStrengthStatTier('big3-total', Math.max(big3TotalMaxWeight, big3TotalMax1RM))
       };
 
-      const workoutTotalXP = volumeXP + sessionXP + firstExXP + prBonusXP + big3MilestoneXP;
+      const workoutTotalXP = volumeXP + dayXP + sessionXP + firstExXP + prBonusXP + big3MilestoneXP;
       const workoutLevelInfo = xpToLevelInfo(workoutTotalXP, SUBJECT_XP_TABLE);
 
       // 個別種目レベル一覧（記録のある全種目）
@@ -2789,7 +2841,7 @@
           };
         }
         // 自重・カスタム種目は個別種目XPベースでLv.1〜100
-        const exXp = Math.round(es.volume * 0.05) + es.sessions * 80 + es.sets * 15 + es.prs * 220;
+        const exXp = Math.round(es.volume * 0.01) + es.sessions * 45 + es.sets * 8 + es.prs * 150;
         const lvInfo = xpToLevelInfo(exXp, CATEGORY_XP_TABLE);
         return {
           id: exId, name: ex.name, part: ex.part, mode: 'xp',
@@ -2799,7 +2851,7 @@
         };
       }).sort((a, b) => b.level - a.level || b.sessions - a.sessions);
 
-      /* -------- 2. 読書 XP ＆ 書籍数・ページ数・カテゴリー別レベル -------- */
+      /* -------- 2. 読書 XP ＆ 書籍数・ページ数・カテゴリー別レベル（文化庁統計ベース） -------- */
       const loggedPagesByBook = {};
       let orphanReadPages = 0;
       let readingNoteCount = 0;
@@ -2849,20 +2901,22 @@
         ensureReadGenre(gName).noteCount += notesByGenre[gName];
       });
 
+      // 統計校正: 月1冊×1年(12冊/3,000p・国内上位37.4%)≈Lv.22 / 7,500p(25冊)≈Lv.34 / 15,000p(50冊)≈Lv.49-50 / 月7冊×1年(国内上位1.8%)≈Lv.61 / 280冊≈Lv.100
       const readPageXP = Math.round(totalReadPages * 1);
-      const readNewBookXP = totalBooksCount * 60;
-      const readFinishedXP = finishedBooksCount * 300;
-      const readNoteXP = readingNoteCount * 20;
+      const readNewBookXP = totalBooksCount * 35;
+      const readFinishedXP = finishedBooksCount * 145;
+      const readNoteXP = readingNoteCount * 12;
       const readingTotalXP = readPageXP + readNewBookXP + readFinishedXP + readNoteXP;
       const readingLevelInfo = xpToLevelInfo(readingTotalXP, SUBJECT_XP_TABLE);
+      const readingStatTier = getReadingStatTier(totalReadPages, finishedBooksCount);
 
       const readingCategories = Object.values(genreMap).map(g => {
-        const xp = Math.round(g.pages * 1) + g.booksCount * 60 + g.finishedCount * 300 + g.noteCount * 20;
+        const xp = Math.round(g.pages * 1) + g.booksCount * 35 + g.finishedCount * 145 + g.noteCount * 12;
         const lvInfo = xpToLevelInfo(xp, CATEGORY_XP_TABLE);
         return { ...g, ...lvInfo };
       }).sort((a, b) => b.xp - a.xp);
 
-      /* -------- 3. アニメ・ドラマ（映像）XP ＆ 種別・ジャンル別レベル -------- */
+      /* -------- 3. アニメ・ドラマ（映像）XP ＆ 種別・ジャンル別レベル（DTI全国調査ベース） -------- */
       const loggedEpsByMedia = {};
       const loggedMinByMedia = {};
       let orphanEps = 0, orphanMin = 0, mediaNoteCount = 0;
@@ -2925,22 +2979,24 @@
         ensureMediaGenre(gName).notes += mediaNotesByGenre[gName];
       });
 
-      const mediaEpXP = totalMediaEps * 20;
-      const mediaMinXP = Math.round(totalMediaMin * 0.5);
-      const mediaNewXP = totalMediaCount * 80;
-      const mediaCompXP = completedMediaCount * 350;
-      const mediaNoteXP = mediaNoteCount * 20;
+      // 統計校正: 1作品完走(12話)≈本1冊読了と同等(約500XP) / 中級1年(14本・上位24%)≈Lv.25 / ヘビー1年(48本・上位6.4%)≈Lv.48 / 5年殿堂(250本)≈Lv.98-100
+      const mediaEpXP = totalMediaEps * 14;
+      const mediaMinXP = Math.round(totalMediaMin * 0.3);
+      const mediaNewXP = totalMediaCount * 45;
+      const mediaCompXP = completedMediaCount * 180;
+      const mediaNoteXP = mediaNoteCount * 12;
       const mediaTotalXP = mediaEpXP + mediaMinXP + mediaNewXP + mediaCompXP + mediaNoteXP;
       const mediaLevelInfo = xpToLevelInfo(mediaTotalXP, SUBJECT_XP_TABLE);
+      const mediaStatTier = getMediaStatTier(totalMediaEps, completedMediaCount);
 
       const mediaCategories = Object.values(mediaGenreMap).map(g => {
-        const xp = g.eps * 20 + Math.round(g.mins * 0.5) + g.count * 80 + g.completed * 350 + g.notes * 20;
+        const xp = g.eps * 14 + Math.round(g.mins * 0.3) + g.count * 45 + g.completed * 180 + g.notes * 12;
         return { ...g, ...xpToLevelInfo(xp, CATEGORY_XP_TABLE) };
       }).sort((a, b) => b.xp - a.xp);
 
       const mediaByType = ['anime', 'drama'].map(k => {
         const t = mediaTypeMap[k];
-        const xp = t.eps * 20 + Math.round(t.mins * 0.5) + t.count * 80 + t.completed * 350 + t.notes * 20;
+        const xp = t.eps * 14 + Math.round(t.mins * 0.3) + t.count * 45 + t.completed * 180 + t.notes * 12;
         return { key: k, ...t, ...xpToLevelInfo(xp, CATEGORY_XP_TABLE) };
       });
 
@@ -2956,6 +3012,7 @@
         workout: {
           ...workoutLevelInfo,
           totalVolume: Math.round(totalVolume),
+          workoutDays,
           sessions: state.workouts.length,
           uniqueExercisesCount,
           weightPRCount,
@@ -2963,7 +3020,7 @@
           big3,
           big3MilestoneHits,
           individualExercises,
-          breakdown: { volumeXP, sessionXP, firstExXP, prBonusXP, big3MilestoneXP }
+          breakdown: { volumeXP, dayXP, sessionXP, firstExXP, prBonusXP, big3MilestoneXP }
         },
         reading: {
           ...readingLevelInfo,
@@ -2971,6 +3028,7 @@
           totalBooks: totalBooksCount,
           finishedBooks: finishedBooksCount,
           noteCount: readingNoteCount,
+          statTier: readingStatTier,
           categories: readingCategories,
           breakdown: { pageXP: readPageXP, newBookXP: readNewBookXP, finishedXP: readFinishedXP, noteXP: readNoteXP }
         },
@@ -2981,6 +3039,7 @@
           totalItems: totalMediaCount,
           completedItems: completedMediaCount,
           noteCount: mediaNoteCount,
+          statTier: mediaStatTier,
           byType: mediaByType,
           categories: mediaCategories,
           breakdown: { epXP: mediaEpXP, minXP: mediaMinXP, newXP: mediaNewXP, completedXP: mediaCompXP, noteXP: mediaNoteXP }
@@ -3108,7 +3167,7 @@
 
       el.innerHTML = `
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
-          <div style="font-weight:800;font-size:14px;">筋トレ総合 <span style="color:var(--cyan);font-size:18px;" class="tabular">Lv.${w.level}</span> <span style="font-size:11.5px;color:var(--text-muted);" class="tabular">/ ${MAX_LEVEL}（${w.xp.toLocaleString()} XP）</span></div>
+          <div style="font-weight:800;font-size:14px;">筋トレ総合 <span style="color:var(--cyan);font-size:18px;" class="tabular">Lv.${w.level}</span> <span style="font-size:11.5px;color:var(--text-muted);" class="tabular">/ ${MAX_LEVEL}（${w.xp.toLocaleString()} XP ・ 実施 ${w.workoutDays}日）</span></div>
           <span style="font-size:11.5px;color:var(--text-secondary);" class="tabular">${w.isMax ? 'MAX到達' : `次Lvまであと ${w.remainingXP.toLocaleString()} XP`}</span>
         </div>
         <div class="xp-bar-track" style="margin-bottom:12px;"><div class="xp-bar-fill cyan" style="width:${w.progressPct}%;"></div></div>
@@ -3121,7 +3180,7 @@
               </div>
               <div style="display:flex;justify-content:space-between;align-items:baseline;" class="tabular">
                 <span style="font-size:17px;font-weight:800;color:${item.id === 'big3-total' ? 'var(--gold)' : 'var(--cyan)'};">${item.maxWeight} kg</span>
-                <span style="font-size:11px;color:var(--text-muted);">1RM ${item.max1RM}kg</span>
+                <span class="badge ${item.statTier.badgeClass}" style="font-size:10px;">${escapeHtml(item.statTier.short)}</span>
               </div>
               <div class="xp-bar-track" style="height:6px;"><div class="xp-bar-fill ${item.id === 'big3-total' ? 'gold' : 'cyan'}" style="width:${item.progressPct}%;"></div></div>
               <div style="font-size:11px;color:var(--text-secondary);" class="tabular">
@@ -3141,8 +3200,9 @@
 
       el.innerHTML = `
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
-          <div style="font-weight:800;font-size:14px;">
-            読書総合 <span style="color:var(--emerald);font-size:18px;" class="tabular">Lv.${r.level}</span>
+          <div style="font-weight:800;font-size:14px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
+            <span>読書総合 <span style="color:var(--emerald);font-size:18px;" class="tabular">Lv.${r.level}</span></span>
+            <span class="badge badge-emerald">${escapeHtml(r.statTier.short)}</span>
             <span style="font-size:11.5px;color:var(--text-muted);" class="tabular">/ ${MAX_LEVEL}（${r.xp.toLocaleString()} XP ｜ 累計 ${r.totalPages.toLocaleString()}p ・ 登録 ${r.totalBooks}冊 ・ 読了 ${r.finishedBooks}冊）</span>
           </div>
           <span style="font-size:11.5px;color:var(--text-secondary);" class="tabular">${r.isMax ? 'MAX到達' : `次Lvまであと ${r.remainingXP.toLocaleString()} XP`}</span>
@@ -3177,8 +3237,9 @@
 
       el.innerHTML = `
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
-          <div style="font-weight:800;font-size:14px;">
-            アニメ・ドラマ総合 <span style="color:var(--rose);font-size:18px;" class="tabular">Lv.${m.level}</span>
+          <div style="font-weight:800;font-size:14px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
+            <span>アニメ・ドラマ総合 <span style="color:var(--rose);font-size:18px;" class="tabular">Lv.${m.level}</span></span>
+            <span class="badge badge-rose">${escapeHtml(m.statTier.short)}</span>
             <span style="font-size:11.5px;color:var(--text-muted);" class="tabular">/ ${MAX_LEVEL}（${m.xp.toLocaleString()} XP ｜ 累計 ${m.totalEpisodes}話 ・ 登録 ${m.totalItems}本 ・ 完走 ${m.completedItems}本）</span>
           </div>
           <span style="font-size:11.5px;color:var(--text-secondary);" class="tabular">${m.isMax ? 'MAX到達' : `次Lvまであと ${m.remainingXP.toLocaleString()} XP`}</span>
@@ -3311,18 +3372,21 @@
       // 🏋️ 筋トレ詳細（BIG3 + 個別種目 + XP内訳）
       const w = d.workout;
       const big3Cards = [w.big3['ex-bench'], w.big3['ex-squat'], w.big3['ex-deadlift'], w.big3.total].map(item => {
-        const refText = item.id === 'ex-bench' ? '目安: 60kg=Lv.30 / 100kg=Lv.60 / 180kg=Lv.100'
-          : item.id === 'ex-squat' ? '目安: 80kg=Lv.30 / 140kg=Lv.60 / 240kg=Lv.100'
-          : item.id === 'ex-deadlift' ? '目安: 100kg=Lv.30 / 170kg=Lv.60 / 280kg=Lv.100'
-          : '目安: 240kg=Lv.30 / 410kg=Lv.60 / 700kg=Lv.100';
+        const refText = item.id === 'ex-bench' ? '統計目安(70kg男性): 60kg=Lv.30 / 85kg(中央値)=Lv.50 / 100kg=Lv.60 / 160kg=Lv.100'
+          : item.id === 'ex-squat' ? '統計目安(70kg男性): 86kg=Lv.30 / 116kg(中央値)=Lv.50 / 149kg(上級)=Lv.70 / 215kg=Lv.100'
+          : item.id === 'ex-deadlift' ? '統計目安(70kg男性): 103kg=Lv.30 / 137kg(中央値)=Lv.50 / 175kg(上級)=Lv.70 / 250kg=Lv.100'
+          : '統計目安(70kg男性): 253kg=Lv.30 / 348kg(中央値)=Lv.50 / 434kg(上級)=Lv.70 / 625kg=Lv.100';
         return `<div class="big3-card ${item.id === 'big3-total' ? 'total-card' : ''}">
           <div style="display:flex;justify-content:space-between;align-items:center;">
             <strong style="font-size:13.5px;">${escapeHtml(item.name)}</strong>
             <span class="badge ${item.id === 'big3-total' ? 'badge-gold' : 'badge-cyan'} tabular" style="font-size:12px;">Lv.${item.level} / 100</span>
           </div>
-          <div style="display:flex;justify-content:space-between;align-items:baseline;" class="tabular">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:6px;" class="tabular">
             <span style="font-size:20px;font-weight:900;color:${item.id === 'big3-total' ? 'var(--gold)' : 'var(--cyan)'};">${item.maxWeight} kg</span>
             <span style="font-size:11.5px;color:var(--text-secondary);">推定1RM ${item.max1RM}kg</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+            <span class="badge ${item.statTier.badgeClass}" style="font-size:10.5px;">📊 ${escapeHtml(item.statTier.label)}</span>
           </div>
           <div class="xp-bar-track" style="height:7px;"><div class="xp-bar-fill ${item.id === 'big3-total' ? 'gold' : 'cyan'}" style="width:${item.progressPct}%;"></div></div>
           <div style="font-size:11px;color:var(--text-primary);" class="tabular">
@@ -3335,13 +3399,14 @@
 
       document.getElementById('levels-workout-detail').innerHTML = `
         <div class="cell-meta-row" style="margin-bottom:12px;">
-          <span class="badge badge-neutral tabular">ボリュームXP: +${w.breakdown.volumeXP.toLocaleString()}</span>
-          <span class="badge badge-neutral tabular">セッションXP: +${w.breakdown.sessionXP.toLocaleString()} (${w.sessions}回)</span>
+          <span class="badge badge-cyan tabular">実施日XP: +${w.breakdown.dayXP.toLocaleString()} (${w.workoutDays}日)</span>
+          <span class="badge badge-neutral tabular">ボリュームXP: +${w.breakdown.volumeXP.toLocaleString()} (${Math.round(w.totalVolume / 1000 * 10) / 10}t)</span>
+          <span class="badge badge-neutral tabular">種目ログXP: +${w.breakdown.sessionXP.toLocaleString()} (${w.sessions}件)</span>
           <span class="badge badge-cyan tabular">新種目ボーナス: +${w.breakdown.firstExXP.toLocaleString()} (${w.uniqueExercisesCount}種目)</span>
           <span class="badge badge-gold tabular">🏆 PR更新ボーナス: +${w.breakdown.prBonusXP.toLocaleString()} (重量${w.weightPRCount}回 / 1RM${w.rmPRCount}回)</span>
           <span class="badge badge-gold tabular">💪 BIG3節目ボーナス: +${w.breakdown.big3MilestoneXP.toLocaleString()}</span>
         </div>
-        <div style="font-size:12.5px;font-weight:700;color:var(--text-secondary);margin-bottom:8px;">BIG3 重量別レベル＆BIG3合計</div>
+        <div style="font-size:12.5px;font-weight:700;color:var(--text-secondary);margin-bottom:8px;">BIG3 重量別レベル＆BIG3合計（Strength Level 体重70kg男性統計基準）</div>
         <div class="big3-grid" style="margin-bottom:16px;">${big3Cards}</div>
         <div style="font-size:12.5px;font-weight:700;color:var(--text-secondary);margin-bottom:8px;">個別種目レベル一覧（記録済み全種目）</div>
         ${w.individualExercises.length === 0
@@ -3370,7 +3435,8 @@
       // 📖 読書詳細（冊数・ページ数 + カテゴリー別レベル）
       const r = d.reading;
       document.getElementById('levels-reading-detail').innerHTML = `
-        <div class="cell-meta-row" style="margin-bottom:12px;">
+        <div class="cell-meta-row" style="margin-bottom:10px;">
+          <span class="badge badge-emerald">📊 統計水準：${escapeHtml(r.statTier.label)}</span>
           <span class="badge badge-emerald tabular">ページXP: +${r.breakdown.pageXP.toLocaleString()} (${r.totalPages.toLocaleString()}p)</span>
           <span class="badge badge-gold tabular">📚 新規書籍ボーナス: +${r.breakdown.newBookXP.toLocaleString()} (${r.totalBooks}冊)</span>
           <span class="badge badge-gold tabular">🎉 読了ボーナス: +${r.breakdown.finishedXP.toLocaleString()} (${r.finishedBooks}冊)</span>
@@ -3408,7 +3474,8 @@
       // 🎬 アニメ・ドラマ詳細（種別 + ジャンル別レベル）
       const m = d.media;
       document.getElementById('levels-media-detail').innerHTML = `
-        <div class="cell-meta-row" style="margin-bottom:12px;">
+        <div class="cell-meta-row" style="margin-bottom:10px;">
+          <span class="badge badge-rose">📊 統計水準：${escapeHtml(m.statTier.label)}</span>
           <span class="badge badge-rose tabular">話数XP: +${m.breakdown.epXP.toLocaleString()} (${m.totalEpisodes}話)</span>
           <span class="badge badge-neutral tabular">視聴時間XP: +${m.breakdown.minXP.toLocaleString()} (${m.totalMinutes}分)</span>
           <span class="badge badge-gold tabular">🎬 新規作品ボーナス: +${m.breakdown.newXP.toLocaleString()} (${m.totalItems}本)</span>
@@ -3456,41 +3523,58 @@
         }
       `;
 
-      // XPルール＆必要XPカーブ目安表
-      const milestoneLvs = [5, 10, 20, 30, 40, 50, 60, 75, 90, 100];
+      // XPルール＆必要XPカーブ目安表（統計データ校正済み）
+      const milestoneLvs = [5, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100];
+      const lvBenchmarkHint = {
+        5: '1冊読了 / 1作品完走 / 初週筋トレ',
+        10: '習慣スタート期（約1ヶ月）',
+        20: '読書 月1冊×1年(国内上位37%)',
+        30: '読書 約7,500p(25冊) / 筋トレ半年(Novice)',
+        40: '読書 月3-4冊×1年(上位9%) / 筋トレ1年',
+        50: '読書 約15,000p(50冊) / アニメヘビー1年',
+        60: '筋トレ2年(Strength Level中央値50%) / 月7冊×1年(上位1.8%)',
+        70: '筋トレ3年(ベンチ100kg級) / 映像ヘビー2年',
+        80: '多読3年(約180冊) / 筋トレ4-5年',
+        90: '筋トレ5年+(上級 上位20%) / 超多読層',
+        100: 'MAX到達（筋トレエリート上位5% / 多読280冊+ / 殿堂級）'
+      };
       document.getElementById('levels-xp-guide').innerHTML = `
         <div class="xp-rule-grid">
           <div class="level-item-card">
             <strong style="color:var(--cyan);">🏋️ 筋トレ XP＆節目ボーナス</strong>
             <div style="font-size:12px;color:var(--text-secondary);line-height:1.7;">
-              ・総ボリューム 100kg ごとに <strong>+4 XP</strong><br>
-              ・トレーニング記録：<strong>+40 XP</strong> / 回<br>
-              ・🌟 新種目の初記録：<strong>+120 XP</strong><br>
-              ・🏆 最大重量 PR更新：<strong>+280 XP</strong><br>
-              ・🏆 推定1RM PR更新：<strong>+200 XP</strong><br>
-              ・💪 BIG3重量節目（60/80/100kg〜）：<strong>+150〜+1,800 XP</strong>
+              ・トレーニング実施日：<strong>+30 XP</strong> / 日<br>
+              ・総ボリューム 500kg ごとに <strong>+1 XP</strong> ／ 種目記録：<strong>+6 XP</strong><br>
+              ・🌟 新種目の初記録：<strong>+90 XP</strong><br>
+              ・🏆 最大重量 PR更新：<strong>+180 XP</strong> ／ 推定1RM更新：<strong>+110 XP</strong><br>
+              ・💪 BIG3重量節目（Strength Level 70kg階級基準）：<strong>+150〜+2,000 XP</strong>
             </div>
           </div>
           <div class="level-item-card">
             <strong style="color:var(--emerald);">📖 読書 XP＆節目ボーナス</strong>
             <div style="font-size:12px;color:var(--text-secondary);line-height:1.7;">
               ・読んだページ数：<strong>1p = 1 XP</strong><br>
-              ・🌟 新しい本の登録：<strong>+60 XP</strong> / 冊<br>
-              ・🎉 本の読了：<strong>+300 XP</strong> / 冊<br>
-              ・✍️ ひとことメモ・引用：<strong>+20 XP</strong> / 件<br>
-              ・ジャンル別の読書レベルも自動集計！
+              ・🌟 新しい本の登録：<strong>+35 XP</strong> / 冊<br>
+              ・🎉 本の読了：<strong>+145 XP</strong> / 冊（250p読了で計約430〜450 XP）<br>
+              ・✍️ ひとことメモ・引用：<strong>+12 XP</strong> / 件<br>
+              ・ジャンル別読書レベルも統計スケールで自動集計
             </div>
           </div>
           <div class="level-item-card">
             <strong style="color:var(--rose);">🎬 アニメ・ドラマ XP＆節目ボーナス</strong>
             <div style="font-size:12px;color:var(--text-secondary);line-height:1.7;">
-              ・視聴話数：<strong>1話 = 20 XP</strong><br>
-              ・視聴時間：<strong>1分 = 0.5 XP</strong><br>
-              ・🌟 新しい作品の登録：<strong>+80 XP</strong> / 本<br>
-              ・🎉 全話完走（視聴済み）：<strong>+350 XP</strong> / 本<br>
-              ・✍️ 感想・セリフメモ：<strong>+20 XP</strong> / 件
+              ・視聴話数：<strong>1話 = 14 XP</strong> ／ 視聴時間：<strong>1分 = 0.3 XP</strong><br>
+              ・🌟 新しい作品の登録：<strong>+45 XP</strong> / 本<br>
+              ・🎉 全話完走：<strong>+180 XP</strong> / 本（12話完走で本1冊読了と同等の約500 XP）<br>
+              ・✍️ 感想・セリフメモ：<strong>+12 XP</strong> / 件
             </div>
           </div>
+        </div>
+        <div style="margin-top:12px;padding:11px 13px;border-radius:10px;background:var(--bg-elevated);border:1px solid var(--border);font-size:11.5px;color:var(--text-secondary);line-height:1.65;">
+          <strong style="color:var(--text-primary);">📊 参照した実測・公的統計データ（3科目バランス校正）</strong><br>
+          ・<strong>筋トレ</strong>：Strength Level（2015–2026 世界数千万リフト統計・体重70kg男性基準：ベンチ 初級64 / 中級85 / 上級110 / エリート136kg、スクワット 中級116kg、デッドリフト 中級137kg、BIG3合計 中級348kg）、SmartWorkout実測データ、笹川スポーツ財団・厚生労働省推奨頻度（週2〜3回）<br>
+          ・<strong>読書</strong>：文化庁 令和5年度「国語に関する世論調査」（月0冊 62.6% / 月1〜2冊 27.6%［上位37.4%］ / 月3〜4冊 6.0%［上位9.3%］ / 月5〜6冊 1.5%［上位3.3%］ / 月7冊以上 1.8%［上位1.8%］）、国内書籍平均250〜300p/冊<br>
+          ・<strong>アニメ・ドラマ</strong>：DTI エンタミート全国2,000人視聴調査（未視聴 48.3% / 1〜2本 28.0% / 3〜4本 11.3%［上位23.7%］ / 10本以上 6.4%［上位6.4%］）
         </div>
         <div style="margin-top:14px;overflow-x:auto;">
           <table class="xp-table-mini tabular">
@@ -3498,8 +3582,9 @@
               <tr>
                 <th>到達レベル</th>
                 <th>次Lvへの必要XP</th>
-                <th>1科目 累計XP目安</th>
-                <th>総合レベル 累計XP (3科目合計)</th>
+                <th>1科目 累計XP</th>
+                <th>総合 累計XP (3科目計)</th>
+                <th>統計ベース到達目安</th>
               </tr>
             </thead>
             <tbody>
@@ -3510,6 +3595,7 @@
                   <td>${lv === 100 ? '—' : `+${step.toLocaleString()} XP`}</td>
                   <td>${SUBJECT_XP_TABLE[lv].toLocaleString()} XP</td>
                   <td style="color:var(--gold);font-weight:700;">${OVERALL_XP_TABLE[lv].toLocaleString()} XP</td>
+                  <td style="font-size:11.5px;color:var(--text-secondary);">${lvBenchmarkHint[lv] || ''}</td>
                 </tr>`;
               }).join('')}
             </tbody>
@@ -3543,14 +3629,14 @@
       if (bench.maxWeight > 0 && !bench.isMax) {
         missions.push({
           subject: '筋トレ',
-          title: `ベンチプレスで ${Math.ceil(bench.nextWeight * 2) / 2}kg を更新しよう（現在 ${bench.maxWeight}kg / Lv.${bench.level}）`,
-          bonusHint: '重量PR更新 +280 XP'
+          title: `ベンチプレスで ${Math.ceil(bench.nextWeight * 2) / 2}kg を更新しよう（現在 ${bench.maxWeight}kg / Lv.${bench.level}・${bench.statTier.short}）`,
+          bonusHint: '重量PR更新 +180 XP'
         });
       } else {
         missions.push({
           subject: '筋トレ',
           title: `BIG3（ベンチ・スクワット・デッドリフト）のいずれかを記録しよう`,
-          bonusHint: '新種目 +120 XP〜'
+          bonusHint: '新種目 +90 XP + 実施日 +30 XP'
         });
       }
       if (readingBook) {
@@ -3558,13 +3644,13 @@
         missions.push({
           subject: '読書',
           title: `読書中の『${readingBook.title}』をあと ${remP}p 読んで読了を目指そう`,
-          bonusHint: `読了ボーナス +300 XP + ${remP} XP`
+          bonusHint: `読了ボーナス +145 XP + ${remP} XP`
         });
       } else {
         missions.push({
           subject: '読書',
           title: `新しい本を1冊本棚に登録して最初の10ページを読もう`,
-          bonusHint: '新規書籍 +60 XP'
+          bonusHint: '新規書籍 +35 XP'
         });
       }
       if (watchingMedia) {
@@ -3572,13 +3658,13 @@
         missions.push({
           subject: 'アニメ・ドラマ',
           title: `視聴中の『${watchingMedia.title}』をあと ${remE}話 見て全話完走しよう`,
-          bonusHint: `完走ボーナス +350 XP`
+          bonusHint: `完走ボーナス +180 XP`
         });
       } else {
         missions.push({
           subject: 'アニメ・ドラマ',
           title: `気になるアニメ・ドラマを1作品登録して1話記録しよう`,
-          bonusHint: '新規作品 +80 XP'
+          bonusHint: '新規作品 +45 XP'
         });
       }
 
@@ -3586,12 +3672,12 @@
       const topMediaCat = d.media.categories[0];
 
       return {
-        source: 'スマート自動査定',
+        source: 'スマート自動査定（統計基準）',
         rankTitle: d.overall.rankTitle,
-        overallComment: `総合 Lv.${d.overall.level}（${d.overall.xp.toLocaleString()} XP）到達中！次の総合 Lv.${Math.min(MAX_LEVEL, d.overall.level + 1)} まであと ${d.overall.remainingXP.toLocaleString()} XP です。節目の記録（PR更新・読了・全話完走）を狙うと一気にXPが伸びます。`,
-        workoutEval: `Lv.${d.workout.level}（${d.workout.xp.toLocaleString()} XP）。BIG3合計 ${d.workout.big3.total.maxWeight}kg（Lv.${d.workout.big3.total.level}）、ベンチ ${bench.maxWeight}kg（Lv.${bench.level}）。PR更新は計 ${d.workout.weightPRCount + d.workout.rmPRCount}回達成。`,
-        readingEval: `Lv.${d.reading.level}（${d.reading.xp.toLocaleString()} XP）。累計 ${d.reading.totalPages.toLocaleString()}ページ・読了 ${d.reading.finishedBooks}冊。${topReadCat ? `得意カテゴリーは「${topReadCat.genre}（Lv.${topReadCat.level}）」です。` : 'まずは1冊目の登録からスタート！'}`,
-        mediaEval: `Lv.${d.media.level}（${d.media.xp.toLocaleString()} XP）。累計 ${d.media.totalEpisodes}話・完走 ${d.media.completedItems}本。${topMediaCat ? `最も見ているジャンルは「${topMediaCat.genre}（Lv.${topMediaCat.level}）」です。` : 'お気に入り作品を登録して視聴ログを残しましょう。'}`,
+        overallComment: `総合 Lv.${d.overall.level}（${d.overall.xp.toLocaleString()} XP）到達中！次の総合 Lv.${Math.min(MAX_LEVEL, d.overall.level + 1)} まであと ${d.overall.remainingXP.toLocaleString()} XP です。節目の記録（PR更新・読了・全話完走）を狙うと効率よくXPが伸びます。`,
+        workoutEval: `Lv.${d.workout.level}（${d.workout.xp.toLocaleString()} XP・実施${d.workout.workoutDays}日）。BIG3合計 ${d.workout.big3.total.maxWeight}kg（Lv.${d.workout.big3.total.level}・${d.workout.big3.total.statTier.short}）、ベンチ ${bench.maxWeight}kg（Lv.${bench.level}・${bench.statTier.short}）。`,
+        readingEval: `Lv.${d.reading.level}（${d.reading.xp.toLocaleString()} XP・${d.reading.statTier.label}）。累計 ${d.reading.totalPages.toLocaleString()}ページ・読了 ${d.reading.finishedBooks}冊。${topReadCat ? `得意カテゴリーは「${topReadCat.genre}（Lv.${topReadCat.level}）」です。` : 'まずは1冊目の登録からスタート！'}`,
+        mediaEval: `Lv.${d.media.level}（${d.media.xp.toLocaleString()} XP・${d.media.statTier.label}）。累計 ${d.media.totalEpisodes}話・完走 ${d.media.completedItems}本。${topMediaCat ? `最も見ているジャンルは「${topMediaCat.genre}（Lv.${topMediaCat.level}）」です。` : 'お気に入り作品を登録して視聴ログを残しましょう。'}`,
         balanceComment: balanceText,
         nextMissions: missions
       };
@@ -3668,43 +3754,43 @@
         const summaryPayload = {
           overall: { level: d.overall.level, xp: d.overall.xp, remainingXP: d.overall.remainingXP },
           workout: {
-            level: d.workout.level, xp: d.workout.xp, sessions: d.workout.sessions, totalVolumeKg: d.workout.totalVolume,
+            level: d.workout.level, xp: d.workout.xp, workoutDays: d.workout.workoutDays, sessions: d.workout.sessions, totalVolumeKg: d.workout.totalVolume,
             big3: {
-              benchKg: d.workout.big3['ex-bench'].maxWeight, benchLv: d.workout.big3['ex-bench'].level,
-              squatKg: d.workout.big3['ex-squat'].maxWeight, squatLv: d.workout.big3['ex-squat'].level,
-              deadliftKg: d.workout.big3['ex-deadlift'].maxWeight, deadliftLv: d.workout.big3['ex-deadlift'].level,
-              totalKg: d.workout.big3.total.maxWeight, totalLv: d.workout.big3.total.level
+              benchKg: d.workout.big3['ex-bench'].maxWeight, benchLv: d.workout.big3['ex-bench'].level, benchStat: d.workout.big3['ex-bench'].statTier.label,
+              squatKg: d.workout.big3['ex-squat'].maxWeight, squatLv: d.workout.big3['ex-squat'].level, squatStat: d.workout.big3['ex-squat'].statTier.label,
+              deadliftKg: d.workout.big3['ex-deadlift'].maxWeight, deadliftLv: d.workout.big3['ex-deadlift'].level, deadliftStat: d.workout.big3['ex-deadlift'].statTier.label,
+              totalKg: d.workout.big3.total.maxWeight, totalLv: d.workout.big3.total.level, totalStat: d.workout.big3.total.statTier.label
             },
             topExercises: d.workout.individualExercises.slice(0, 5).map(e => `${e.name}(Lv.${e.level}, ${e.maxWeight}kg)`)
           },
           reading: {
-            level: d.reading.level, xp: d.reading.xp, totalPages: d.reading.totalPages,
+            level: d.reading.level, xp: d.reading.xp, statTier: d.reading.statTier.label, totalPages: d.reading.totalPages,
             totalBooks: d.reading.totalBooks, finishedBooks: d.reading.finishedBooks,
             categories: d.reading.categories.slice(0, 5).map(c => `${c.genre}(Lv.${c.level}, ${c.pages}p)`),
             readingNow: state.books.filter(b => b.status === 'reading').map(b => `${b.title}(${b.currentPages}/${b.totalPages}p)`).slice(0, 3)
           },
           media: {
-            level: d.media.level, xp: d.media.xp, totalEpisodes: d.media.totalEpisodes,
+            level: d.media.level, xp: d.media.xp, statTier: d.media.statTier.label, totalEpisodes: d.media.totalEpisodes,
             totalItems: d.media.totalItems, completedItems: d.media.completedItems,
             genres: d.media.categories.slice(0, 5).map(c => `${c.genre}(Lv.${c.level}, ${c.eps}話)`),
             watchingNow: state.mediaItems.filter(m => m.status === 'watching').map(m => `${m.title}(${m.currentEpisode}/${m.totalEpisodes}話)`).slice(0, 3)
           }
         };
 
-        const prompt = `あなたはRPG風のパーソナル習慣コーチAIです。以下のユーザーの筋トレ・読書・アニメ/ドラマの3科目レベルデータ（各MAX 100・XP制）を分析し、モチベーションが上がる的確で具体的な査定レポートをJSONで返してください。
+        const prompt = `あなたは統計データに精通したRPG風のパーソナル習慣コーチAIです。以下のユーザーの筋トレ・読書・アニメ/ドラマの3科目レベルデータ（各MAX 100・統計校正XP制：筋トレはStrength Level 70kg男性統計、読書は文化庁 令和5年度国語に関する世論調査、アニメ・ドラマはDTI全国調査に基づく）を分析し、世間の統計水準を踏まえてモチベーションが上がる的確で具体的な査定レポートをJSONで返してください。
 データ: ${JSON.stringify(summaryPayload)}
 
 必ず以下のキーを持つJSONオブジェクトのみを出力してください（日本語、各コメントは簡潔に2〜3文）:
 {
-  "overallComment": "総合レベルと強みの総評",
+  "overallComment": "総合レベルと統計的な希少性・強みの総評",
   "balanceComment": "3科目のバランス診断",
-  "workoutEval": "BIG3重量や種目レベルの具体的評価",
-  "readingEval": "ページ数・冊数・カテゴリー傾向の具体的評価",
+  "workoutEval": "Strength Level統計基準やBIG3重量・種目レベルの具体的評価",
+  "readingEval": "文化庁統計（成人の62.6%が月0冊等）を踏まえたページ数・冊数・カテゴリー傾向の具体的評価",
   "mediaEval": "視聴話数・完走・ジャンル傾向の具体的評価",
   "nextMissions": [
-    { "subject": "筋トレ", "title": "具体的な次の一歩", "bonusHint": "例: PR更新 +280 XP" },
-    { "subject": "読書", "title": "具体的な次の一歩", "bonusHint": "例: 読了 +300 XP" },
-    { "subject": "アニメ・ドラマ", "title": "具体的な次の一歩", "bonusHint": "例: 全話完走 +350 XP" }
+    { "subject": "筋トレ", "title": "具体的な次の一歩", "bonusHint": "例: PR更新 +180 XP" },
+    { "subject": "読書", "title": "具体的な次の一歩", "bonusHint": "例: 読了 +145 XP" },
+    { "subject": "アニメ・ドラマ", "title": "具体的な次の一歩", "bonusHint": "例: 全話完走 +180 XP" }
   ]
 }`;
         const aiRes = await callGeminiJson(prompt);
