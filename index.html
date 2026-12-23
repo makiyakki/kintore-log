@@ -191,6 +191,7 @@
     .nav-btn.active .nav-icon-workout { color: var(--cyan); }
     .nav-btn.active .nav-icon-reading { color: var(--emerald); }
     .nav-btn.active .nav-icon-media { color: var(--rose); }
+    .nav-btn.active .nav-icon-levels { color: var(--gold); }
     .nav-btn.active .nav-icon-settings { color: var(--text-primary); }
 
     .sidebar-streak {
@@ -235,10 +236,10 @@
     .main-container { width: 100%; max-width: 1280px; margin: 0 auto; padding: 16px 14px; }
     @media (min-width: 900px) { .main-container { padding: 26px 30px; } }
 
-    /* スマホ下部固定ナビ（5タブ） */
+    /* スマホ下部固定ナビ（6タブ） */
     .bottom-nav {
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
-      display: grid; grid-template-columns: repeat(5, 1fr);
+      display: grid; grid-template-columns: repeat(6, 1fr);
       background: rgba(17, 25, 43, 0.95);
       backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
       border-top: 1px solid var(--border);
@@ -250,17 +251,18 @@
     .bottom-nav-btn {
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       gap: 3px; height: var(--bottom-nav-h); border: none; background: transparent;
-      color: var(--text-muted); font-size: 10.5px; font-weight: 700; cursor: pointer;
-      position: relative; padding: 6px 2px;
+      color: var(--text-muted); font-size: 10px; font-weight: 700; cursor: pointer;
+      position: relative; padding: 6px 1px;
     }
     .bottom-nav-btn.active { color: var(--text-primary); }
     .bottom-nav-btn.active::before {
-      content: ""; position: absolute; top: 0; left: 18%; right: 18%;
+      content: ""; position: absolute; top: 0; left: 16%; right: 16%;
       height: 3px; border-radius: 0 0 4px 4px; background: var(--gold);
     }
     .bottom-nav-btn[data-tab="workout"].active::before { background: var(--cyan); }
     .bottom-nav-btn[data-tab="reading"].active::before { background: var(--emerald); }
     .bottom-nav-btn[data-tab="media"].active::before { background: var(--rose); }
+    .bottom-nav-btn[data-tab="levels"].active::before { background: var(--gold); }
     .bottom-nav-btn[data-tab="settings"].active::before { background: var(--text-secondary); }
 
     /* =========================================
@@ -728,6 +730,181 @@
     .star-picker { display: inline-flex; gap: 4px; align-items: center; }
     .star-pick-btn { background: transparent; border: none; font-size: 22px; cursor: pointer; color: var(--border-strong); padding: 2px; line-height: 1; }
     .star-pick-btn.lit { color: var(--gold); }
+
+    /* =========================================
+       レベル＆XPシステム・AIレベル査定
+       ========================================= */
+    .level-banner {
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.11), rgba(34, 211, 238, 0.08) 52%, rgba(251, 113, 133, 0.09));
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-lg);
+      padding: 15px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .level-banner-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .level-pill-lg {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 4px;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--gold-bg);
+      border: 1px solid var(--gold-border);
+      color: var(--gold);
+      font-weight: 900;
+    }
+
+    .level-pill-lg .lv-num {
+      font-size: 24px;
+      line-height: 1;
+    }
+
+    .level-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 640px) {
+      .level-mini-grid { grid-template-columns: 1fr; }
+    }
+
+    .level-mini-card {
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      transition: border-color 0.14s ease, transform 0.1s ease;
+    }
+    .level-mini-card:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+
+    .xp-bar-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 99px;
+      background: var(--bg-subtle);
+      overflow: hidden;
+    }
+    .xp-bar-fill {
+      height: 100%;
+      border-radius: 99px;
+      transition: width 0.35s ease;
+    }
+    .xp-bar-fill.gold { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+    .xp-bar-fill.cyan { background: linear-gradient(90deg, #06b6d4, #22d3ee); }
+    .xp-bar-fill.emerald { background: linear-gradient(90deg, #10b981, #34d399); }
+    .xp-bar-fill.rose { background: linear-gradient(90deg, #f43f5e, #fb7185); }
+
+    .level-hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+    @media (min-width: 900px) {
+      .level-hero-grid { grid-template-columns: 1.35fr 0.85fr; }
+    }
+
+    .level-stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px;
+    }
+
+    .level-item-card {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .big3-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+
+    .big3-card {
+      padding: 13px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      border: 1px solid var(--cyan-border);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .big3-card.total-card {
+      background: linear-gradient(135deg, var(--gold-bg), var(--cyan-bg));
+      border-color: var(--gold-border);
+    }
+
+    .ai-eval-card {
+      background: linear-gradient(145deg, rgba(251, 191, 36, 0.08), var(--bg-surface) 45%, rgba(34, 211, 238, 0.07));
+      border: 1px solid var(--gold-border);
+    }
+
+    .ai-eval-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .ai-eval-box {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      line-height: 1.55;
+    }
+
+    .mission-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+    }
+
+    .xp-rule-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+
+    .xp-table-mini {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    .xp-table-mini th, .xp-table-mini td {
+      padding: 6px 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+    }
+    .xp-table-mini th:first-child, .xp-table-mini td:first-child { text-align: left; }
+    .xp-table-mini th { color: var(--text-muted); font-weight: 700; }
   </style>
 </head>
 <body>
@@ -763,18 +940,25 @@
           <svg class="nav-icon-media" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="2"/><polygon points="10 8 15 11 10 14 10 8"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="18" x2="12" y2="21"/></svg>
           アニメ・ドラマ
         </button>
+        <button class="nav-btn" data-tab="levels" onclick="switchTab('levels')">
+          <svg class="nav-icon-levels" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          レベル・AI査定
+        </button>
         <button class="nav-btn" data-tab="settings" onclick="switchTab('settings')">
           <svg class="nav-icon-settings" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
           AI・データ設定
         </button>
       </nav>
 
-      <div class="sidebar-streak">
+      <div class="sidebar-streak" style="cursor:pointer;" onclick="switchTab('levels')" title="総合レベル・AI査定を開く">
         <div>
-          <div class="sidebar-streak-label">🔥 連続記録ストリーク</div>
-          <div class="sidebar-streak-val tabular" id="sidebar-streak-val">0日</div>
+          <div class="sidebar-streak-label">⭐ 総合レベル (MAX 100)</div>
+          <div class="sidebar-streak-val tabular" id="sidebar-overall-lv">Lv.1</div>
         </div>
-        <span class="badge badge-gold" id="sidebar-best-streak">最長 0日</span>
+        <div style="text-align:right;">
+          <span class="badge badge-gold tabular" id="sidebar-streak-val">🔥 0日</span>
+          <div style="font-size:10px;color:var(--text-muted);margin-top:3px;" id="sidebar-best-streak">最長 0日</div>
+        </div>
       </div>
 
       <div class="sidebar-timer-box">
@@ -809,7 +993,8 @@
           <span style="font-weight:800;font-size:14.5px;">筋トレ＆読書・映像</span>
         </div>
         <div class="mobile-header-actions">
-          <span class="badge badge-gold tabular" id="mobile-streak-badge">🔥 0日</span>
+          <span class="badge badge-gold tabular" id="mobile-overall-lv" style="cursor:pointer;" onclick="switchTab('levels')">⭐ Lv.1</span>
+          <span class="badge badge-neutral tabular" id="mobile-streak-badge">🔥 0日</span>
           <button class="btn btn-icon btn-sm" id="mobile-theme-btn" onclick="toggleTheme()" aria-label="テーマ切替">☀️</button>
           <button class="btn btn-sm btn-gold" onclick="openDayModal(getTodayStr(), 'quick')">＋ 追加</button>
         </div>
@@ -831,6 +1016,9 @@
           </div>
 
           <div class="section-stack">
+            <!-- 総合レベル＆3科目XPサマリーバナー -->
+            <div class="level-banner" id="home-level-banner"></div>
+
             <!-- 上部ダッシュボード：4 KPI + 簡易月間カレンダー -->
             <div class="home-top-grid">
               <div class="kpi-grid">
@@ -1060,6 +1248,14 @@
 
               <div class="card">
                 <div class="card-header">
+                  <h2 class="card-title">🏅 BIG3＆種目別レベル (MAX 100)</h2>
+                  <button type="button" class="btn btn-sm btn-gold-soft" onclick="switchTab('levels')">総合＆AI査定 →</button>
+                </div>
+                <div id="workout-level-inline-panel"></div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
                   <h2 class="card-title">🏆 種目別 自己ベスト（PRボード）</h2>
                   <span style="font-size:11px;color:var(--text-muted);">タップでグラフ切替</span>
                 </div>
@@ -1138,6 +1334,14 @@
                 </div>
               </div>
               <div class="books-grid" id="bookshelf-grid"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">🏅 読書レベル＆カテゴリー別レベル (MAX 100)</h2>
+                <button type="button" class="btn btn-sm btn-gold-soft" onclick="switchTab('levels')">総合＆AI査定 →</button>
+              </div>
+              <div id="reading-level-inline-panel"></div>
             </div>
 
             <div class="two-col-layout">
@@ -1244,6 +1448,14 @@
               <div class="books-grid" id="media-shelf-grid"></div>
             </div>
 
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">🏅 アニメ・ドラマレベル＆ジャンル別レベル (MAX 100)</h2>
+                <button type="button" class="btn btn-sm btn-gold-soft" onclick="switchTab('levels')">総合＆AI査定 →</button>
+              </div>
+              <div id="media-level-inline-panel"></div>
+            </div>
+
             <!-- 月別視聴グラフ + 感想ログ検索 -->
             <div class="two-col-layout">
               <div class="card">
@@ -1270,7 +1482,80 @@
         </section>
 
         <!-- ==========================================================
-             タブ5：AI・データ・設定
+             タブ5：レベル・AI査定（3科目XP＆総合レベル MAX 100）
+             ========================================================== -->
+        <section id="view-levels" class="tab-view" aria-labelledby="heading-levels">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title" id="heading-levels" style="color:var(--gold);">⭐ レベル・AI査定</h1>
+              <p class="page-subtitle">筋トレ・読書・アニメ/ドラマの3科目レベル＆総合レベル（MAX 100・XP制）</p>
+            </div>
+            <button class="btn btn-gold" id="btn-run-ai-eval" onclick="runAiLevelAssessment(true)">
+              🤖 AIに3科目レベルを査定してもらう
+            </button>
+          </div>
+
+          <div class="section-stack">
+            <!-- 総合レベル ヒーローカード + 3科目レーダーチャート -->
+            <div class="card level-banner" style="padding:20px;">
+              <div class="level-hero-grid">
+                <div id="levels-hero-summary"></div>
+                <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;">
+                  <div style="font-size:12px;font-weight:700;color:var(--text-secondary);margin-bottom:4px;">3科目バランスチャート (MAX 100)</div>
+                  <div id="levels-radar-chart" style="width:100%;max-width:280px;"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 🤖 AIレベル査定レポート -->
+            <div class="card ai-eval-card">
+              <div class="card-header">
+                <h2 class="card-title">🤖 AIレベル査定＆レベルアップ戦略</h2>
+                <span class="badge badge-gold" id="ai-eval-source-badge">スマート査定</span>
+              </div>
+              <div id="ai-eval-content"></div>
+            </div>
+
+            <!-- 🏋️ 筋トレレベル詳細（総合XP + BIG3重量レベル + 個別種目レベル） -->
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title" style="color:var(--cyan);">🏋️ 筋トレレベル詳細（BIG3重量・個別種目・XP内訳）</h2>
+                <span class="badge badge-cyan tabular" id="lv-workout-header-badge">Lv.1 / 100</span>
+              </div>
+              <div id="levels-workout-detail"></div>
+            </div>
+
+            <!-- 📖 読書レベル詳細（総合XP + 書籍数＆ページ数 + カテゴリー別レベル） -->
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title" style="color:var(--emerald);">📖 読書レベル詳細（ページ数・冊数・カテゴリー別）</h2>
+                <span class="badge badge-emerald tabular" id="lv-reading-header-badge">Lv.1 / 100</span>
+              </div>
+              <div id="levels-reading-detail"></div>
+            </div>
+
+            <!-- 🎬 アニメ・ドラマレベル詳細（総合XP + 種別＆ジャンル別） -->
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title" style="color:var(--rose);">🎬 アニメ・ドラマレベル詳細（話数・完走本数・ジャンル別）</h2>
+                <span class="badge badge-rose tabular" id="lv-media-header-badge">Lv.1 / 100</span>
+              </div>
+              <div id="levels-media-detail"></div>
+            </div>
+
+            <!-- 📈 XP獲得ルール＆必要XPカーブ目安 -->
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">📈 XP獲得ルール・節目ボーナス＆必要XPテーブル</h2>
+                <span style="font-size:11.5px;color:var(--text-muted);">レベルが上がるほど必要XPが上昇（MAX 100）</span>
+              </div>
+              <div id="levels-xp-guide"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==========================================================
+             タブ6：AI・データ・設定
              ========================================================== -->
         <section id="view-settings" class="tab-view" aria-labelledby="heading-settings">
           <div class="page-header">
@@ -1400,7 +1685,7 @@
       </main>
     </div>
 
-    <!-- ==================== スマホ下部固定ナビ（5タブ） ==================== -->
+    <!-- ==================== スマホ下部固定ナビ（6タブ） ==================== -->
     <nav class="bottom-nav" aria-label="モバイルナビゲーション">
       <button class="bottom-nav-btn active" data-tab="home" onclick="switchTab('home')">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="9" y1="10" x2="9" y2="22"/></svg>
@@ -1417,6 +1702,10 @@
       <button class="bottom-nav-btn" data-tab="media" onclick="switchTab('media')">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="2"/><polygon points="10 8 15 11 10 14 10 8"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="18" x2="12" y2="21"/></svg>
         <span>映像</span>
+      </button>
+      <button class="bottom-nav-btn" data-tab="levels" onclick="switchTab('levels')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <span>レベル</span>
       </button>
       <button class="bottom-nav-btn" data-tab="settings" onclick="switchTab('settings')">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -2193,6 +2482,7 @@
       renderWorkoutChart();
       renderReadingChart();
       renderMediaChart();
+      if (ui.activeTab === 'levels') renderLevelsTab();
     }
 
     function toggleTimerSound() {
@@ -2232,6 +2522,7 @@
       if (tabName === 'workout') renderWorkoutTab();
       if (tabName === 'reading') renderReadingTab();
       if (tabName === 'media') renderMediaTab();
+      if (tabName === 'levels') renderLevelsTab();
       if (tabName === 'settings') renderSettingsTab();
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
@@ -2242,15 +2533,1202 @@
       if (soundSw) soundSw.setAttribute('aria-checked', String(state.timerSound));
 
       const streaks = computeStreaks();
-      document.getElementById('sidebar-streak-val').textContent = `${streaks.current}日`;
+      const lvData = computeAllLevels();
+      const sideOv = document.getElementById('sidebar-overall-lv');
+      if (sideOv) sideOv.textContent = `Lv.${lvData.overall.level}`;
+      const mobOv = document.getElementById('mobile-overall-lv');
+      if (mobOv) mobOv.textContent = `⭐ Lv.${lvData.overall.level}`;
+      document.getElementById('sidebar-streak-val').textContent = `🔥 ${streaks.current}日`;
       document.getElementById('sidebar-best-streak').textContent = `最長 ${streaks.best}日`;
       document.getElementById('mobile-streak-badge').textContent = `🔥 ${streaks.current}日`;
 
+      renderHomeLevelBanner(lvData);
       renderHome();
       renderWorkoutTab();
       renderReadingTab();
       renderMediaTab();
+      renderLevelsTab(lvData);
       renderSettingsTab();
+    }
+
+    /* =========================================================================
+       ⭐ 3科目レベル＆XPエンジン（MAX 100・既存データ構造から動的算出）
+       ========================================================================= */
+    const MAX_LEVEL = 100;
+
+    // 1科目あたりの累計XPテーブル（レベルが上がるごとに必要XPが単調増加）
+    // 目安: Lv.10=1,295 / Lv.30=7,520 / Lv.50=18,890 / Lv.100=86,149 XP
+    const SUBJECT_XP_TABLE = (() => {
+      const cum = [0, 0];
+      for (let lv = 1; lv < MAX_LEVEL; lv++) {
+        const step = Math.round(90 + 10.5 * lv + 0.04 * (lv * lv) + 0.025 * Math.pow(Math.max(0, lv - 48), 2.65));
+        cum.push(cum[lv] + step);
+      }
+      return cum;
+    })();
+
+    // 総合レベル用XPテーブル（3科目合計XPを参照：3科目すべて同Lvなら総合も同Lv）
+    const OVERALL_XP_TABLE = SUBJECT_XP_TABLE.map(v => v * 3);
+
+    // カテゴリー／ジャンル別・個別種目XPレベル用テーブル（単調増加）
+    const CATEGORY_XP_TABLE = (() => {
+      const cum = [0, 0];
+      for (let lv = 1; lv < MAX_LEVEL; lv++) {
+        const baseStep = SUBJECT_XP_TABLE[lv + 1] - SUBJECT_XP_TABLE[lv];
+        cum.push(cum[lv] + Math.max(25, Math.round(baseStep * 0.35)));
+      }
+      return cum;
+    })();
+
+    // BIG3および主要種目の重量→レベル換算カーブ（ベンチ60kg=Lv.30 / 100kg=Lv.60 / MAX100）
+    const EXERCISE_WEIGHT_CURVES = {
+      'ex-bench':    [[0, 1], [60, 30], [100, 60], [130, 78], [155, 91], [180, 100]],
+      'ex-squat':    [[0, 1], [80, 30], [140, 60], [180, 78], [210, 91], [240, 100]],
+      'ex-deadlift': [[0, 1], [100, 30], [170, 60], [215, 78], [248, 91], [280, 100]],
+      'big3-total':  [[0, 1], [240, 30], [410, 60], [525, 78], [613, 91], [700, 100]],
+      'ex-incline':  [[0, 1], [24, 30], [40, 60], [52, 78], [62, 91], [72, 100]],
+      'ex-ohp':      [[0, 1], [40, 30], [65, 60], [82, 78], [96, 91], [110, 100]],
+      'ex-latpull':  [[0, 1], [55, 30], [85, 60], [105, 78], [122, 91], [140, 100]],
+      'ex-row':      [[0, 1], [60, 30], [95, 60], [118, 78], [138, 91], [155, 100]],
+      'ex-legpress': [[0, 1], [120, 30], [220, 60], [300, 78], [360, 91], [420, 100]],
+      'ex-curl':     [[0, 1], [12, 30], [22, 60], [28, 78], [34, 91], [40, 100]],
+      'ex-sideraise':[[0, 1], [8, 30], [15, 60], [20, 78], [25, 91], [30, 100]]
+    };
+
+    // BIG3 重量到達 節目マイルストーンボーナス（達成ごとに多めのXP）
+    const BIG3_MILESTONES = {
+      'ex-bench':    [{ kg: 40, xp: 150 }, { kg: 60, xp: 350 }, { kg: 80, xp: 550 }, { kg: 100, xp: 900 }, { kg: 120, xp: 1300 }, { kg: 140, xp: 1800 }],
+      'ex-squat':    [{ kg: 60, xp: 150 }, { kg: 80, xp: 350 }, { kg: 100, xp: 550 }, { kg: 140, xp: 900 }, { kg: 180, xp: 1400 }, { kg: 200, xp: 1800 }],
+      'ex-deadlift': [{ kg: 80, xp: 150 }, { kg: 100, xp: 350 }, { kg: 140, xp: 550 }, { kg: 170, xp: 900 }, { kg: 200, xp: 1400 }, { kg: 240, xp: 1800 }]
+    };
+
+    function xpToLevelInfo(rawXp, table = SUBJECT_XP_TABLE) {
+      const xp = Math.max(0, Math.round(rawXp || 0));
+      let level = 1;
+      for (let lv = 1; lv <= MAX_LEVEL; lv++) {
+        if (xp >= table[lv]) level = lv;
+        else break;
+      }
+      if (level >= MAX_LEVEL) {
+        return {
+          level: MAX_LEVEL, xp,
+          currentLevelXP: table[MAX_LEVEL], nextLevelXP: table[MAX_LEVEL],
+          xpIntoLevel: 0, xpNeededForNext: 0, remainingXP: 0,
+          progressPct: 100, isMax: true
+        };
+      }
+      const curFloor = table[level];
+      const nextCeil = table[level + 1];
+      const into = xp - curFloor;
+      const needed = Math.max(1, nextCeil - curFloor);
+      return {
+        level, xp,
+        currentLevelXP: curFloor, nextLevelXP: nextCeil,
+        xpIntoLevel: into, xpNeededForNext: needed,
+        remainingXP: Math.max(0, nextCeil - xp),
+        progressPct: Math.min(100, Math.round((into / needed) * 100)),
+        isMax: false
+      };
+    }
+
+    function calcWeightLevel(weight, curve) {
+      const w = Math.max(0, Number(weight) || 0);
+      if (!curve || curve.length < 2) return { level: 1, progressPct: 0, nextWeight: null, deltaWeight: null, isMax: false };
+      const last = curve[curve.length - 1];
+      if (w >= last[0]) {
+        return { level: MAX_LEVEL, progressPct: 100, nextWeight: null, deltaWeight: 0, isMax: true };
+      }
+      if (w <= 0) {
+        const w2 = weightForLevel(2, curve);
+        return { level: 1, progressPct: 0, nextWeight: w2, deltaWeight: w2, isMax: false };
+      }
+      let exactLv = 1;
+      for (let i = 0; i < curve.length - 1; i++) {
+        const [w0, l0] = curve[i];
+        const [w1, l1] = curve[i + 1];
+        if (w >= w0 && w <= w1) {
+          const ratio = (w - w0) / Math.max(0.0001, w1 - w0);
+          exactLv = l0 + ratio * (l1 - l0);
+          break;
+        }
+      }
+      const level = Math.min(MAX_LEVEL, Math.max(1, Math.floor(exactLv + 1e-9)));
+      if (level >= MAX_LEVEL) {
+        return { level: MAX_LEVEL, progressPct: 100, nextWeight: null, deltaWeight: 0, isMax: true };
+      }
+      const curLvW = weightForLevel(level, curve);
+      const nextLvW = weightForLevel(level + 1, curve);
+      const pct = Math.min(100, Math.max(0, Math.round(((w - curLvW) / Math.max(0.01, nextLvW - curLvW)) * 100)));
+      const delta = Math.max(0.5, Math.ceil((nextLvW - w) * 2) / 2);
+      return { level, progressPct: pct, nextWeight: Math.round(nextLvW * 10) / 10, deltaWeight: delta, isMax: false };
+    }
+
+    function weightForLevel(targetLv, curve) {
+      if (targetLv <= 1) return 0;
+      const last = curve[curve.length - 1];
+      if (targetLv >= last[1]) return last[0];
+      for (let i = 0; i < curve.length - 1; i++) {
+        const [w0, l0] = curve[i];
+        const [w1, l1] = curve[i + 1];
+        if (targetLv >= l0 && targetLv <= l1) {
+          const ratio = (targetLv - l0) / Math.max(0.0001, l1 - l0);
+          return w0 + ratio * (w1 - w0);
+        }
+      }
+      return last[0];
+    }
+
+    function getRankTitle(level) {
+      if (level >= 100) return '👑 万象の極み（MAX）';
+      if (level >= 90) return '⚡ 神域の継続者';
+      if (level >= 80) return '🔥 超人トラッカー';
+      if (level >= 70) return '💎 レジェンド実践者';
+      if (level >= 60) return '🏆 文武両道の覇者';
+      if (level >= 50) return '🌟 アイアン賢者';
+      if (level >= 40) return '⚔️ マルチマスター';
+      if (level >= 30) return '🛡️ 継続の達人';
+      if (level >= 20) return '🎯 ストイック実践者';
+      if (level >= 10) return '🌱 習慣ルーキー';
+      return '✨ 駆け出しチャレンジャー';
+    }
+
+    function computeAllLevels() {
+      const { prBySessionId, boardByExId } = computeWorkoutAnalytics();
+
+      /* -------- 1. 筋トレ XP ＆ BIG3・個別種目レベル -------- */
+      let totalVolume = 0;
+      let weightPRCount = 0;
+      let rmPRCount = 0;
+      const exerciseStats = {};
+
+      state.workouts.forEach(w => {
+        const an = prBySessionId[w.id] || { volume: 0, maxWeight: 0, max1RM: 0, isPR: false, prTypes: [] };
+        totalVolume += an.volume;
+        const isWPr = an.prTypes && an.prTypes.includes('重量');
+        const isRmPr = an.prTypes && an.prTypes.includes('推定1RM');
+        if (isWPr) weightPRCount++;
+        if (isRmPr) rmPRCount++;
+
+        if (!exerciseStats[w.exerciseId]) {
+          exerciseStats[w.exerciseId] = { sessions: 0, volume: 0, prs: 0, sets: 0, maxWeight: 0, max1RM: 0 };
+        }
+        const es = exerciseStats[w.exerciseId];
+        es.sessions++;
+        es.volume += an.volume;
+        es.sets += (w.sets || []).length;
+        if (an.isPR) es.prs++;
+        if (an.maxWeight > es.maxWeight) es.maxWeight = an.maxWeight;
+        if (an.max1RM > es.max1RM) es.max1RM = an.max1RM;
+      });
+
+      const uniqueExercisesCount = Object.keys(exerciseStats).length;
+      const volumeXP = Math.round(totalVolume * 0.04);
+      const sessionXP = state.workouts.length * 40;
+      const firstExXP = uniqueExercisesCount * 120;
+      const prBonusXP = weightPRCount * 280 + rmPRCount * 200;
+
+      // BIG3 重量マイルストーンボーナス＆個別重量レベル
+      let big3MilestoneXP = 0;
+      const big3MilestoneHits = [];
+      const big3Ids = ['ex-bench', 'ex-squat', 'ex-deadlift'];
+      const big3 = {};
+      let big3TotalWeight = 0;
+      let big3Total1RM = 0;
+
+      big3Ids.forEach(exId => {
+        const b = boardByExId[exId];
+        const maxWeight = b ? b.maxWeight : 0;
+        const max1RM = b ? b.max1RM : 0;
+        big3TotalWeight += maxWeight;
+        big3Total1RM += max1RM;
+
+        const milestones = BIG3_MILESTONES[exId] || [];
+        let achievedCount = 0;
+        milestones.forEach(ms => {
+          if (maxWeight >= ms.kg) {
+            big3MilestoneXP += ms.xp;
+            achievedCount++;
+            big3MilestoneHits.push(`${getExerciseById(exId).name} ${ms.kg}kg (+${ms.xp}XP)`);
+          }
+        });
+        const nextMs = milestones.find(ms => maxWeight < ms.kg) || null;
+        const wLv = calcWeightLevel(maxWeight, EXERCISE_WEIGHT_CURVES[exId]);
+        big3[exId] = {
+          id: exId,
+          name: getExerciseById(exId).name,
+          maxWeight,
+          max1RM,
+          ...wLv,
+          achievedCount,
+          nextMilestone: nextMs
+        };
+      });
+
+      big3.total = {
+        id: 'big3-total',
+        name: 'BIG3 合計重量',
+        maxWeight: Math.round(big3TotalWeight * 10) / 10,
+        max1RM: Math.round(big3Total1RM * 10) / 10,
+        ...calcWeightLevel(big3TotalWeight, EXERCISE_WEIGHT_CURVES['big3-total'])
+      };
+
+      const workoutTotalXP = volumeXP + sessionXP + firstExXP + prBonusXP + big3MilestoneXP;
+      const workoutLevelInfo = xpToLevelInfo(workoutTotalXP, SUBJECT_XP_TABLE);
+
+      // 個別種目レベル一覧（記録のある全種目）
+      const individualExercises = Object.keys(exerciseStats).map(exId => {
+        const ex = getExerciseById(exId);
+        const es = exerciseStats[exId];
+        const curve = EXERCISE_WEIGHT_CURVES[exId];
+        if (curve && es.maxWeight > 0) {
+          const wLv = calcWeightLevel(es.maxWeight, curve);
+          return {
+            id: exId, name: ex.name, part: ex.part, mode: 'weight',
+            maxWeight: es.maxWeight, max1RM: es.max1RM, sessions: es.sessions, volume: Math.round(es.volume),
+            ...wLv
+          };
+        }
+        // 自重・カスタム種目は個別種目XPベースでLv.1〜100
+        const exXp = Math.round(es.volume * 0.05) + es.sessions * 80 + es.sets * 15 + es.prs * 220;
+        const lvInfo = xpToLevelInfo(exXp, CATEGORY_XP_TABLE);
+        return {
+          id: exId, name: ex.name, part: ex.part, mode: 'xp',
+          maxWeight: es.maxWeight, max1RM: es.max1RM, sessions: es.sessions, volume: Math.round(es.volume),
+          level: lvInfo.level, progressPct: lvInfo.progressPct, isMax: lvInfo.isMax,
+          xp: exXp, remainingXP: lvInfo.remainingXP
+        };
+      }).sort((a, b) => b.level - a.level || b.sessions - a.sessions);
+
+      /* -------- 2. 読書 XP ＆ 書籍数・ページ数・カテゴリー別レベル -------- */
+      const loggedPagesByBook = {};
+      let orphanReadPages = 0;
+      let readingNoteCount = 0;
+      const notesByGenre = {};
+
+      state.readingLogs.forEach(r => {
+        const p = Number(r.pages) || 0;
+        const b = getBookById(r.bookId);
+        if (b) {
+          loggedPagesByBook[b.id] = (loggedPagesByBook[b.id] || 0) + p;
+          if ((r.note || '').trim()) {
+            readingNoteCount++;
+            const g = b.genre || 'その他';
+            notesByGenre[g] = (notesByGenre[g] || 0) + 1;
+          }
+        } else {
+          orphanReadPages += p;
+          if ((r.note || '').trim()) {
+            readingNoteCount++;
+            notesByGenre['その他'] = (notesByGenre['その他'] || 0) + 1;
+          }
+        }
+      });
+
+      let totalReadPages = orphanReadPages;
+      let finishedBooksCount = 0;
+      const totalBooksCount = state.books.length;
+      const genreMap = {};
+      const ensureReadGenre = (g) => {
+        const key = g || 'その他';
+        if (!genreMap[key]) genreMap[key] = { genre: key, pages: 0, booksCount: 0, finishedCount: 0, noteCount: 0 };
+        return genreMap[key];
+      };
+      if (orphanReadPages > 0) ensureReadGenre('その他').pages += orphanReadPages;
+
+      state.books.forEach(b => {
+        const effPages = Math.max(loggedPagesByBook[b.id] || 0, Number(b.currentPages) || 0);
+        totalReadPages += effPages;
+        const isFin = b.status === 'finished';
+        if (isFin) finishedBooksCount++;
+        const g = ensureReadGenre(b.genre || 'その他');
+        g.pages += effPages;
+        g.booksCount += 1;
+        if (isFin) g.finishedCount += 1;
+      });
+      Object.keys(notesByGenre).forEach(gName => {
+        ensureReadGenre(gName).noteCount += notesByGenre[gName];
+      });
+
+      const readPageXP = Math.round(totalReadPages * 1);
+      const readNewBookXP = totalBooksCount * 60;
+      const readFinishedXP = finishedBooksCount * 300;
+      const readNoteXP = readingNoteCount * 20;
+      const readingTotalXP = readPageXP + readNewBookXP + readFinishedXP + readNoteXP;
+      const readingLevelInfo = xpToLevelInfo(readingTotalXP, SUBJECT_XP_TABLE);
+
+      const readingCategories = Object.values(genreMap).map(g => {
+        const xp = Math.round(g.pages * 1) + g.booksCount * 60 + g.finishedCount * 300 + g.noteCount * 20;
+        const lvInfo = xpToLevelInfo(xp, CATEGORY_XP_TABLE);
+        return { ...g, ...lvInfo };
+      }).sort((a, b) => b.xp - a.xp);
+
+      /* -------- 3. アニメ・ドラマ（映像）XP ＆ 種別・ジャンル別レベル -------- */
+      const loggedEpsByMedia = {};
+      const loggedMinByMedia = {};
+      let orphanEps = 0, orphanMin = 0, mediaNoteCount = 0;
+      const mediaNotesByGenre = {};
+      const mediaNotesByType = { anime: 0, drama: 0 };
+
+      state.mediaLogs.forEach(l => {
+        const eps = Number(l.episodesWatched) || 0;
+        const mins = Number(l.minutes) || 0;
+        const item = getMediaById(l.mediaId);
+        if (item) {
+          loggedEpsByMedia[item.id] = (loggedEpsByMedia[item.id] || 0) + eps;
+          loggedMinByMedia[item.id] = (loggedMinByMedia[item.id] || 0) + mins;
+          if ((l.note || '').trim()) {
+            mediaNoteCount++;
+            const g = item.genre || 'その他';
+            mediaNotesByGenre[g] = (mediaNotesByGenre[g] || 0) + 1;
+            const t = item.mediaType === 'drama' ? 'drama' : 'anime';
+            mediaNotesByType[t] = (mediaNotesByType[t] || 0) + 1;
+          }
+        } else {
+          orphanEps += eps;
+          orphanMin += mins;
+          if ((l.note || '').trim()) mediaNoteCount++;
+        }
+      });
+
+      let totalMediaEps = orphanEps;
+      let totalMediaMin = orphanMin;
+      let completedMediaCount = 0;
+      const totalMediaCount = state.mediaItems.length;
+      const mediaGenreMap = {};
+      const mediaTypeMap = {
+        anime: { label: 'アニメ', eps: 0, mins: 0, count: 0, completed: 0, notes: mediaNotesByType.anime },
+        drama: { label: 'ドラマ', eps: 0, mins: 0, count: 0, completed: 0, notes: mediaNotesByType.drama }
+      };
+      const ensureMediaGenre = (g) => {
+        const key = g || 'その他';
+        if (!mediaGenreMap[key]) mediaGenreMap[key] = { genre: key, eps: 0, mins: 0, count: 0, completed: 0, notes: 0 };
+        return mediaGenreMap[key];
+      };
+
+      state.mediaItems.forEach(m => {
+        const effEps = Math.max(loggedEpsByMedia[m.id] || 0, Number(m.currentEpisode) || 0);
+        const effMin = Math.max(loggedMinByMedia[m.id] || 0, effEps * (Number(m.episodeMinutes) || (m.mediaType === 'drama' ? 50 : 24)));
+        totalMediaEps += effEps;
+        totalMediaMin += effMin;
+        const isComp = m.status === 'completed';
+        if (isComp) completedMediaCount++;
+
+        const g = ensureMediaGenre(m.genre || 'その他');
+        g.eps += effEps; g.mins += effMin; g.count += 1;
+        if (isComp) g.completed += 1;
+
+        const t = m.mediaType === 'drama' ? mediaTypeMap.drama : mediaTypeMap.anime;
+        t.eps += effEps; t.mins += effMin; t.count += 1;
+        if (isComp) t.completed += 1;
+      });
+      Object.keys(mediaNotesByGenre).forEach(gName => {
+        ensureMediaGenre(gName).notes += mediaNotesByGenre[gName];
+      });
+
+      const mediaEpXP = totalMediaEps * 20;
+      const mediaMinXP = Math.round(totalMediaMin * 0.5);
+      const mediaNewXP = totalMediaCount * 80;
+      const mediaCompXP = completedMediaCount * 350;
+      const mediaNoteXP = mediaNoteCount * 20;
+      const mediaTotalXP = mediaEpXP + mediaMinXP + mediaNewXP + mediaCompXP + mediaNoteXP;
+      const mediaLevelInfo = xpToLevelInfo(mediaTotalXP, SUBJECT_XP_TABLE);
+
+      const mediaCategories = Object.values(mediaGenreMap).map(g => {
+        const xp = g.eps * 20 + Math.round(g.mins * 0.5) + g.count * 80 + g.completed * 350 + g.notes * 20;
+        return { ...g, ...xpToLevelInfo(xp, CATEGORY_XP_TABLE) };
+      }).sort((a, b) => b.xp - a.xp);
+
+      const mediaByType = ['anime', 'drama'].map(k => {
+        const t = mediaTypeMap[k];
+        const xp = t.eps * 20 + Math.round(t.mins * 0.5) + t.count * 80 + t.completed * 350 + t.notes * 20;
+        return { key: k, ...t, ...xpToLevelInfo(xp, CATEGORY_XP_TABLE) };
+      });
+
+      /* -------- 4. 総合値レベル（3科目合計XPを参照） -------- */
+      const overallTotalXP = workoutTotalXP + readingTotalXP + mediaTotalXP;
+      const overallLevelInfo = xpToLevelInfo(overallTotalXP, OVERALL_XP_TABLE);
+
+      return {
+        overall: {
+          ...overallLevelInfo,
+          rankTitle: getRankTitle(overallLevelInfo.level)
+        },
+        workout: {
+          ...workoutLevelInfo,
+          totalVolume: Math.round(totalVolume),
+          sessions: state.workouts.length,
+          uniqueExercisesCount,
+          weightPRCount,
+          rmPRCount,
+          big3,
+          big3MilestoneHits,
+          individualExercises,
+          breakdown: { volumeXP, sessionXP, firstExXP, prBonusXP, big3MilestoneXP }
+        },
+        reading: {
+          ...readingLevelInfo,
+          totalPages: totalReadPages,
+          totalBooks: totalBooksCount,
+          finishedBooks: finishedBooksCount,
+          noteCount: readingNoteCount,
+          categories: readingCategories,
+          breakdown: { pageXP: readPageXP, newBookXP: readNewBookXP, finishedXP: readFinishedXP, noteXP: readNoteXP }
+        },
+        media: {
+          ...mediaLevelInfo,
+          totalEpisodes: totalMediaEps,
+          totalMinutes: Math.round(totalMediaMin),
+          totalItems: totalMediaCount,
+          completedItems: completedMediaCount,
+          noteCount: mediaNoteCount,
+          byType: mediaByType,
+          categories: mediaCategories,
+          breakdown: { epXP: mediaEpXP, minXP: mediaMinXP, newXP: mediaNewXP, completedXP: mediaCompXP, noteXP: mediaNoteXP }
+        }
+      };
+    }
+
+    function captureLevelSnapshot() {
+      const d = computeAllLevels();
+      return {
+        overallLv: d.overall.level, overallXP: d.overall.xp,
+        workoutLv: d.workout.level, workoutXP: d.workout.xp,
+        readingLv: d.reading.level, readingXP: d.reading.xp,
+        mediaLv: d.media.level, mediaXP: d.media.xp,
+        benchLv: d.workout.big3['ex-bench'].level,
+        squatLv: d.workout.big3['ex-squat'].level,
+        deadliftLv: d.workout.big3['ex-deadlift'].level
+      };
+    }
+
+    function notifyXpAndLevelChanges(before, subjectKey) {
+      if (!before) return;
+      const after = captureLevelSnapshot();
+      const gained = after.overallXP - before.overallXP;
+      if (gained <= 0) return;
+
+      const ups = [];
+      if (after.workoutLv > before.workoutLv) ups.push(`筋トレ Lv.${before.workoutLv}→${after.workoutLv}`);
+      if (after.readingLv > before.readingLv) ups.push(`読書 Lv.${before.readingLv}→${after.readingLv}`);
+      if (after.mediaLv > before.mediaLv) ups.push(`映像 Lv.${before.mediaLv}→${after.mediaLv}`);
+      if (after.overallLv > before.overallLv) ups.push(`総合 Lv.${before.overallLv}→${after.overallLv}`);
+
+      const big3Ups = [];
+      if (after.benchLv > before.benchLv) big3Ups.push(`ベンチ Lv.${after.benchLv}`);
+      if (after.squatLv > before.squatLv) big3Ups.push(`スクワット Lv.${after.squatLv}`);
+      if (after.deadliftLv > before.deadliftLv) big3Ups.push(`デッドリフト Lv.${after.deadliftLv}`);
+
+      if (ups.length > 0 || big3Ups.length > 0) {
+        const msg = `🎉 +${gained.toLocaleString()} XP！ LEVEL UP: ${[...ups, ...big3Ups].join(' / ')}`;
+        showToast(msg, 'pr', 5500);
+      } else {
+        const subjLabel = subjectKey === 'workout' ? '筋トレ' : subjectKey === 'reading' ? '読書' : '映像';
+        showToast(`✨ ${subjLabel} +${gained.toLocaleString()} XP 獲得！`, 'info', 2800);
+      }
+    }
+
+    /* -------- ホーム上部：総合＆3科目コンパクトレベルバナー -------- */
+    function renderHomeLevelBanner(preData) {
+      const el = document.getElementById('home-level-banner');
+      if (!el) return;
+      const d = preData || computeAllLevels();
+
+      el.innerHTML = `
+        <div class="level-banner-top">
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+            <div class="level-pill-lg tabular">
+              <span style="font-size:12px;">総合 Lv.</span>
+              <span class="lv-num">${d.overall.level}</span>
+              <span style="font-size:11px;opacity:0.8;">/ ${MAX_LEVEL}</span>
+            </div>
+            <div>
+              <div style="font-weight:800;font-size:14.5px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span>${escapeHtml(d.overall.rankTitle)}</span>
+                <span class="badge badge-gold tabular">合計 ${d.overall.xp.toLocaleString()} XP</span>
+              </div>
+              <div style="font-size:12px;color:var(--text-secondary);" class="tabular">
+                ${d.overall.isMax ? '最高レベル到達！' : `次の総合レベルまであと ${d.overall.remainingXP.toLocaleString()} XP（${d.overall.progressPct}%）`}
+              </div>
+            </div>
+          </div>
+          <button type="button" class="btn btn-sm btn-gold-soft" onclick="switchTab('levels')">
+            🤖 AIレベル査定・詳細を見る →
+          </button>
+        </div>
+
+        <div class="xp-bar-track"><div class="xp-bar-fill gold" style="width:${d.overall.progressPct}%;"></div></div>
+
+        <div class="level-mini-grid">
+          <div class="level-mini-card" onclick="switchTab('levels')">
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;">
+              <strong style="color:var(--cyan);">🏋️ 筋トレ</strong>
+              <span class="tabular" style="font-weight:800;color:var(--cyan);">Lv.${d.workout.level}</span>
+            </div>
+            <div class="xp-bar-track" style="height:6px;"><div class="xp-bar-fill cyan" style="width:${d.workout.progressPct}%;"></div></div>
+            <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-muted);" class="tabular">
+              <span>${d.workout.xp.toLocaleString()} XP</span>
+              <span>BIG3計 ${d.workout.big3.total.maxWeight}kg (Lv.${d.workout.big3.total.level})</span>
+            </div>
+          </div>
+
+          <div class="level-mini-card" onclick="switchTab('levels')">
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;">
+              <strong style="color:var(--emerald);">📖 読書</strong>
+              <span class="tabular" style="font-weight:800;color:var(--emerald);">Lv.${d.reading.level}</span>
+            </div>
+            <div class="xp-bar-track" style="height:6px;"><div class="xp-bar-fill emerald" style="width:${d.reading.progressPct}%;"></div></div>
+            <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-muted);" class="tabular">
+              <span>${d.reading.xp.toLocaleString()} XP</span>
+              <span>${d.reading.totalPages.toLocaleString()}p / 読了${d.reading.finishedBooks}冊</span>
+            </div>
+          </div>
+
+          <div class="level-mini-card" onclick="switchTab('levels')">
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;">
+              <strong style="color:var(--rose);">🎬 アニメ・ドラマ</strong>
+              <span class="tabular" style="font-weight:800;color:var(--rose);">Lv.${d.media.level}</span>
+            </div>
+            <div class="xp-bar-track" style="height:6px;"><div class="xp-bar-fill rose" style="width:${d.media.progressPct}%;"></div></div>
+            <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-muted);" class="tabular">
+              <span>${d.media.xp.toLocaleString()} XP</span>
+              <span>${d.media.totalEpisodes}話 / 完走${d.media.completedItems}本</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* -------- 各タブ内のインラインレベルパネル -------- */
+    function renderWorkoutLevelInline(preData) {
+      const el = document.getElementById('workout-level-inline-panel');
+      if (!el) return;
+      const d = preData || computeAllLevels();
+      const w = d.workout;
+      const lifts = [w.big3['ex-bench'], w.big3['ex-squat'], w.big3['ex-deadlift'], w.big3.total];
+
+      el.innerHTML = `
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+          <div style="font-weight:800;font-size:14px;">筋トレ総合 <span style="color:var(--cyan);font-size:18px;" class="tabular">Lv.${w.level}</span> <span style="font-size:11.5px;color:var(--text-muted);" class="tabular">/ ${MAX_LEVEL}（${w.xp.toLocaleString()} XP）</span></div>
+          <span style="font-size:11.5px;color:var(--text-secondary);" class="tabular">${w.isMax ? 'MAX到達' : `次Lvまであと ${w.remainingXP.toLocaleString()} XP`}</span>
+        </div>
+        <div class="xp-bar-track" style="margin-bottom:12px;"><div class="xp-bar-fill cyan" style="width:${w.progressPct}%;"></div></div>
+        <div class="big3-grid">
+          ${lifts.map(item => `
+            <div class="big3-card ${item.id === 'big3-total' ? 'total-card' : ''}">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                <strong style="font-size:13px;">${escapeHtml(item.name)}</strong>
+                <span class="badge ${item.id === 'big3-total' ? 'badge-gold' : 'badge-cyan'} tabular">Lv.${item.level}</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:baseline;" class="tabular">
+                <span style="font-size:17px;font-weight:800;color:${item.id === 'big3-total' ? 'var(--gold)' : 'var(--cyan)'};">${item.maxWeight} kg</span>
+                <span style="font-size:11px;color:var(--text-muted);">1RM ${item.max1RM}kg</span>
+              </div>
+              <div class="xp-bar-track" style="height:6px;"><div class="xp-bar-fill ${item.id === 'big3-total' ? 'gold' : 'cyan'}" style="width:${item.progressPct}%;"></div></div>
+              <div style="font-size:11px;color:var(--text-secondary);" class="tabular">
+                ${item.isMax ? '👑 MAX Lv.100到達！' : `Lv.${item.level + 1}まで あと +${item.deltaWeight}kg（目標 ${item.nextWeight}kg）`}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderReadingLevelInline(preData) {
+      const el = document.getElementById('reading-level-inline-panel');
+      if (!el) return;
+      const d = preData || computeAllLevels();
+      const r = d.reading;
+
+      el.innerHTML = `
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+          <div style="font-weight:800;font-size:14px;">
+            読書総合 <span style="color:var(--emerald);font-size:18px;" class="tabular">Lv.${r.level}</span>
+            <span style="font-size:11.5px;color:var(--text-muted);" class="tabular">/ ${MAX_LEVEL}（${r.xp.toLocaleString()} XP ｜ 累計 ${r.totalPages.toLocaleString()}p ・ 登録 ${r.totalBooks}冊 ・ 読了 ${r.finishedBooks}冊）</span>
+          </div>
+          <span style="font-size:11.5px;color:var(--text-secondary);" class="tabular">${r.isMax ? 'MAX到達' : `次Lvまであと ${r.remainingXP.toLocaleString()} XP`}</span>
+        </div>
+        <div class="xp-bar-track" style="margin-bottom:12px;"><div class="xp-bar-fill emerald" style="width:${r.progressPct}%;"></div></div>
+        ${r.categories.length === 0
+          ? `<div class="empty-state" style="padding:14px;">本を登録・記録するとカテゴリー別レベルが表示されます。</div>`
+          : `<div class="level-stat-grid">
+              ${r.categories.map(c => `
+                <div class="level-item-card">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <strong style="font-size:13px;">${escapeHtml(c.genre)}</strong>
+                    <span class="badge badge-emerald tabular">Lv.${c.level}</span>
+                  </div>
+                  <div class="xp-bar-track" style="height:6px;"><div class="xp-bar-fill emerald" style="width:${c.progressPct}%;"></div></div>
+                  <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-secondary);" class="tabular">
+                    <span>${c.pages.toLocaleString()}p / ${c.booksCount}冊（読了${c.finishedCount}）</span>
+                    <span>${c.xp.toLocaleString()} XP</span>
+                  </div>
+                </div>
+              `).join('')}
+            </div>`
+        }
+      `;
+    }
+
+    function renderMediaLevelInline(preData) {
+      const el = document.getElementById('media-level-inline-panel');
+      if (!el) return;
+      const d = preData || computeAllLevels();
+      const m = d.media;
+
+      el.innerHTML = `
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+          <div style="font-weight:800;font-size:14px;">
+            アニメ・ドラマ総合 <span style="color:var(--rose);font-size:18px;" class="tabular">Lv.${m.level}</span>
+            <span style="font-size:11.5px;color:var(--text-muted);" class="tabular">/ ${MAX_LEVEL}（${m.xp.toLocaleString()} XP ｜ 累計 ${m.totalEpisodes}話 ・ 登録 ${m.totalItems}本 ・ 完走 ${m.completedItems}本）</span>
+          </div>
+          <span style="font-size:11.5px;color:var(--text-secondary);" class="tabular">${m.isMax ? 'MAX到達' : `次Lvまであと ${m.remainingXP.toLocaleString()} XP`}</span>
+        </div>
+        <div class="xp-bar-track" style="margin-bottom:12px;"><div class="xp-bar-fill rose" style="width:${m.progressPct}%;"></div></div>
+        ${m.categories.length === 0
+          ? `<div class="empty-state" style="padding:14px;">アニメ・ドラマを登録するとジャンル別レベルが表示されます。</div>`
+          : `<div class="level-stat-grid">
+              ${m.categories.map(c => `
+                <div class="level-item-card">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <strong style="font-size:13px;">${escapeHtml(c.genre)}</strong>
+                    <span class="badge badge-rose tabular">Lv.${c.level}</span>
+                  </div>
+                  <div class="xp-bar-track" style="height:6px;"><div class="xp-bar-fill rose" style="width:${c.progressPct}%;"></div></div>
+                  <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-secondary);" class="tabular">
+                    <span>${c.eps}話 / ${c.count}本（完走${c.completed}）</span>
+                    <span>${c.xp.toLocaleString()} XP</span>
+                  </div>
+                </div>
+              `).join('')}
+            </div>`
+        }
+      `;
+    }
+
+    /* -------- SVG 3科目レーダーチャート -------- */
+    function renderRadarChartSvg(wLv, rLv, mLv) {
+      const cx = 140, cy = 128, R = 82;
+      // 3頂点: 上=筋トレ(-90°), 右下=読書(30°), 左下=映像(150°)
+      const angles = [-90, 30, 150].map(deg => (deg * Math.PI) / 180);
+      const pt = (r, idx) => [cx + r * Math.cos(angles[idx]), cy + r * Math.sin(angles[idx])];
+
+      let rings = '';
+      [0.25, 0.5, 0.75, 1].forEach(scale => {
+        const pts = angles.map((_, i) => pt(R * scale, i).map(n => n.toFixed(1)).join(',')).join(' ');
+        rings += `<polygon points="${pts}" fill="none" stroke="var(--border-strong)" stroke-width="1" stroke-dasharray="${scale < 1 ? '3 3' : 'none'}" opacity="0.7"/>`;
+      });
+
+      const axes = angles.map((_, i) => {
+        const [x, y] = pt(R, i);
+        return `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--border-strong)" stroke-width="1"/>`;
+      }).join('');
+
+      const vals = [Math.max(4, wLv), Math.max(4, rLv), Math.max(4, mLv)];
+      const polyPts = vals.map((v, i) => pt(R * (Math.min(100, v) / 100), i).map(n => n.toFixed(1)).join(',')).join(' ');
+      const dots = [
+        { lv: wLv, color: 'var(--cyan)', i: 0 },
+        { lv: rLv, color: 'var(--emerald)', i: 1 },
+        { lv: mLv, color: 'var(--rose)', i: 2 }
+      ].map(d => {
+        const [x, y] = pt(R * (Math.min(100, Math.max(4, d.lv)) / 100), d.i);
+        return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="var(--bg-surface)" stroke="${d.color}" stroke-width="2.6"/>`;
+      }).join('');
+
+      return `<svg viewBox="0 0 280 232" class="chart-svg" role="img" aria-label="3科目レベルレーダーチャート">
+        <defs>
+          <linearGradient id="radarGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="var(--cyan)" stop-opacity="0.35"/>
+            <stop offset="50%" stop-color="var(--emerald)" stop-opacity="0.30"/>
+            <stop offset="100%" stop-color="var(--rose)" stop-opacity="0.35"/>
+          </linearGradient>
+        </defs>
+        ${rings}
+        ${axes}
+        <polygon points="${polyPts}" fill="url(#radarGrad)" stroke="var(--gold)" stroke-width="2.4" stroke-linejoin="round"/>
+        ${dots}
+        <text x="140" y="24" text-anchor="middle" fill="var(--cyan)" font-size="12" font-weight="800">🏋️ 筋トレ Lv.${wLv}</text>
+        <text x="234" y="190" text-anchor="middle" fill="var(--emerald)" font-size="12" font-weight="800">📖 読書 Lv.${rLv}</text>
+        <text x="46" y="190" text-anchor="middle" fill="var(--rose)" font-size="12" font-weight="800">🎬 映像 Lv.${mLv}</text>
+        <text x="140" y="132" text-anchor="middle" fill="var(--text-muted)" font-size="10" font-weight="700">100</text>
+      </svg>`;
+    }
+
+    /* -------- 専用タブ「⭐ レベル・AI査定」描画 -------- */
+    let cachedAiEvalReport = null;
+
+    function renderLevelsTab(preData) {
+      const heroEl = document.getElementById('levels-hero-summary');
+      if (!heroEl) return;
+      const d = preData || computeAllLevels();
+
+      // ヒーロー総合ステータス
+      heroEl.innerHTML = `
+        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:12px;">
+          <div class="level-pill-lg tabular" style="padding:8px 16px;">
+            <span style="font-size:13px;">総合 Lv.</span>
+            <span class="lv-num" style="font-size:32px;">${d.overall.level}</span>
+            <span style="font-size:12px;opacity:0.8;">/ ${MAX_LEVEL}</span>
+          </div>
+          <div>
+            <div style="font-size:18px;font-weight:900;">${escapeHtml(d.overall.rankTitle)}</div>
+            <div style="font-size:12.5px;color:var(--text-secondary);" class="tabular">
+              3科目合計 <strong>${d.overall.xp.toLocaleString()} XP</strong>
+              （筋トレ ${d.workout.xp.toLocaleString()} + 読書 ${d.reading.xp.toLocaleString()} + 映像 ${d.media.xp.toLocaleString()}）
+            </div>
+          </div>
+        </div>
+        <div class="xp-bar-track" style="height:11px;margin-bottom:6px;"><div class="xp-bar-fill gold" style="width:${d.overall.progressPct}%;"></div></div>
+        <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-secondary);margin-bottom:14px;" class="tabular">
+          <span>現在Lv進捗: ${d.overall.progressPct}%（${d.overall.xpIntoLevel.toLocaleString()} / ${d.overall.xpNeededForNext.toLocaleString()} XP）</span>
+          <strong>${d.overall.isMax ? '👑 MAX LEVEL' : `Lv.${d.overall.level + 1}まで あと ${d.overall.remainingXP.toLocaleString()} XP`}</strong>
+        </div>
+        <div class="level-mini-grid">
+          <div class="level-mini-card" onclick="switchTab('workout')">
+            <div style="display:flex;justify-content:space-between;font-size:12px;"><strong style="color:var(--cyan);">🏋️ 筋トレ</strong><span class="tabular" style="font-weight:800;color:var(--cyan);">Lv.${d.workout.level}</span></div>
+            <div class="xp-bar-track" style="height:6px;"><div class="xp-bar-fill cyan" style="width:${d.workout.progressPct}%;"></div></div>
+            <div style="font-size:11px;color:var(--text-muted);" class="tabular">${d.workout.xp.toLocaleString()} XP（次まで ${d.workout.remainingXP.toLocaleString()}）</div>
+          </div>
+          <div class="level-mini-card" onclick="switchTab('reading')">
+            <div style="display:flex;justify-content:space-between;font-size:12px;"><strong style="color:var(--emerald);">📖 読書</strong><span class="tabular" style="font-weight:800;color:var(--emerald);">Lv.${d.reading.level}</span></div>
+            <div class="xp-bar-track" style="height:6px;"><div class="xp-bar-fill emerald" style="width:${d.reading.progressPct}%;"></div></div>
+            <div style="font-size:11px;color:var(--text-muted);" class="tabular">${d.reading.xp.toLocaleString()} XP（次まで ${d.reading.remainingXP.toLocaleString()}）</div>
+          </div>
+          <div class="level-mini-card" onclick="switchTab('media')">
+            <div style="display:flex;justify-content:space-between;font-size:12px;"><strong style="color:var(--rose);">🎬 映像</strong><span class="tabular" style="font-weight:800;color:var(--rose);">Lv.${d.media.level}</span></div>
+            <div class="xp-bar-track" style="height:6px;"><div class="xp-bar-fill rose" style="width:${d.media.progressPct}%;"></div></div>
+            <div style="font-size:11px;color:var(--text-muted);" class="tabular">${d.media.xp.toLocaleString()} XP（次まで ${d.media.remainingXP.toLocaleString()}）</div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('levels-radar-chart').innerHTML = renderRadarChartSvg(d.workout.level, d.reading.level, d.media.level);
+
+      // ヘッダーバッジ更新
+      document.getElementById('lv-workout-header-badge').textContent = `Lv.${d.workout.level} / ${MAX_LEVEL}（${d.workout.xp.toLocaleString()} XP）`;
+      document.getElementById('lv-reading-header-badge').textContent = `Lv.${d.reading.level} / ${MAX_LEVEL}（${d.reading.xp.toLocaleString()} XP）`;
+      document.getElementById('lv-media-header-badge').textContent = `Lv.${d.media.level} / ${MAX_LEVEL}（${d.media.xp.toLocaleString()} XP）`;
+
+      // 🏋️ 筋トレ詳細（BIG3 + 個別種目 + XP内訳）
+      const w = d.workout;
+      const big3Cards = [w.big3['ex-bench'], w.big3['ex-squat'], w.big3['ex-deadlift'], w.big3.total].map(item => {
+        const refText = item.id === 'ex-bench' ? '目安: 60kg=Lv.30 / 100kg=Lv.60 / 180kg=Lv.100'
+          : item.id === 'ex-squat' ? '目安: 80kg=Lv.30 / 140kg=Lv.60 / 240kg=Lv.100'
+          : item.id === 'ex-deadlift' ? '目安: 100kg=Lv.30 / 170kg=Lv.60 / 280kg=Lv.100'
+          : '目安: 240kg=Lv.30 / 410kg=Lv.60 / 700kg=Lv.100';
+        return `<div class="big3-card ${item.id === 'big3-total' ? 'total-card' : ''}">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="font-size:13.5px;">${escapeHtml(item.name)}</strong>
+            <span class="badge ${item.id === 'big3-total' ? 'badge-gold' : 'badge-cyan'} tabular" style="font-size:12px;">Lv.${item.level} / 100</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;" class="tabular">
+            <span style="font-size:20px;font-weight:900;color:${item.id === 'big3-total' ? 'var(--gold)' : 'var(--cyan)'};">${item.maxWeight} kg</span>
+            <span style="font-size:11.5px;color:var(--text-secondary);">推定1RM ${item.max1RM}kg</span>
+          </div>
+          <div class="xp-bar-track" style="height:7px;"><div class="xp-bar-fill ${item.id === 'big3-total' ? 'gold' : 'cyan'}" style="width:${item.progressPct}%;"></div></div>
+          <div style="font-size:11px;color:var(--text-primary);" class="tabular">
+            ${item.isMax ? '👑 MAX到達！' : `次のLv.${item.level + 1}まで あと +${item.deltaWeight}kg（${item.nextWeight}kg）`}
+            ${item.nextMilestone ? ` ／ 次節目 ${item.nextMilestone.kg}kg (+${item.nextMilestone.xp}XP)` : ''}
+          </div>
+          <div style="font-size:10.5px;color:var(--text-muted);">${refText}</div>
+        </div>`;
+      }).join('');
+
+      document.getElementById('levels-workout-detail').innerHTML = `
+        <div class="cell-meta-row" style="margin-bottom:12px;">
+          <span class="badge badge-neutral tabular">ボリュームXP: +${w.breakdown.volumeXP.toLocaleString()}</span>
+          <span class="badge badge-neutral tabular">セッションXP: +${w.breakdown.sessionXP.toLocaleString()} (${w.sessions}回)</span>
+          <span class="badge badge-cyan tabular">新種目ボーナス: +${w.breakdown.firstExXP.toLocaleString()} (${w.uniqueExercisesCount}種目)</span>
+          <span class="badge badge-gold tabular">🏆 PR更新ボーナス: +${w.breakdown.prBonusXP.toLocaleString()} (重量${w.weightPRCount}回 / 1RM${w.rmPRCount}回)</span>
+          <span class="badge badge-gold tabular">💪 BIG3節目ボーナス: +${w.breakdown.big3MilestoneXP.toLocaleString()}</span>
+        </div>
+        <div style="font-size:12.5px;font-weight:700;color:var(--text-secondary);margin-bottom:8px;">BIG3 重量別レベル＆BIG3合計</div>
+        <div class="big3-grid" style="margin-bottom:16px;">${big3Cards}</div>
+        <div style="font-size:12.5px;font-weight:700;color:var(--text-secondary);margin-bottom:8px;">個別種目レベル一覧（記録済み全種目）</div>
+        ${w.individualExercises.length === 0
+          ? `<div class="empty-state" style="padding:16px;">筋トレを記録すると種目ごとの個別レベルが表示されます。</div>`
+          : `<div class="level-stat-grid">
+              ${w.individualExercises.map(ex => `
+                <div class="level-item-card">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                    <div style="display:flex;align-items:center;gap:5px;min-width:0;">
+                      <span class="badge badge-cyan">${escapeHtml(ex.part)}</span>
+                      <strong style="font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(ex.name)}</strong>
+                    </div>
+                    <span class="badge badge-gold tabular">Lv.${ex.level}</span>
+                  </div>
+                  <div class="xp-bar-track" style="height:6px;"><div class="xp-bar-fill cyan" style="width:${ex.progressPct}%;"></div></div>
+                  <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-secondary);" class="tabular">
+                    <span>${ex.mode === 'weight' ? `最大 ${ex.maxWeight}kg / 1RM ${ex.max1RM}kg` : `累計 ${ex.xp.toLocaleString()} XP`}</span>
+                    <span>${ex.sessions}回実施</span>
+                  </div>
+                </div>
+              `).join('')}
+            </div>`
+        }
+      `;
+
+      // 📖 読書詳細（冊数・ページ数 + カテゴリー別レベル）
+      const r = d.reading;
+      document.getElementById('levels-reading-detail').innerHTML = `
+        <div class="cell-meta-row" style="margin-bottom:12px;">
+          <span class="badge badge-emerald tabular">ページXP: +${r.breakdown.pageXP.toLocaleString()} (${r.totalPages.toLocaleString()}p)</span>
+          <span class="badge badge-gold tabular">📚 新規書籍ボーナス: +${r.breakdown.newBookXP.toLocaleString()} (${r.totalBooks}冊)</span>
+          <span class="badge badge-gold tabular">🎉 読了ボーナス: +${r.breakdown.finishedXP.toLocaleString()} (${r.finishedBooks}冊)</span>
+          <span class="badge badge-neutral tabular">✍️ メモボーナス: +${r.breakdown.noteXP.toLocaleString()} (${r.noteCount}件)</span>
+        </div>
+        <div class="xp-bar-track" style="height:9px;margin-bottom:6px;"><div class="xp-bar-fill emerald" style="width:${r.progressPct}%;"></div></div>
+        <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--text-secondary);margin-bottom:14px;" class="tabular">
+          <span>累計 ${r.totalPages.toLocaleString()}ページ ／ 登録 ${r.totalBooks}冊 ／ 読了 ${r.finishedBooks}冊</span>
+          <span>${r.isMax ? '👑 MAX到達！' : `Lv.${r.level + 1}まであと ${r.remainingXP.toLocaleString()} XP`}</span>
+        </div>
+        <div style="font-size:12.5px;font-weight:700;color:var(--text-secondary);margin-bottom:8px;">カテゴリー（ジャンル）別レベル</div>
+        ${r.categories.length === 0
+          ? `<div class="empty-state" style="padding:16px;">本を登録・記録するとカテゴリー別レベルが表示されます。</div>`
+          : `<div class="level-stat-grid">
+              ${r.categories.map(c => `
+                <div class="level-item-card">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <strong style="font-size:13.5px;">${escapeHtml(c.genre)}</strong>
+                    <span class="badge badge-emerald tabular">Lv.${c.level} / 100</span>
+                  </div>
+                  <div class="xp-bar-track" style="height:6px;"><div class="xp-bar-fill emerald" style="width:${c.progressPct}%;"></div></div>
+                  <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--text-secondary);" class="tabular">
+                    <span>${c.pages.toLocaleString()}p ・ ${c.booksCount}冊（読了${c.finishedCount}）</span>
+                    <span>${c.xp.toLocaleString()} XP</span>
+                  </div>
+                  <div style="font-size:10.5px;color:var(--text-muted);" class="tabular">
+                    ${c.isMax ? 'MAX到達' : `次Lvまであと ${c.remainingXP.toLocaleString()} XP`}
+                  </div>
+                </div>
+              `).join('')}
+            </div>`
+        }
+      `;
+
+      // 🎬 アニメ・ドラマ詳細（種別 + ジャンル別レベル）
+      const m = d.media;
+      document.getElementById('levels-media-detail').innerHTML = `
+        <div class="cell-meta-row" style="margin-bottom:12px;">
+          <span class="badge badge-rose tabular">話数XP: +${m.breakdown.epXP.toLocaleString()} (${m.totalEpisodes}話)</span>
+          <span class="badge badge-neutral tabular">視聴時間XP: +${m.breakdown.minXP.toLocaleString()} (${m.totalMinutes}分)</span>
+          <span class="badge badge-gold tabular">🎬 新規作品ボーナス: +${m.breakdown.newXP.toLocaleString()} (${m.totalItems}本)</span>
+          <span class="badge badge-gold tabular">🎉 全話完走ボーナス: +${m.breakdown.completedXP.toLocaleString()} (${m.completedItems}本)</span>
+          <span class="badge badge-neutral tabular">✍️ 感想ボーナス: +${m.breakdown.noteXP.toLocaleString()} (${m.noteCount}件)</span>
+        </div>
+        <div class="xp-bar-track" style="height:9px;margin-bottom:6px;"><div class="xp-bar-fill rose" style="width:${m.progressPct}%;"></div></div>
+        <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--text-secondary);margin-bottom:14px;" class="tabular">
+          <span>累計 ${m.totalEpisodes}話（約 ${Math.round(m.totalMinutes / 60 * 10) / 10}時間）／ 登録 ${m.totalItems}本 ／ 完走 ${m.completedItems}本</span>
+          <span>${m.isMax ? '👑 MAX到達！' : `Lv.${m.level + 1}まであと ${m.remainingXP.toLocaleString()} XP`}</span>
+        </div>
+        <div class="form-grid" style="margin-bottom:14px;">
+          ${m.byType.map(t => `
+            <div class="level-item-card" style="border-color:var(--rose-border);">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <strong style="font-size:13.5px;">${t.label === 'アニメ' ? '📺 アニメ' : '🎭 ドラマ'}</strong>
+                <span class="badge badge-rose tabular">Lv.${t.level} / 100</span>
+              </div>
+              <div class="xp-bar-track" style="height:6px;"><div class="xp-bar-fill rose" style="width:${t.progressPct}%;"></div></div>
+              <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--text-secondary);" class="tabular">
+                <span>${t.eps}話 ・ ${t.count}本（完走${t.completed}）</span>
+                <span>${t.xp.toLocaleString()} XP</span>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+        <div style="font-size:12.5px;font-weight:700;color:var(--text-secondary);margin-bottom:8px;">ジャンル別レベル</div>
+        ${m.categories.length === 0
+          ? `<div class="empty-state" style="padding:16px;">アニメ・ドラマを登録・記録するとジャンル別レベルが表示されます。</div>`
+          : `<div class="level-stat-grid">
+              ${m.categories.map(c => `
+                <div class="level-item-card">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <strong style="font-size:13px;">${escapeHtml(c.genre)}</strong>
+                    <span class="badge badge-rose tabular">Lv.${c.level} / 100</span>
+                  </div>
+                  <div class="xp-bar-track" style="height:6px;"><div class="xp-bar-fill rose" style="width:${c.progressPct}%;"></div></div>
+                  <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-secondary);" class="tabular">
+                    <span>${c.eps}話 ・ ${c.count}本（完走${c.completed}）</span>
+                    <span>${c.xp.toLocaleString()} XP</span>
+                  </div>
+                </div>
+              `).join('')}
+            </div>`
+        }
+      `;
+
+      // XPルール＆必要XPカーブ目安表
+      const milestoneLvs = [5, 10, 20, 30, 40, 50, 60, 75, 90, 100];
+      document.getElementById('levels-xp-guide').innerHTML = `
+        <div class="xp-rule-grid">
+          <div class="level-item-card">
+            <strong style="color:var(--cyan);">🏋️ 筋トレ XP＆節目ボーナス</strong>
+            <div style="font-size:12px;color:var(--text-secondary);line-height:1.7;">
+              ・総ボリューム 100kg ごとに <strong>+4 XP</strong><br>
+              ・トレーニング記録：<strong>+40 XP</strong> / 回<br>
+              ・🌟 新種目の初記録：<strong>+120 XP</strong><br>
+              ・🏆 最大重量 PR更新：<strong>+280 XP</strong><br>
+              ・🏆 推定1RM PR更新：<strong>+200 XP</strong><br>
+              ・💪 BIG3重量節目（60/80/100kg〜）：<strong>+150〜+1,800 XP</strong>
+            </div>
+          </div>
+          <div class="level-item-card">
+            <strong style="color:var(--emerald);">📖 読書 XP＆節目ボーナス</strong>
+            <div style="font-size:12px;color:var(--text-secondary);line-height:1.7;">
+              ・読んだページ数：<strong>1p = 1 XP</strong><br>
+              ・🌟 新しい本の登録：<strong>+60 XP</strong> / 冊<br>
+              ・🎉 本の読了：<strong>+300 XP</strong> / 冊<br>
+              ・✍️ ひとことメモ・引用：<strong>+20 XP</strong> / 件<br>
+              ・ジャンル別の読書レベルも自動集計！
+            </div>
+          </div>
+          <div class="level-item-card">
+            <strong style="color:var(--rose);">🎬 アニメ・ドラマ XP＆節目ボーナス</strong>
+            <div style="font-size:12px;color:var(--text-secondary);line-height:1.7;">
+              ・視聴話数：<strong>1話 = 20 XP</strong><br>
+              ・視聴時間：<strong>1分 = 0.5 XP</strong><br>
+              ・🌟 新しい作品の登録：<strong>+80 XP</strong> / 本<br>
+              ・🎉 全話完走（視聴済み）：<strong>+350 XP</strong> / 本<br>
+              ・✍️ 感想・セリフメモ：<strong>+20 XP</strong> / 件
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:14px;overflow-x:auto;">
+          <table class="xp-table-mini tabular">
+            <thead>
+              <tr>
+                <th>到達レベル</th>
+                <th>次Lvへの必要XP</th>
+                <th>1科目 累計XP目安</th>
+                <th>総合レベル 累計XP (3科目合計)</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${milestoneLvs.map(lv => {
+                const step = lv < MAX_LEVEL ? (SUBJECT_XP_TABLE[lv + 1] - SUBJECT_XP_TABLE[lv]) : 0;
+                return `<tr>
+                  <td><strong>Lv.${lv}${lv === 100 ? ' (MAX)' : ''}</strong></td>
+                  <td>${lv === 100 ? '—' : `+${step.toLocaleString()} XP`}</td>
+                  <td>${SUBJECT_XP_TABLE[lv].toLocaleString()} XP</td>
+                  <td style="color:var(--gold);font-weight:700;">${OVERALL_XP_TABLE[lv].toLocaleString()} XP</td>
+                </tr>`;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+
+      // AI査定表示（未実行なら内蔵スマート査定を即時描画）
+      renderAiAssessmentReport(cachedAiEvalReport || buildLocalAiAssessment(d));
+    }
+
+    /* -------- 🤖 AIレベル査定（Gemini API + 内蔵スマートコーチ自動フォールバック） -------- */
+    function buildLocalAiAssessment(d) {
+      const subjects = [
+        { key: 'workout', name: '筋トレ', lv: d.workout.level, xp: d.workout.xp },
+        { key: 'reading', name: '読書', lv: d.reading.level, xp: d.reading.xp },
+        { key: 'media', name: 'アニメ・ドラマ', lv: d.media.level, xp: d.media.xp }
+      ].sort((a, b) => b.lv - a.lv);
+
+      const top = subjects[0], low = subjects[2];
+      const gap = top.lv - low.lv;
+      const balanceText = gap <= 5
+        ? `3科目のレベル差が ${gap} 以内と非常に美しいトライアングル型！心・技・体のバランスが理想的です。`
+        : `現在は「${top.name}（Lv.${top.lv}）」が牽引中。「${low.name}（Lv.${low.lv}）」を重点的に伸ばすと総合レベルが一気に跳ね上がります。`;
+
+      const bench = d.workout.big3['ex-bench'];
+      const readingBook = state.books.find(b => b.status === 'reading');
+      const watchingMedia = state.mediaItems.find(m => m.status === 'watching');
+
+      const missions = [];
+      if (bench.maxWeight > 0 && !bench.isMax) {
+        missions.push({
+          subject: '筋トレ',
+          title: `ベンチプレスで ${Math.ceil(bench.nextWeight * 2) / 2}kg を更新しよう（現在 ${bench.maxWeight}kg / Lv.${bench.level}）`,
+          bonusHint: '重量PR更新 +280 XP'
+        });
+      } else {
+        missions.push({
+          subject: '筋トレ',
+          title: `BIG3（ベンチ・スクワット・デッドリフト）のいずれかを記録しよう`,
+          bonusHint: '新種目 +120 XP〜'
+        });
+      }
+      if (readingBook) {
+        const remP = Math.max(1, readingBook.totalPages - readingBook.currentPages);
+        missions.push({
+          subject: '読書',
+          title: `読書中の『${readingBook.title}』をあと ${remP}p 読んで読了を目指そう`,
+          bonusHint: `読了ボーナス +300 XP + ${remP} XP`
+        });
+      } else {
+        missions.push({
+          subject: '読書',
+          title: `新しい本を1冊本棚に登録して最初の10ページを読もう`,
+          bonusHint: '新規書籍 +60 XP'
+        });
+      }
+      if (watchingMedia) {
+        const remE = Math.max(1, watchingMedia.totalEpisodes - watchingMedia.currentEpisode);
+        missions.push({
+          subject: 'アニメ・ドラマ',
+          title: `視聴中の『${watchingMedia.title}』をあと ${remE}話 見て全話完走しよう`,
+          bonusHint: `完走ボーナス +350 XP`
+        });
+      } else {
+        missions.push({
+          subject: 'アニメ・ドラマ',
+          title: `気になるアニメ・ドラマを1作品登録して1話記録しよう`,
+          bonusHint: '新規作品 +80 XP'
+        });
+      }
+
+      const topReadCat = d.reading.categories[0];
+      const topMediaCat = d.media.categories[0];
+
+      return {
+        source: 'スマート自動査定',
+        rankTitle: d.overall.rankTitle,
+        overallComment: `総合 Lv.${d.overall.level}（${d.overall.xp.toLocaleString()} XP）到達中！次の総合 Lv.${Math.min(MAX_LEVEL, d.overall.level + 1)} まであと ${d.overall.remainingXP.toLocaleString()} XP です。節目の記録（PR更新・読了・全話完走）を狙うと一気にXPが伸びます。`,
+        workoutEval: `Lv.${d.workout.level}（${d.workout.xp.toLocaleString()} XP）。BIG3合計 ${d.workout.big3.total.maxWeight}kg（Lv.${d.workout.big3.total.level}）、ベンチ ${bench.maxWeight}kg（Lv.${bench.level}）。PR更新は計 ${d.workout.weightPRCount + d.workout.rmPRCount}回達成。`,
+        readingEval: `Lv.${d.reading.level}（${d.reading.xp.toLocaleString()} XP）。累計 ${d.reading.totalPages.toLocaleString()}ページ・読了 ${d.reading.finishedBooks}冊。${topReadCat ? `得意カテゴリーは「${topReadCat.genre}（Lv.${topReadCat.level}）」です。` : 'まずは1冊目の登録からスタート！'}`,
+        mediaEval: `Lv.${d.media.level}（${d.media.xp.toLocaleString()} XP）。累計 ${d.media.totalEpisodes}話・完走 ${d.media.completedItems}本。${topMediaCat ? `最も見ているジャンルは「${topMediaCat.genre}（Lv.${topMediaCat.level}）」です。` : 'お気に入り作品を登録して視聴ログを残しましょう。'}`,
+        balanceComment: balanceText,
+        nextMissions: missions
+      };
+    }
+
+    function renderAiAssessmentReport(report) {
+      const box = document.getElementById('ai-eval-content');
+      const badge = document.getElementById('ai-eval-source-badge');
+      if (!box || !report) return;
+
+      if (badge) {
+        const isGemini = String(report.source || '').includes('Gemini');
+        badge.className = isGemini ? 'badge badge-gold' : 'badge badge-emerald';
+        badge.textContent = report.source || 'スマート査定';
+      }
+
+      const missionsHtml = (report.nextMissions || []).map(m => {
+        const bCls = m.subject === '筋トレ' ? 'badge-cyan' : m.subject === '読書' ? 'badge-emerald' : 'badge-rose';
+        return `<div class="mission-item">
+          <div style="display:flex;align-items:flex-start;gap:8px;">
+            <span class="badge ${bCls}">${escapeHtml(m.subject)}</span>
+            <span style="font-size:12.5px;line-height:1.45;">${escapeHtml(m.title)}</span>
+          </div>
+          <span class="badge badge-gold tabular" style="flex-shrink:0;">${escapeHtml(m.bonusHint || 'ボーナスXP')}</span>
+        </div>`;
+      }).join('');
+
+      const hasKey = Boolean(state.aiConfig?.geminiApiKey?.trim());
+      box.innerHTML = `
+        <div style="font-size:14px;font-weight:700;line-height:1.65;margin-bottom:8px;">${escapeHtml(report.overallComment)}</div>
+        <div style="font-size:12.5px;color:var(--text-secondary);padding:9px 12px;border-radius:8px;background:var(--bg-elevated);border:1px solid var(--border);">
+          ⚖️ <strong>バランス診断：</strong>${escapeHtml(report.balanceComment)}
+        </div>
+        <div class="ai-eval-grid">
+          <div class="ai-eval-box" style="border-left:3px solid var(--cyan);">
+            <div style="font-weight:800;color:var(--cyan);margin-bottom:4px;">🏋️ 筋トレ査定</div>
+            <div>${escapeHtml(report.workoutEval)}</div>
+          </div>
+          <div class="ai-eval-box" style="border-left:3px solid var(--emerald);">
+            <div style="font-weight:800;color:var(--emerald);margin-bottom:4px;">📖 読書査定</div>
+            <div>${escapeHtml(report.readingEval)}</div>
+          </div>
+          <div class="ai-eval-box" style="border-left:3px solid var(--rose);">
+            <div style="font-weight:800;color:var(--rose);margin-bottom:4px;">🎬 アニメ・ドラマ査定</div>
+            <div>${escapeHtml(report.mediaEval)}</div>
+          </div>
+        </div>
+        <div style="margin-top:14px;">
+          <div style="font-size:12.5px;font-weight:800;color:var(--gold);margin-bottom:7px;">🎯 効率よくXPを稼ぐ次のおすすめミッション</div>
+          <div style="display:flex;flex-direction:column;gap:7px;">${missionsHtml}</div>
+        </div>
+        ${!hasKey ? `<div style="margin-top:10px;font-size:11.5px;color:var(--text-muted);">
+          ※「AI・データ設定」タブで無料のGemini APIキーを登録すると、Gemini AIがあなたの具体的な種目・本・作品名を読み込んだ個別パーソナル査定を生成します。
+        </div>` : ''}
+      `;
+    }
+
+    async function runAiLevelAssessment(userTriggered = false) {
+      const d = computeAllLevels();
+      const btn = document.getElementById('btn-run-ai-eval');
+      const hasKey = Boolean(state.aiConfig?.geminiApiKey?.trim());
+
+      if (!hasKey) {
+        cachedAiEvalReport = buildLocalAiAssessment(d);
+        renderAiAssessmentReport(cachedAiEvalReport);
+        if (userTriggered) {
+          showToast('スマート査定を更新しました（Gemini APIキーを設定するとAI詳細査定が使えます）', 'info', 4200);
+        }
+        return;
+      }
+
+      if (btn) { btn.disabled = true; btn.textContent = '🤖 AI査定中...'; }
+      try {
+        const summaryPayload = {
+          overall: { level: d.overall.level, xp: d.overall.xp, remainingXP: d.overall.remainingXP },
+          workout: {
+            level: d.workout.level, xp: d.workout.xp, sessions: d.workout.sessions, totalVolumeKg: d.workout.totalVolume,
+            big3: {
+              benchKg: d.workout.big3['ex-bench'].maxWeight, benchLv: d.workout.big3['ex-bench'].level,
+              squatKg: d.workout.big3['ex-squat'].maxWeight, squatLv: d.workout.big3['ex-squat'].level,
+              deadliftKg: d.workout.big3['ex-deadlift'].maxWeight, deadliftLv: d.workout.big3['ex-deadlift'].level,
+              totalKg: d.workout.big3.total.maxWeight, totalLv: d.workout.big3.total.level
+            },
+            topExercises: d.workout.individualExercises.slice(0, 5).map(e => `${e.name}(Lv.${e.level}, ${e.maxWeight}kg)`)
+          },
+          reading: {
+            level: d.reading.level, xp: d.reading.xp, totalPages: d.reading.totalPages,
+            totalBooks: d.reading.totalBooks, finishedBooks: d.reading.finishedBooks,
+            categories: d.reading.categories.slice(0, 5).map(c => `${c.genre}(Lv.${c.level}, ${c.pages}p)`),
+            readingNow: state.books.filter(b => b.status === 'reading').map(b => `${b.title}(${b.currentPages}/${b.totalPages}p)`).slice(0, 3)
+          },
+          media: {
+            level: d.media.level, xp: d.media.xp, totalEpisodes: d.media.totalEpisodes,
+            totalItems: d.media.totalItems, completedItems: d.media.completedItems,
+            genres: d.media.categories.slice(0, 5).map(c => `${c.genre}(Lv.${c.level}, ${c.eps}話)`),
+            watchingNow: state.mediaItems.filter(m => m.status === 'watching').map(m => `${m.title}(${m.currentEpisode}/${m.totalEpisodes}話)`).slice(0, 3)
+          }
+        };
+
+        const prompt = `あなたはRPG風のパーソナル習慣コーチAIです。以下のユーザーの筋トレ・読書・アニメ/ドラマの3科目レベルデータ（各MAX 100・XP制）を分析し、モチベーションが上がる的確で具体的な査定レポートをJSONで返してください。
+データ: ${JSON.stringify(summaryPayload)}
+
+必ず以下のキーを持つJSONオブジェクトのみを出力してください（日本語、各コメントは簡潔に2〜3文）:
+{
+  "overallComment": "総合レベルと強みの総評",
+  "balanceComment": "3科目のバランス診断",
+  "workoutEval": "BIG3重量や種目レベルの具体的評価",
+  "readingEval": "ページ数・冊数・カテゴリー傾向の具体的評価",
+  "mediaEval": "視聴話数・完走・ジャンル傾向の具体的評価",
+  "nextMissions": [
+    { "subject": "筋トレ", "title": "具体的な次の一歩", "bonusHint": "例: PR更新 +280 XP" },
+    { "subject": "読書", "title": "具体的な次の一歩", "bonusHint": "例: 読了 +300 XP" },
+    { "subject": "アニメ・ドラマ", "title": "具体的な次の一歩", "bonusHint": "例: 全話完走 +350 XP" }
+  ]
+}`;
+        const aiRes = await callGeminiJson(prompt);
+        if (!aiRes || !aiRes.overallComment) throw new Error('AIの応答形式が不正でした');
+
+        cachedAiEvalReport = {
+          source: `🤖 Gemini AI (${state.aiConfig.geminiModel || 'gemini-2.5-flash'})`,
+          rankTitle: d.overall.rankTitle,
+          overallComment: String(aiRes.overallComment),
+          balanceComment: String(aiRes.balanceComment || ''),
+          workoutEval: String(aiRes.workoutEval || ''),
+          readingEval: String(aiRes.readingEval || ''),
+          mediaEval: String(aiRes.mediaEval || ''),
+          nextMissions: Array.isArray(aiRes.nextMissions) ? aiRes.nextMissions.slice(0, 3) : buildLocalAiAssessment(d).nextMissions
+        };
+        renderAiAssessmentReport(cachedAiEvalReport);
+        showToast('🤖 Gemini AIによる3科目レベル査定が完了しました！', 'pr', 4000);
+      } catch (err) {
+        cachedAiEvalReport = buildLocalAiAssessment(d);
+        renderAiAssessmentReport(cachedAiEvalReport);
+        showToast(`AI接続に失敗したためスマート査定を表示しました（${err.message}）`, 'error', 4500);
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = '🤖 AIに3科目レベルを査定してもらう'; }
+      }
     }
 
     /* =========================================================================
@@ -3090,6 +4568,7 @@ JSON配列のみを出力してください。`;
       if (!exId) return showToast('種目を選択してください', 'error');
       if (sets.length === 0) return showToast('回数（reps）を1セット以上入力してください', 'error');
 
+      const lvBefore = captureLevelSnapshot();
       const prBefore = checkPotentialPR(exId, sets, dateStr, ui.editingWorkoutId);
       if (ui.editingWorkoutId) {
         const idx = state.workouts.findIndex(w => w.id === ui.editingWorkoutId);
@@ -3100,12 +4579,14 @@ JSON配列のみを出力してください。`;
       }
 
       ui.workoutChartExerciseId = exId;
+      cachedAiEvalReport = null;
       saveState();
       renderAll();
 
       const ex = getExerciseById(exId);
       if (prBefore.isPR) showToast(`🏆 PR更新！${ex.name}（${prBefore.reasons.join(' / ')}）`, 'pr', 5000);
       else showToast(`${ex.name}（${sets.length}セット）を記録しました`, 'success');
+      notifyXpAndLevelChanges(lvBefore, 'workout');
     }
 
     function startEditWorkout(sessionId) {
@@ -3138,6 +4619,7 @@ JSON配列のみを出力してください。`;
       openConfirmModal('筋トレ記録の削除', 'この筋トレセッションを削除しますか？', () => {
         state.workouts = state.workouts.filter(w => w.id !== sessionId);
         if (ui.editingWorkoutId === sessionId) cancelWorkoutEdit();
+        cachedAiEvalReport = null;
         saveState();
         renderAll();
         if (document.getElementById('day-modal').classList.contains('open')) renderDayModalSummary();
@@ -3148,6 +4630,7 @@ JSON配列のみを出力してください。`;
     function renderWorkoutTab() {
       initWorkoutFormDefaults();
       renderWorkoutHistory();
+      renderWorkoutLevelInline();
       renderPRBoard();
       renderWorkoutChart();
     }
@@ -3442,6 +4925,7 @@ JSON配列のみを出力してください。`;
       populateReadingSelects();
       updateReadingPreview();
       renderBookshelf();
+      renderReadingLevelInline();
       renderReadingChart();
       renderReadingLogs();
     }
@@ -3540,6 +5024,7 @@ JSON配列のみを出力してください。`;
       }
       if (isNaN(addedPages) || addedPages <= 0) { showToast('読んだページ数を1以上で入力してください', 'error'); return false; }
 
+      const lvBefore = captureLevelSnapshot();
       const clamped = book.totalPages > 0 ? Math.min(book.totalPages, reachedPage) : reachedPage;
       book.currentPages = clamped;
       if (book.status === 'tsundoku') book.status = 'reading';
@@ -3551,6 +5036,7 @@ JSON配列のみを出力してください。`;
         note: (note || '').trim(), createdAt: Date.now()
       });
 
+      cachedAiEvalReport = null;
       saveState();
       renderAll();
 
@@ -3559,6 +5045,7 @@ JSON配列のみを出力してください。`;
       } else {
         showToast(`『${book.title}』+${addedPages}ページを記録しました`, 'success');
       }
+      notifyXpAndLevelChanges(lvBefore, 'reading');
       return true;
     }
 
@@ -3722,6 +5209,7 @@ JSON配列のみを出力してください。`;
     function deleteReadingLog(logId) {
       openConfirmModal('読書ログの削除', 'この読書ログを削除しますか？', () => {
         state.readingLogs = state.readingLogs.filter(r => r.id !== logId);
+        cachedAiEvalReport = null;
         saveState();
         renderAll();
         if (document.getElementById('day-modal').classList.contains('open')) renderDayModalSummary();
@@ -3767,6 +5255,7 @@ JSON配列のみを出力してください。`;
       if (status === 'finished' && currentPages < totalPages) currentPages = totalPages;
       if (currentPages > totalPages) currentPages = totalPages;
 
+      const lvBefore = captureLevelSnapshot();
       if (id) {
         const b = getBookById(id);
         if (b) {
@@ -3782,9 +5271,11 @@ JSON配列のみを出力してください。`;
         });
         showToast(`『${title}』を本棚に登録しました`, 'success');
       }
+      cachedAiEvalReport = null;
       saveState();
       closeModal('book-modal');
       renderAll();
+      notifyXpAndLevelChanges(lvBefore, 'reading');
     }
 
     function deleteBook(bookId) {
@@ -3793,6 +5284,7 @@ JSON配列のみを出力してください。`;
       openConfirmModal('本の削除', `『${b.title}』を本棚から削除しますか？（関連ログも削除されます）`, () => {
         state.books = state.books.filter(x => x.id !== bookId);
         state.readingLogs = state.readingLogs.filter(r => r.bookId !== bookId);
+        cachedAiEvalReport = null;
         saveState();
         renderAll();
         showToast('本を削除しました', 'info');
@@ -3808,6 +5300,7 @@ JSON配列のみを出力してください。`;
       populateMediaSelects();
       updateMediaPreview();
       renderMediaShelf();
+      renderMediaLevelInline();
       renderMediaChart();
       renderMediaLogs();
     }
@@ -3924,6 +5417,7 @@ JSON配列のみを出力してください。`;
       }
       if (isNaN(added) || added <= 0) { showToast('見た話数を1以上で入力してください', 'error'); return false; }
 
+      const lvBefore = captureLevelSnapshot();
       const clamped = item.totalEpisodes > 0 ? Math.min(item.totalEpisodes, reached) : reached;
       item.currentEpisode = clamped;
       if (item.status === 'plan') item.status = 'watching';
@@ -3935,6 +5429,7 @@ JSON配列のみを出力してください。`;
         minutes: finalMin, note: (note || '').trim(), createdAt: Date.now()
       });
 
+      cachedAiEvalReport = null;
       saveState();
       renderAll();
 
@@ -3943,6 +5438,7 @@ JSON配列のみを出力してください。`;
       } else {
         showToast(`『${item.title}』+${added}話を記録しました`, 'rose');
       }
+      notifyXpAndLevelChanges(lvBefore, 'media');
       return true;
     }
 
@@ -4086,6 +5582,7 @@ JSON配列のみを出力してください。`;
     function deleteMediaLog(logId) {
       openConfirmModal('視聴ログの削除', 'この視聴ログを削除しますか？', () => {
         state.mediaLogs = state.mediaLogs.filter(m => m.id !== logId);
+        cachedAiEvalReport = null;
         saveState();
         renderAll();
         if (document.getElementById('day-modal').classList.contains('open')) renderDayModalSummary();
@@ -4129,6 +5626,7 @@ JSON配列のみを出力してください。`;
       if (status === 'completed' && currentEpisode < totalEpisodes) currentEpisode = totalEpisodes;
       if (currentEpisode > totalEpisodes) currentEpisode = totalEpisodes;
 
+      const lvBefore = captureLevelSnapshot();
       if (id) {
         const m = getMediaById(id);
         if (m) {
@@ -4145,9 +5643,11 @@ JSON配列のみを出力してください。`;
         });
         showToast(`『${title}』を作品リストに登録しました`, 'rose');
       }
+      cachedAiEvalReport = null;
       saveState();
       closeModal('media-modal');
       renderAll();
+      notifyXpAndLevelChanges(lvBefore, 'media');
     }
 
     function deleteMediaItem(mediaId) {
@@ -4156,6 +5656,7 @@ JSON配列のみを出力してください。`;
       openConfirmModal('作品の削除', `『${m.title}』を削除しますか？（関連する視聴ログも削除されます）`, () => {
         state.mediaItems = state.mediaItems.filter(x => x.id !== mediaId);
         state.mediaLogs = state.mediaLogs.filter(l => l.mediaId !== mediaId);
+        cachedAiEvalReport = null;
         saveState();
         renderAll();
         showToast('作品を削除しました', 'info');
@@ -4171,14 +5672,14 @@ JSON配列のみを出力してください。`;
         const b = getBookById(id);
         if (!b) return;
         document.getElementById('finish-item-title').textContent = '読了おめでとうございます！';
-        document.getElementById('finish-item-msg').textContent = `『${b.title}』（全${b.totalPages}ページ）を読み切りました！ステータスを「読了」にしますか？`;
+        document.getElementById('finish-item-msg').textContent = `『${b.title}』（全${b.totalPages}ページ）を読み切りました！ステータスを「読了」にしますか？（読了ボーナス +300 XP）`;
         document.getElementById('finish-item-confirm-btn').textContent = '「読了」にする';
         setFinishModalRating(b.rating || 5);
       } else {
         const m = getMediaById(id);
         if (!m) return;
         document.getElementById('finish-item-title').textContent = '全話完走おめでとうございます！';
-        document.getElementById('finish-item-msg').textContent = `『${m.title}』（全${m.totalEpisodes}話）を最後まで見終わりました！ステータスを「視聴済み」にしますか？`;
+        document.getElementById('finish-item-msg').textContent = `『${m.title}』（全${m.totalEpisodes}話）を最後まで見終わりました！ステータスを「視聴済み」にしますか？（完走ボーナス +350 XP）`;
         document.getElementById('finish-item-confirm-btn').textContent = '「視聴済み」にする';
         setFinishModalRating(m.rating || 5);
       }
@@ -4188,6 +5689,7 @@ JSON配列のみを出力してください。`;
     function confirmFinishItem() {
       const ctx = ui.finishContext;
       if (!ctx) return closeModal('finish-item-modal');
+      const lvBefore = captureLevelSnapshot();
       if (ctx.kind === 'book') {
         const b = getBookById(ctx.id);
         if (b) {
@@ -4201,9 +5703,11 @@ JSON配列のみを出力してください。`;
           showToast(`🎉 『${m.title}』を視聴済みにしました！`, 'pr', 4500);
         }
       }
+      cachedAiEvalReport = null;
       saveState();
       renderAll();
       closeModal('finish-item-modal');
+      notifyXpAndLevelChanges(lvBefore, ctx.kind === 'book' ? 'reading' : 'media');
     }
 
     /* =========================================================================
@@ -4346,12 +5850,15 @@ JSON配列のみを出力してください。`;
       const dateStr = ui.dayModalDate, exId = document.getElementById('dm-w-exercise').value;
       const sets = readSetsFromContainer('dm-sets-container');
       if (sets.length === 0) return showToast('回数を1セット以上入力してください', 'error');
+      const lvBefore = captureLevelSnapshot();
       const prCheck = checkPotentialPR(exId, sets, dateStr);
       state.workouts.push({ id: uid('w'), date: dateStr, exerciseId: exId, sets, createdAt: Date.now() });
+      cachedAiEvalReport = null;
       saveState(); renderAll(); renderDayModalSummary(); switchDayModalTab('summary');
       const ex = getExerciseById(exId);
       if (prCheck.isPR) showToast(`🏆 PR更新！${ex.name}（${prCheck.reasons.join(' / ')}）`, 'pr', 5000);
       else showToast(`${formatJapaneseDate(dateStr)}に${ex.name}を追加しました`, 'success');
+      notifyXpAndLevelChanges(lvBefore, 'workout');
     }
 
     function jumpToWorkoutTabWithDate() {
@@ -4523,6 +6030,7 @@ JSON配列のみを出力してください。`;
                 mediaLogs: Array.isArray(parsed.mediaLogs) ? parsed.mediaLogs : [],
                 aiConfig: { geminiApiKey: keepKey, geminiModel: parsed.aiConfig?.geminiModel || 'gemini-2.5-flash' }
               };
+              cachedAiEvalReport = null;
               saveState(); renderAll();
               showToast('JSONデータを読み込みました', 'success');
             }
@@ -4605,6 +6113,7 @@ JSON配列のみを出力してください。`;
       const sample = createSampleState();
       state.mediaItems = sample.mediaItems;
       if (state.mediaLogs.length === 0) state.mediaLogs = sample.mediaLogs;
+      cachedAiEvalReport = null;
       saveState();
       renderAll();
       showToast('アニメ・ドラマのサンプル作品を追加しました（筋トレ・読書データはそのままです）', 'rose');
@@ -4616,6 +6125,7 @@ JSON配列のみを出力してください。`;
         storageWriteProtected = false;
         state = createSampleState();
         state.theme = keepTheme; state.aiConfig = keepAi;
+        cachedAiEvalReport = null;
         saveState(); ui.selectedMonth = getMonthKey(getTodayStr()); renderAll();
         showToast('初期サンプルデータに戻しました', 'info');
       });
@@ -4626,6 +6136,7 @@ JSON配列のみを出力してください。`;
         storageWriteProtected = false;
         state.workouts = []; state.books = []; state.readingLogs = [];
         state.mediaItems = []; state.mediaLogs = []; state.dayMemos = {}; state.customExercises = [];
+        cachedAiEvalReport = null;
         saveState(); renderAll();
         showToast('すべてのデータを消去しました', 'info');
       });
