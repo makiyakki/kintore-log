@@ -1514,6 +1514,87 @@
     }
     .weekly-day-pill.future { opacity: 0.45; }
 
+    /* 📊 睡眠・コンディション相関インサイト */
+    .insight-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 720px) {
+      .insight-grid { grid-template-columns: 1fr; }
+    }
+    .insight-card {
+      padding: 13px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .insight-card.insight-collecting {
+      border-style: dashed;
+      border-color: var(--border-strong);
+    }
+    .insight-metrics {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12.5px;
+    }
+    .insight-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 5px 8px;
+      border-radius: 7px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+    }
+    .insight-delta-pos { color: var(--emerald); font-weight: 800; }
+    .insight-delta-neg { color: var(--rose); font-weight: 800; }
+
+    /* ✨ 自然文1行 AIクイック・パーサー */
+    .ai-quick-card {
+      padding: 14px 16px;
+      border-color: var(--gold-border);
+      background: linear-gradient(180deg, var(--gold-bg) 0%, var(--bg-surface) 64%);
+    }
+    .ai-quick-preview {
+      display: none;
+      margin-top: 10px;
+      padding: 11px 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+    }
+    .ai-quick-preview.open { display: block; }
+    .ai-quick-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      cursor: pointer;
+      text-align: left;
+      font-size: 12.5px;
+      transition: opacity 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+    .ai-quick-item:hover { border-color: var(--gold); }
+    .ai-quick-item.enabled { border-color: var(--gold-border); }
+    .ai-quick-item.disabled {
+      opacity: 0.45;
+      text-decoration: line-through;
+      background: var(--bg-subtle);
+    }
+
     .gas-code-pre {
       margin: 0;
       padding: 12px;
@@ -1653,6 +1734,19 @@
           <div class="section-stack">
             <!-- 今日のノルマ達成チェックカード（超低ハードル継続UI） -->
             <div class="norma-card" id="home-daily-norma"></div>
+
+            <!-- ✨ 1行まとめ記録（AIクイック・パーサー） -->
+            <div class="card ai-quick-card" id="home-ai-quick-parser">
+              <div class="card-header" style="margin-bottom:8px;">
+                <h2 class="card-title" style="font-size:14px;">✨ 1行まとめ記録（AIクイック・パーサー）</h2>
+                <span style="font-size:11px;color:var(--text-muted);">APIキー無しでもローカル簡易分解で動作</span>
+              </div>
+              <div class="input-with-action">
+                <input type="text" id="ai-quick-input" class="input" placeholder="例: 今日デッドリフト120kgを5回3セット、本25p、KaggleのEDA進めた。睡眠8hで絶好調" onkeydown="if(event.key==='Enter'){event.preventDefault();parseQuickNaturalLog();}">
+                <button type="button" class="btn btn-gold" id="btn-ai-quick-parse" onclick="parseQuickNaturalLog()">✨ AI分解</button>
+              </div>
+              <div id="ai-quick-preview" class="ai-quick-preview"></div>
+            </div>
 
             <!-- 総合レベル＆4科目XP＋ミニ4角形レーダーバナー -->
             <div class="level-banner" id="home-level-banner"></div>
@@ -1855,9 +1949,10 @@
                 </div>
 
                 <div style="margin-top:12px;">
+                  <div id="w-bw-hint" style="display:none;margin-bottom:8px;padding:7px 10px;border-radius:8px;background:var(--cyan-bg);border:1px solid var(--cyan-border);font-size:11.5px;color:var(--text-primary);"></div>
                   <div class="sets-header">
                     <span>Set</span>
-                    <span>重量 (kg)</span>
+                    <span id="w-sets-weight-head">重量 (kg)</span>
                     <span>回数 (reps)</span>
                     <span class="col-memo-head">メモ（任意）</span>
                     <span style="text-align:right;">操作</span>
@@ -2350,6 +2445,15 @@
               <div id="ai-eval-content"></div>
             </div>
 
+            <!-- 📊 睡眠・コンディション × 4科目 簡易相関インサイト（直近30日） -->
+            <div class="card" id="levels-condition-insights-card">
+              <div class="card-header">
+                <h2 class="card-title" style="color:var(--cyan);">📊 睡眠・コンディション × 4科目 インサイト（直近30日）</h2>
+                <span class="badge badge-neutral">各群 n≥5 で比較表示</span>
+              </div>
+              <div id="levels-condition-insights"></div>
+            </div>
+
             <!-- 🧪 データサイエンス実力レベル詳細（AI 5軸ルーブリック査定） -->
             <div class="card">
               <div class="card-header">
@@ -2444,7 +2548,7 @@
                   <label class="field-label" for="setting-ai-persona">AI査定コーチの人格・厳しさプリセット</label>
                   <select id="setting-ai-persona" class="select">
                     <option value="standard">標準コーチ（前向き・統計重視）</option>
-                    <option value="strict">厳格レビュー（ラボメン仕様・論理＆辛口）</option>
+                    <option value="strict">厳格レビュー（ラボメン仕様・乾いた共同研究者）</option>
                     <option value="soft">疲労時ソフト（Amadeus仕様・寄り添い＆最小ステップ）</option>
                   </select>
                 </div>
@@ -2501,7 +2605,7 @@
               </p>
               <div style="margin-bottom:10px;padding:9px 11px;border-radius:9px;background:var(--gold-bg);border:1px solid var(--gold-border);font-size:11.5px;line-height:1.55;">
                 📱 <strong>iPhoneホーム画面追加（PWA）の注意：</strong>Safariとホーム画面アイコン起動は <code>localStorage</code> が別領域です。追加直後はここからGAS URLを設定して <strong>「📥 復元 (Pull)」</strong> を押してください。<br>
-                ⚠️ <strong>既存GASユーザーへ：</strong><code>DSログ</code>・<code>コンディション</code>シートと競合ロックを使うため、GASコードを更新した際は必ず<strong>「新しいバージョンで再デプロイ」</strong>してください。
+                ⚠️ <strong>既存GASユーザーへ：</strong><code>LockService</code>排他ロック・<code>DSログ</code>・<code>コンディション</code>シート・POST認証統一（URLにトークン非露出）を使うため、GASコードを更新した際は必ず<strong>「新しいバージョンで再デプロイ」</strong>してください。
               </div>
               <div class="section-stack" style="gap:10px;">
                 <div class="field">
@@ -3059,6 +3163,10 @@
             <option value="全身">全身</option>
           </select>
         </div>
+        <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--text-secondary);cursor:pointer;user-select:none;">
+          <input type="checkbox" id="ce-bodyweight">
+          <span>自重種目（体重連動・0=自重 / +10=加重 / -15=アシスト）</span>
+        </label>
         <div style="display:flex;justify-content:flex-end;gap:8px;">
           <button class="btn" onclick="closeModal('exercise-modal')">キャンセル</button>
           <button class="btn btn-cyan" onclick="saveCustomExercise()">追加する</button>
@@ -3081,7 +3189,7 @@
           2. 下のコードを全選択コピーして貼り付け保存（任意で <code>SECRET_TOKEN</code> を設定）<br>
           3. 右上「デプロイ」→「新しいデプロイ」→ 種類「ウェブアプリ」→ アクセスできるユーザー「全員」でデプロイ<br>
           4. 発行されたURLをこのアプリの「GAS Webアプリ URL」に貼り付けて保存！<br>
-          ※ <code>RAW_STATE</code> シートに完全バックアップを保存しつつ、<code>レベルサマリー</code>・<code>日別サマリー</code>・<code>筋トレログ</code>・<code>読書ログ</code>・<code>映像ログ</code>・<code>DSログ</code>・<code>コンディション</code>シートに自動整形して書き出します。競合時は楽観的ロックで上書き事故を防ぎます。<br>
+          ※ <code>RAW_STATE</code> シートに完全バックアップを保存しつつ、<code>レベルサマリー</code>・<code>日別サマリー</code>・<code>筋トレログ</code>・<code>読書ログ</code>・<code>映像ログ</code>・<code>DSログ</code>・<code>コンディション</code>シートに自動整形して書き出します。<code>LockService</code>排他ロック＋楽観的ロック＋POST認証統一（URLにトークン非露出）で安全に同期します。<br>
           ⚠️ <strong>既にデプロイ済みの場合は、「デプロイを管理 → 編集 → バージョン: 新バージョン → デプロイ」で更新してください。</strong>
         </div>
         <pre class="gas-code-pre" id="gas-code-preview"></pre>
@@ -3151,19 +3259,19 @@
     const STORAGE_KEY = 'iron_page_daily_log_v1';
 
     const DEFAULT_EXERCISES = [
-      { id: 'ex-bench', name: 'ベンチプレス', part: '胸', isCustom: false },
-      { id: 'ex-squat', name: 'スクワット', part: '脚', isCustom: false },
-      { id: 'ex-deadlift', name: 'デッドリフト', part: '背中', isCustom: false },
-      { id: 'ex-pullup', name: '懸垂（チンニング）', part: '背中', isCustom: false },
-      { id: 'ex-latpull', name: 'ラットプルダウン', part: '背中', isCustom: false },
-      { id: 'ex-incline', name: 'インクラインダンベルプレス', part: '胸', isCustom: false },
-      { id: 'ex-ohp', name: 'ショルダープレス', part: '肩', isCustom: false },
-      { id: 'ex-curl', name: 'ダンベルカール', part: '腕', isCustom: false },
-      { id: 'ex-row', name: 'バーベルロウ', part: '背中', isCustom: false },
-      { id: 'ex-legpress', name: 'レッグプレス', part: '脚', isCustom: false },
-      { id: 'ex-dips', name: 'ディップス', part: '胸', isCustom: false },
-      { id: 'ex-sideraise', name: 'サイドレイズ', part: '肩', isCustom: false },
-      { id: 'ex-abroller', name: 'アブローラー', part: '体幹', isCustom: false }
+      { id: 'ex-bench', name: 'ベンチプレス', part: '胸', isCustom: false, isBodyweight: false },
+      { id: 'ex-squat', name: 'スクワット', part: '脚', isCustom: false, isBodyweight: false },
+      { id: 'ex-deadlift', name: 'デッドリフト', part: '背中', isCustom: false, isBodyweight: false },
+      { id: 'ex-pullup', name: '懸垂（チンニング）', part: '背中', isCustom: false, isBodyweight: true },
+      { id: 'ex-latpull', name: 'ラットプルダウン', part: '背中', isCustom: false, isBodyweight: false },
+      { id: 'ex-incline', name: 'インクラインダンベルプレス', part: '胸', isCustom: false, isBodyweight: false },
+      { id: 'ex-ohp', name: 'ショルダープレス', part: '肩', isCustom: false, isBodyweight: false },
+      { id: 'ex-curl', name: 'ダンベルカール', part: '腕', isCustom: false, isBodyweight: false },
+      { id: 'ex-row', name: 'バーベルロウ', part: '背中', isCustom: false, isBodyweight: false },
+      { id: 'ex-legpress', name: 'レッグプレス', part: '脚', isCustom: false, isBodyweight: false },
+      { id: 'ex-dips', name: 'ディップス', part: '胸', isCustom: false, isBodyweight: true },
+      { id: 'ex-sideraise', name: 'サイドレイズ', part: '肩', isCustom: false, isBodyweight: false },
+      { id: 'ex-abroller', name: 'アブローラー', part: '体幹', isCustom: false, isBodyweight: true }
     ];
 
     const BODY_PARTS = ['すべて', '胸', '背中', '脚', '肩', '腕', '体幹', '全身'];
@@ -3274,8 +3382,8 @@
       },
       strict: {
         key: 'strict',
-        label: '厳格レビュー（ラボメン仕様・論理＆辛口）',
-        instruction: '口調は論理的・冷静で少しツンとした優秀な研究者（ラボメン風）。お世辞は省き、ボトルネックや記録の不足点・甘さを的確に指摘しつつ、合理的で再現性のある改善策を突きつける。ただし出力の数値スコア基準・JSONスキーマは一切変更しない。'
+        label: '厳格レビュー（ラボメン仕様・乾いた共同研究者）',
+        instruction: '口調は感情を挟まず乾いた論理で返す優秀な共同研究者トーン（フラットな常体・分析調）。お世辞は省き、ボトルネック・統計上の弱点・検証不足を端的に指摘し、再現性のある改善策を提示する。ただし出力の数値スコア基準・JSONスキーマは一切変更しない。'
       },
       soft: {
         key: 'soft',
@@ -3311,11 +3419,12 @@
     /* =========================================================================
        計算ロジック（Epley式 推定1RM / 総ボリューム / PR判定 / ストリーク）
        ========================================================================= */
-    function isHypertrophySession(sets) {
+    function isHypertrophySession(sets, exerciseId = null) {
+      const bw = getBodyWeightKg();
       const hypSets = (sets || []).filter(s => {
         const r = Number(s.reps) || 0;
-        const w = Number(s.weight) || 0;
-        return w > 0 && r >= 5 && r <= 10;
+        const effW = getEffectiveSetWeight(s.weight, exerciseId, bw);
+        return effW > 0 && r >= 5 && r <= 10;
       });
       return hypSets.length >= 3;
     }
@@ -3328,19 +3437,23 @@
       return Math.round(w * (1 + r / 30) * 10) / 10;
     }
 
-    function calcSessionMetrics(sets) {
-      let volume = 0, maxWeight = 0, max1RM = 0;
+    function calcSessionMetrics(sets, exerciseId = null) {
+      const bw = getBodyWeightKg();
+      let volume = 0, maxWeight = 0, max1RM = 0, rawMaxWeight = -Infinity;
       (sets || []).forEach(s => {
-        const w = Number(s.weight) || 0;
+        const rawW = Number(s.weight) || 0;
+        const effW = getEffectiveSetWeight(rawW, exerciseId, bw);
         const r = Number(s.reps) || 0;
-        volume += w * r;
-        if (w > maxWeight) maxWeight = w;
-        const rm = calcEpley1RM(w, r);
+        volume += effW * r;
+        if (effW > maxWeight) maxWeight = effW;
+        if (rawW > rawMaxWeight) rawMaxWeight = rawW;
+        const rm = calcEpley1RM(effW, r);
         if (rm > max1RM) max1RM = rm;
       });
       return {
         volume: Math.round(volume * 10) / 10,
         maxWeight: Math.round(maxWeight * 10) / 10,
+        rawMaxWeight: rawMaxWeight === -Infinity ? 0 : Math.round(rawMaxWeight * 10) / 10,
         max1RM: Math.round(max1RM * 10) / 10
       };
     }
@@ -3356,14 +3469,14 @@
       const boardByExId = {};
 
       for (const session of sorted) {
-        const m = calcSessionMetrics(session.sets);
+        const m = calcSessionMetrics(session.sets, session.exerciseId);
         const prev = boardByExId[session.exerciseId];
         const prTypes = [];
         if (prev) {
           if (m.maxWeight > prev.maxWeight && m.maxWeight > 0) prTypes.push('重量');
           if (m.max1RM > prev.max1RM && m.max1RM > 0) prTypes.push('推定1RM');
         }
-        const isHypertrophy = isHypertrophySession(session.sets);
+        const isHypertrophy = isHypertrophySession(session.sets, session.exerciseId);
         prBySessionId[session.id] = { ...m, isPR: prTypes.length > 0, prTypes, isHypertrophy };
 
         if (!prev) {
@@ -3457,7 +3570,9 @@
       const activeDatesSet = new Set();
       state.workouts.forEach(w => activeDatesSet.add(w.date));
       state.readingLogs.forEach(r => activeDatesSet.add(r.date));
+      state.books.forEach(b => { if (b.status === 'finished' && b.finishedDate) activeDatesSet.add(b.finishedDate); });
       state.mediaLogs.forEach(m => activeDatesSet.add(m.date));
+      state.mediaItems.forEach(m => { if (m.status === 'completed' && m.finishedDate) activeDatesSet.add(m.finishedDate); });
       (state.dsLogs || []).forEach(l => activeDatesSet.add(l.date));
       const restDatesSet = new Set(Array.isArray(state.restDays) ? state.restDays : []);
       const coveredDatesSet = new Set([...activeDatesSet, ...restDatesSet]);
@@ -3513,7 +3628,9 @@
       const activeSet = new Set();
       state.workouts.forEach(w => activeSet.add(w.date));
       state.readingLogs.forEach(r => activeSet.add(r.date));
+      state.books.forEach(b => { if (b.status === 'finished' && b.finishedDate) activeSet.add(b.finishedDate); });
       state.mediaLogs.forEach(m => activeSet.add(m.date));
+      state.mediaItems.forEach(m => { if (m.status === 'completed' && m.finishedDate) activeSet.add(m.finishedDate); });
       (state.dsLogs || []).forEach(l => activeSet.add(l.date));
       const restSet = new Set(Array.isArray(state.restDays) ? state.restDays : []);
 
@@ -3678,7 +3795,8 @@
       dayModalDate: getTodayStr(),
       finishContext: null, // { kind: 'book' | 'media', id, dateStr }
       finishModalRating: 5,
-      gasConflict: null
+      gasConflict: null,
+      pendingAiQuickLog: null
     };
 
     function loadState() {
@@ -3794,6 +3912,49 @@
     function getMediaById(id) { return state.mediaItems.find(m => m.id === id); }
     function getDsItemById(id) { return (state.dsItems || []).find(d => d.id === id); }
 
+    function restoreSelectValue(sel, prevVal, fallback = 'all') {
+      if (!sel) return fallback;
+      const opts = Array.from(sel.options || []);
+      const hasPrev = prevVal !== '' && prevVal !== null && prevVal !== undefined && opts.some(o => o.value === prevVal);
+      if (hasPrev) {
+        sel.value = prevVal;
+        return prevVal;
+      }
+      if (fallback !== '' && opts.some(o => o.value === fallback)) {
+        sel.value = fallback;
+        return fallback;
+      }
+      if (opts.length > 0 && fallback === 'all' && opts.some(o => o.value === 'all')) {
+        sel.value = 'all';
+        return 'all';
+      }
+      const next = opts.length > 0 ? opts[0].value : '';
+      sel.value = next;
+      return next;
+    }
+
+    function isBodyweightExercise(exOrId) {
+      if (!exOrId) return false;
+      const ex = typeof exOrId === 'string' ? getExerciseById(exOrId) : exOrId;
+      return Boolean(ex && ex.isBodyweight);
+    }
+
+    function getEffectiveSetWeight(rawWeight, exOrId, bw = null) {
+      const w = Number(rawWeight) || 0;
+      if (isBodyweightExercise(exOrId)) {
+        const bodyW = (bw !== null && Number.isFinite(Number(bw))) ? Number(bw) : getBodyWeightKg();
+        return Math.max(0, Math.round((bodyW + w) * 10) / 10);
+      }
+      return Math.max(0, Math.round(w * 10) / 10);
+    }
+
+    function formatSetWeightLabel(rawWeight, exOrId) {
+      const w = Number(rawWeight) || 0;
+      if (!isBodyweightExercise(exOrId)) return `${w}kg`;
+      if (w === 0) return '自重';
+      return w > 0 ? `自重+${w}kg` : `自重${w}kg`;
+    }
+
     /* =========================================================================
        テーマ・トースト・タブ切替
        ========================================================================= */
@@ -3814,10 +3975,11 @@
       state.theme = state.theme === 'dark' ? 'light' : 'dark';
       saveState();
       applyTheme();
-      renderWorkoutChart();
-      renderReadingChart();
-      renderMediaChart();
-      if (ui.activeTab === 'levels') renderLevelsTab();
+      const tab = ui.activeTab || 'home';
+      if (tab === 'workout') renderWorkoutChart();
+      else if (tab === 'reading') renderReadingChart();
+      else if (tab === 'media') renderMediaChart();
+      else if (tab === 'levels') renderLevelsTab();
     }
 
     function toggleTimerSound() {
@@ -5009,6 +5171,178 @@
     /* -------- 専用タブ「⭐ レベル・AI査定」描画 -------- */
     let cachedAiEvalReport = null;
 
+    /* -------- 📊 睡眠・コンディション × 4科目 簡易相関インサイト（直近30日） -------- */
+    function computeConditionInsights(days = 30) {
+      const today = getTodayStr();
+      const { prBySessionId } = computeWorkoutAnalytics();
+      const daily = {};
+      const dateList = [];
+      for (let i = -(days - 1); i <= 0; i++) {
+        const dStr = addDaysStr(today, i);
+        dateList.push(dStr);
+        daily[dStr] = { volume: 0, pages: 0, episodes: 0, dsActive: false };
+      }
+
+      state.workouts.forEach(w => {
+        if (daily[w.date]) daily[w.date].volume += (prBySessionId[w.id]?.volume || 0);
+      });
+      state.readingLogs.forEach(r => {
+        if (daily[r.date]) daily[r.date].pages += (Number(r.pages) || 0);
+      });
+      state.mediaLogs.forEach(m => {
+        if (daily[m.date]) daily[m.date].episodes += (Number(m.episodesWatched) || 0);
+      });
+      (state.dsLogs || []).forEach(l => {
+        if (daily[l.date]) daily[l.date].dsActive = true;
+      });
+
+      const avg = (arr, fn) => {
+        if (arr.length === 0) return 0;
+        return Math.round((arr.reduce((a, x) => a + fn(x), 0) / arr.length) * 10) / 10;
+      };
+      const summarizeGroup = (dates) => ({
+        n: dates.length,
+        avgVolume: Math.round(avg(dates, d => daily[d].volume)),
+        avgPages: avg(dates, d => daily[d].pages),
+        avgEpisodes: avg(dates, d => daily[d].episodes),
+        dsRatePct: dates.length > 0 ? Math.round((dates.filter(d => daily[d].dsActive).length / dates.length) * 100) : 0
+      });
+
+      const sleepHighDates = [];
+      const sleepLowDates = [];
+      const postHyperDates = [];
+      const baseNonHyperDates = [];
+      const condCounts = { peak: 0, normal: 0, sleepy: 0, hyper: 0 };
+      const allSleep = [];
+      let recordedDays = 0;
+
+      dateList.forEach(dStr => {
+        const cond = (state.dayConditions && state.dayConditions[dStr]) || null;
+        if (cond && (cond.level || (cond.sleepHours !== null && cond.sleepHours !== undefined && cond.sleepHours !== ''))) {
+          recordedDays++;
+          if (cond.level && condCounts[cond.level] !== undefined) condCounts[cond.level]++;
+          const sh = (cond.sleepHours !== null && cond.sleepHours !== undefined && cond.sleepHours !== '') ? Number(cond.sleepHours) : null;
+          if (sh !== null && Number.isFinite(sh) && sh > 0) {
+            allSleep.push(sh);
+            if (sh >= 7) sleepHighDates.push(dStr);
+            else if (sh < 6) sleepLowDates.push(dStr);
+          }
+        }
+        const prevDate = addDaysStr(dStr, -1);
+        const prevCond = (state.dayConditions && state.dayConditions[prevDate]) || null;
+        if (prevCond && prevCond.level) {
+          if (prevCond.level === 'hyper') postHyperDates.push(dStr);
+          else baseNonHyperDates.push(dStr);
+        }
+      });
+
+      const high = summarizeGroup(sleepHighDates);
+      const low = summarizeGroup(sleepLowDates);
+      const postHyper = summarizeGroup(postHyperDates);
+      const nonHyper = summarizeGroup(baseNonHyperDates);
+
+      const sleepReady = high.n >= 5 && low.n >= 5;
+      const hyperReady = postHyper.n >= 5 && nonHyper.n >= 5;
+      const avgSleepHours = allSleep.length > 0
+        ? Math.round((allSleep.reduce((a, b) => a + b, 0) / allSleep.length) * 10) / 10
+        : null;
+
+      return {
+        windowDays: days,
+        recordedDays,
+        avgSleepHours,
+        condCounts,
+        sleepComparison: {
+          high,
+          low,
+          ready: sleepReady,
+          deltas: sleepReady ? {
+            volume: high.avgVolume - low.avgVolume,
+            pages: Math.round((high.avgPages - low.avgPages) * 10) / 10,
+            dsRatePct: high.dsRatePct - low.dsRatePct
+          } : null
+        },
+        hyperComparison: {
+          postHyper,
+          baseline: nonHyper,
+          ready: hyperReady,
+          deltas: hyperReady ? {
+            volume: postHyper.avgVolume - nonHyper.avgVolume,
+            pages: Math.round((postHyper.avgPages - nonHyper.avgPages) * 10) / 10,
+            dsRatePct: postHyper.dsRatePct - nonHyper.dsRatePct
+          } : null
+        }
+      };
+    }
+
+    function renderConditionInsights() {
+      const box = document.getElementById('levels-condition-insights');
+      if (!box) return;
+      const ins = computeConditionInsights(30);
+      const fmtDelta = (val, unit) => {
+        if (val > 0) return `<span class="insight-delta-pos tabular">+${val}${unit}</span>`;
+        if (val < 0) return `<span class="insight-delta-neg tabular">${val}${unit}</span>`;
+        return `<span class="tabular" style="color:var(--text-muted);">±0${unit}</span>`;
+      };
+
+      const sleepCardHtml = ins.sleepComparison.ready
+        ? `<div class="insight-card">
+            <div style="font-size:12.5px;font-weight:800;">💤 睡眠7h以上 vs 6h未満</div>
+            <div style="font-size:11px;color:var(--text-muted);" class="tabular">7h以上 n=${ins.sleepComparison.high.n}日 / 6h未満 n=${ins.sleepComparison.low.n}日</div>
+            <div class="insight-metrics">
+              <div class="insight-row"><span>🏋️ 平均ボリューム</span><span><strong class="tabular">${ins.sleepComparison.high.avgVolume.toLocaleString()}</strong> vs ${ins.sleepComparison.low.avgVolume.toLocaleString()}kg（${fmtDelta(ins.sleepComparison.deltas.volume, 'kg')}）</span></div>
+              <div class="insight-row"><span>📖 平均読書</span><span><strong class="tabular">${ins.sleepComparison.high.avgPages}</strong> vs ${ins.sleepComparison.low.avgPages}p（${fmtDelta(ins.sleepComparison.deltas.pages, 'p')}）</span></div>
+              <div class="insight-row"><span>🧪 DS実践率</span><span><strong class="tabular">${ins.sleepComparison.high.dsRatePct}%</strong> vs ${ins.sleepComparison.low.dsRatePct}%（${fmtDelta(ins.sleepComparison.deltas.dsRatePct, 'pt')}）</span></div>
+            </div>
+          </div>`
+        : `<div class="insight-card insight-collecting">
+            <div style="font-size:12.5px;font-weight:800;">💤 睡眠7h以上 vs 6h未満</div>
+            <div style="font-size:12px;color:var(--text-secondary);">データ収集中（各群5日以上で比較を表示・小標本バイアス防止）</div>
+            <div style="display:flex;flex-direction:column;gap:5px;font-size:11px;" class="tabular">
+              <div>7h以上: <strong>${ins.sleepComparison.high.n} / 5日</strong>（${ins.sleepComparison.high.n >= 5 ? 'OK' : `あと${5 - ins.sleepComparison.high.n}日`}）</div>
+              <div class="xp-bar-track" style="height:5px;"><div class="xp-bar-fill emerald" style="width:${Math.min(100, ins.sleepComparison.high.n * 20)}%;"></div></div>
+              <div>6h未満: <strong>${ins.sleepComparison.low.n} / 5日</strong>（${ins.sleepComparison.low.n >= 5 ? 'OK' : `あと${5 - ins.sleepComparison.low.n}日`}）</div>
+              <div class="xp-bar-track" style="height:5px;"><div class="xp-bar-fill rose" style="width:${Math.min(100, ins.sleepComparison.low.n * 20)}%;"></div></div>
+            </div>
+          </div>`;
+
+      const hyperCardHtml = ins.hyperComparison.ready
+        ? `<div class="insight-card">
+            <div style="font-size:12.5px;font-weight:800;">🌀 過覚醒の翌日 vs 通常日の翌日</div>
+            <div style="font-size:11px;color:var(--text-muted);" class="tabular">過覚醒翌日 n=${ins.hyperComparison.postHyper.n}日 / 通常翌日 n=${ins.hyperComparison.baseline.n}日</div>
+            <div class="insight-metrics">
+              <div class="insight-row"><span>🏋️ 平均ボリューム</span><span><strong class="tabular">${ins.hyperComparison.postHyper.avgVolume.toLocaleString()}</strong> vs ${ins.hyperComparison.baseline.avgVolume.toLocaleString()}kg（${fmtDelta(ins.hyperComparison.deltas.volume, 'kg')}）</span></div>
+              <div class="insight-row"><span>📖 平均読書</span><span><strong class="tabular">${ins.hyperComparison.postHyper.avgPages}</strong> vs ${ins.hyperComparison.baseline.avgPages}p（${fmtDelta(ins.hyperComparison.deltas.pages, 'p')}）</span></div>
+              <div class="insight-row"><span>🧪 DS実践率</span><span><strong class="tabular">${ins.hyperComparison.postHyper.dsRatePct}%</strong> vs ${ins.hyperComparison.baseline.dsRatePct}%（${fmtDelta(ins.hyperComparison.deltas.dsRatePct, 'pt')}）</span></div>
+            </div>
+          </div>`
+        : `<div class="insight-card insight-collecting">
+            <div style="font-size:12.5px;font-weight:800;">🌀 過覚醒の翌日パフォーマンス</div>
+            <div style="font-size:12px;color:var(--text-secondary);">データ収集中（各群5日以上で比較を表示・確証バイアス防止）</div>
+            <div style="display:flex;flex-direction:column;gap:5px;font-size:11px;" class="tabular">
+              <div>過覚醒の翌日: <strong>${ins.hyperComparison.postHyper.n} / 5日</strong>（${ins.hyperComparison.postHyper.n >= 5 ? 'OK' : `あと${5 - ins.hyperComparison.postHyper.n}日`}）</div>
+              <div class="xp-bar-track" style="height:5px;"><div class="xp-bar-fill rose" style="width:${Math.min(100, ins.hyperComparison.postHyper.n * 20)}%;"></div></div>
+              <div>通常日の翌日: <strong>${ins.hyperComparison.baseline.n} / 5日</strong>（${ins.hyperComparison.baseline.n >= 5 ? 'OK' : `あと${5 - ins.hyperComparison.baseline.n}日`}）</div>
+              <div class="xp-bar-track" style="height:5px;"><div class="xp-bar-fill cyan" style="width:${Math.min(100, ins.hyperComparison.baseline.n * 20)}%;"></div></div>
+            </div>
+          </div>`;
+
+      box.innerHTML = `
+        <div class="cell-meta-row" style="margin-bottom:10px;">
+          <span class="badge badge-neutral tabular">記録日数: ${ins.recordedDays} / ${ins.windowDays}日</span>
+          <span class="badge badge-cyan tabular">平均睡眠: ${ins.avgSleepHours !== null ? `${ins.avgSleepHours}h` : '未記録'}</span>
+          <span class="badge badge-emerald tabular">⚡絶好調 ${ins.condCounts.peak}</span>
+          <span class="badge badge-cyan tabular">🙂普通 ${ins.condCounts.normal}</span>
+          <span class="badge badge-indigo tabular">😪眠い ${ins.condCounts.sleepy}</span>
+          <span class="badge badge-rose tabular">🌀過覚醒 ${ins.condCounts.hyper}</span>
+        </div>
+        <div class="insight-grid">
+          ${sleepCardHtml}
+          ${hyperCardHtml}
+        </div>
+      `;
+    }
+
     function renderLevelsTab(preData) {
       const heroEl = document.getElementById('levels-hero-summary');
       if (!heroEl) return;
@@ -5060,6 +5394,7 @@
       `;
 
       document.getElementById('levels-radar-chart').innerHTML = renderRadarChartSvg(d.workout.level, d.reading.level, d.media.level, d.ds.level, false);
+      renderConditionInsights();
 
       // ヘッダーバッジ更新
       document.getElementById('lv-workout-header-badge').textContent = `Lv.${d.workout.level} / ${MAX_LEVEL}（${d.workout.xp.toLocaleString()} XP）`;
@@ -5452,11 +5787,15 @@
 
       const personaKey = state.aiConfig?.persona || 'standard';
       const persona = getAiPersonaMeta(personaKey);
+      const cond7 = getRecentConditionSummary(7);
+      const condNote = cond7.recordedDays > 0
+        ? `直近7日の体調記録 ${cond7.recordedDays}日${cond7.avgSleepHours !== null ? `（平均睡眠 ${cond7.avgSleepHours}h` : ''}${cond7.lowSleepDays > 0 ? ` / 6h未満 ${cond7.lowSleepDays}日` : ''}${cond7.hyperDays > 0 ? ` / 過覚醒 ${cond7.hyperDays}日` : ''}${cond7.avgSleepHours !== null ? '）' : ''}。`
+        : '';
       const overallComment = personaKey === 'strict'
-        ? `総合 Lv.${d.overall.level}（${d.overall.xp.toLocaleString()} XP）。悪くはないけど、まだ伸びしろが山ほどあるわ。次Lv.${Math.min(MAX_LEVEL, d.overall.level + 1)}まであと ${d.overall.remainingXP.toLocaleString()} XP。最弱軸の「${low.name}」を放置しないで、毎日着火(+100 XP)と検証メモの質を上げなさい。`
+        ? `総合 Lv.${d.overall.level}（${d.overall.xp.toLocaleString()} XP）。次Lv.${Math.min(MAX_LEVEL, d.overall.level + 1)}まであと ${d.overall.remainingXP.toLocaleString()} XP。${condNote}現在のボトルネックは最弱軸の「${low.name}（Lv.${low.lv}）」。${cond7.lowSleepDays >= 2 || cond7.hyperDays >= 1 ? '睡眠不足・過覚醒の兆候があるため、強度を無理に上げる前に回復と記録密度の安定を優先する。' : '日次着火（+100 XP）の欠損を減らし、アウトプットと検証ログの再現性を引き上げる必要がある。'}`
         : personaKey === 'soft'
-          ? `総合 Lv.${d.overall.level}（${d.overall.xp.toLocaleString()} XP）まで着実に積み上げられていますよ。焦らなくて大丈夫。しんどい日は「5pだけ」「1セットだけ」「1セルだけ」の極小ステップで十分です。次Lvまであと ${d.overall.remainingXP.toLocaleString()} XP。`
-          : `総合 Lv.${d.overall.level}（${d.overall.xp.toLocaleString()} XP）到達中！次の総合 Lv.${Math.min(MAX_LEVEL, d.overall.level + 1)} まであと ${d.overall.remainingXP.toLocaleString()} XP です。4軸それぞれのデイリー着火（+100 XP/日）とDS実践アウトプットが最速成長ルートです。`;
+          ? `総合 Lv.${d.overall.level}（${d.overall.xp.toLocaleString()} XP）まで着実に積み上げられていますよ。${condNote}${cond7.lowSleepDays >= 2 || cond7.sleepyDays >= 2 || cond7.hyperDays >= 1 ? '少し疲れや覚醒の揺らぎが見えます。今日は無理をせず、休養日または「5pだけ」「1セットだけ」「1セルだけ」の極小ステップで十分です。' : '焦らなくて大丈夫。しんどい日は極小ステップで継続を守りましょう。'}次Lvまであと ${d.overall.remainingXP.toLocaleString()} XP。`
+          : `総合 Lv.${d.overall.level}（${d.overall.xp.toLocaleString()} XP）到達中！${condNote}次の総合 Lv.${Math.min(MAX_LEVEL, d.overall.level + 1)} まであと ${d.overall.remainingXP.toLocaleString()} XP です。4軸それぞれのデイリー着火（+100 XP/日）とDS実践アウトプットが最速成長ルートです。`;
 
       return {
         source: `スマート自動査定・${persona.label.split('（')[0]}`,
@@ -5468,6 +5807,54 @@
         dsEval: `Lv.${d.ds.level}（${d.ds.sourceLabel}・${d.ds.tier}）。実践 ${d.ds.dsDays}日・成果アウトプット ${d.ds.outputCount}件・達成案件 ${d.ds.completedItems}件。${d.ds.source === 'ai' ? d.ds.summary : 'Gemini AI査定を実行すると実践メモやコンペ・資格の質から実力レベルを精密査定できます。'}`,
         balanceComment: balanceText,
         nextMissions: missions
+      };
+    }
+
+    function getRecentConditionSummary(days = 7) {
+      const today = getTodayStr();
+      const entries = [];
+      const sleepVals = [];
+      let lowSleepDays = 0, sleepyDays = 0, hyperDays = 0, peakDays = 0, restDays = 0;
+
+      for (let i = -(days - 1); i <= 0; i++) {
+        const dStr = addDaysStr(today, i);
+        const cond = (state.dayConditions && state.dayConditions[dStr]) || null;
+        const isRest = isRestDay(dStr);
+        if (isRest) restDays++;
+        if (cond && (cond.level || (cond.sleepHours !== null && cond.sleepHours !== undefined))) {
+          const sh = (cond.sleepHours !== null && cond.sleepHours !== undefined && cond.sleepHours !== '') ? Number(cond.sleepHours) : null;
+          if (sh !== null && Number.isFinite(sh) && sh > 0) {
+            sleepVals.push(sh);
+            if (sh < 6) lowSleepDays++;
+          }
+          if (cond.level === 'sleepy') sleepyDays++;
+          if (cond.level === 'hyper') hyperDays++;
+          if (cond.level === 'peak') peakDays++;
+          entries.push({
+            date: dStr,
+            condition: cond.level && CONDITION_LEVELS[cond.level] ? CONDITION_LEVELS[cond.level].label : '未選択',
+            sleepHours: sh,
+            isRest
+          });
+        } else if (isRest) {
+          entries.push({ date: dStr, condition: '未記録', sleepHours: null, isRest: true });
+        }
+      }
+
+      const avgSleepHours = sleepVals.length > 0
+        ? Math.round((sleepVals.reduce((a, b) => a + b, 0) / sleepVals.length) * 10) / 10
+        : null;
+
+      return {
+        windowDays: days,
+        recordedDays: entries.filter(e => e.condition !== '未記録' || e.sleepHours !== null).length,
+        avgSleepHours,
+        lowSleepDays,
+        sleepyDays,
+        hyperDays,
+        peakDays,
+        restDays,
+        recentEntries: entries
       };
     }
 
@@ -5543,11 +5930,14 @@
 
       if (btn) { btn.disabled = true; btn.textContent = '🤖 4科目AI査定中...'; }
       try {
+        const conditionSummary = getRecentConditionSummary(7);
         const summaryPayload = {
           overall: { level: d.overall.level, xp: d.overall.xp, remainingXP: d.overall.remainingXP },
+          condition: conditionSummary,
           workout: {
             bodyWeightKg: d.workout.bodyWeightKg,
             level: d.workout.level, xp: d.workout.xp, workoutDays: d.workout.workoutDays, sessions: d.workout.sessions, totalVolumeKg: d.workout.totalVolume,
+            hypertrophyBonusCount: d.workout.hypertrophyBonusCount || 0,
             big3: {
               benchKg: d.workout.big3['ex-bench'].maxWeight, benchLv: d.workout.big3['ex-bench'].level, benchStat: d.workout.big3['ex-bench'].statTier.label,
               squatKg: d.workout.big3['ex-squat'].maxWeight, squatLv: d.workout.big3['ex-squat'].level, squatStat: d.workout.big3['ex-squat'].statTier.label,
@@ -5576,15 +5966,16 @@
           }
         };
 
-        const prompt = `あなたは統計データとデータサイエンス実務に精通したRPG風のパーソナル習慣コーチAIです。以下のユーザーの4科目（筋トレ・読書・アニメ/ドラマ・データサイエンス）のレベルデータを分析し、世間の統計水準とDSの実践アウトプットを踏まえて具体的で納得感のある査定レポートをJSONで返してください。${getAiPersonaPrompt(state.aiConfig?.persona)}
+        const prompt = `あなたは統計データとデータサイエンス実務に精通したRPG風のパーソナル習慣コーチAIです。以下のユーザーの4科目（筋トレ・読書・アニメ/ドラマ・データサイエンス）と直近7日間の睡眠・コンディションデータを分析し、世間の統計水準・筋肥大ボリューム実績・回復状態を踏まえて具体的で納得感のある査定レポートをJSONで返してください。${getAiPersonaPrompt(state.aiConfig?.persona)}
+※重要：condition に睡眠不足（6h未満）・過覚醒・眠気・戦略的オフが記録されている場合は、無理な負荷アップを押し付けず、回復と負荷調整を織り込んだ現実的な評価・ミッションにすること。workout.hypertrophyBonusCount（5〜10回×3セット以上の筋肥大セッション数）も評価に含めること。
 データ: ${JSON.stringify(summaryPayload)}
 
 必ず以下のキーを持つJSONオブジェクトのみを出力してください（日本語、各コメントは簡潔に2〜3文）:
 {
-  "overallComment": "総合レベルと4軸全体の強みの総評",
+  "overallComment": "総合レベルと4軸全体の強みの総評（直近7日の睡眠・体調も反映）",
   "balanceComment": "4角形レーダー（筋トレ・読書・映像・DS）のバランス診断",
   "dsEval": "DSの実践ログ・コンペ/資格/ポートフォリオの質と5軸スコアに基づく具体的評価",
-  "workoutEval": "Strength Level統計基準やBIG3重量・種目レベルの具体的評価",
+  "workoutEval": "Strength Level統計基準・BIG3重量・筋肥大セッション数（hypertrophyBonusCount）・種目レベルの具体的評価",
   "readingEval": "文化庁統計（成人の62.6%が月0冊等）を踏まえたページ数・冊数・カテゴリー傾向の具体的評価",
   "mediaEval": "視聴話数・完走・ジャンル傾向の具体的評価",
   "nextMissions": [
@@ -6644,6 +7035,521 @@ JSON配列のみを出力してください。`;
       renderGrassHeatmap();
     }
 
+    /* =========================================================================
+       ✨ 自然文1行からの AI一括ログ登録（クイック・パーサー）
+       ========================================================================= */
+    function findExerciseByMention(rawText) {
+      const s = String(rawText || '').trim();
+      if (!s) return null;
+      const lower = s.toLowerCase();
+      const all = getAllExercises();
+      const direct = all.find(e => e.id === s || e.name === s || e.name.toLowerCase() === lower);
+      if (direct) return direct;
+      const aliases = [
+        ['ex-bench', ['ベンチプレス', 'ベンチ']],
+        ['ex-squat', ['スクワット']],
+        ['ex-deadlift', ['デッドリフト', 'デッド']],
+        ['ex-pullup', ['懸垂', 'チンニング']],
+        ['ex-dips', ['ディップス']],
+        ['ex-abroller', ['アブローラー', '腹筋ローラー']],
+        ['ex-latpull', ['ラットプルダウン', 'ラットプル']],
+        ['ex-incline', ['インクラインダンベルプレス', 'インクライン']],
+        ['ex-ohp', ['ショルダープレス', 'ショルプレ']],
+        ['ex-curl', ['ダンベルカール', 'アームカール', 'カール']],
+        ['ex-row', ['バーベルロウ', 'ベントオーバーロウ']],
+        ['ex-legpress', ['レッグプレス']],
+        ['ex-sideraise', ['サイドレイズ']]
+      ];
+      for (const [id, keys] of aliases) {
+        if (keys.some(k => lower.includes(k.toLowerCase()))) {
+          return all.find(e => e.id === id) || null;
+        }
+      }
+      return all.find(e => {
+        const base = e.name.replace(/\s*[（(].*?[）)]/g, '').toLowerCase();
+        return base && lower.includes(base);
+      }) || null;
+    }
+
+    function parseQuickLogLocally(text) {
+      const raw = String(text || '').trim();
+      const today = getTodayStr();
+      let dateStr = today;
+      if (raw.includes('一昨日') || raw.includes('おととい')) dateStr = addDaysStr(today, -2);
+      else if (raw.includes('昨日') || raw.includes('きのう')) dateStr = addDaysStr(today, -1);
+
+      // 睡眠・コンディション
+      let sleepHours = null;
+      const slMatch = raw.match(/(?:睡眠|寝た|ねた)[^\d]{0,4}(\d+(?:\.\d+)?)\s*(?:時間|h|H)/)
+        || raw.match(/(\d+(?:\.\d+)?)\s*(?:時間|h|H)\s*(?:睡眠|寝た)/);
+      if (slMatch) {
+        const n = parseFloat(slMatch[1]);
+        if (Number.isFinite(n) && n > 0 && n <= 16) sleepHours = Math.round(n * 2) / 2;
+      }
+      let condLevel = '';
+      if (/絶好調|最高|バッチリ/.test(raw)) condLevel = 'peak';
+      else if (/過覚醒|脳が冴え|眠れない/.test(raw)) condLevel = 'hyper';
+      else if (/眠い|眠気|寝不足|疲労|だるい|しんどい|疲れた/.test(raw)) condLevel = 'sleepy';
+      else if (/普通|いつも通り|まあまあ/.test(raw)) condLevel = 'normal';
+
+      // 筋トレ（種目名マッチ + 周辺から重量・回数・セット抽出）
+      const workouts = [];
+      const seenEx = new Set();
+      const candidates = [
+        { id: 'ex-bench', keys: ['ベンチプレス', 'ベンチ'] },
+        { id: 'ex-squat', keys: ['スクワット'] },
+        { id: 'ex-deadlift', keys: ['デッドリフト', 'デッド'] },
+        { id: 'ex-pullup', keys: ['懸垂', 'チンニング'] },
+        { id: 'ex-dips', keys: ['ディップス'] },
+        { id: 'ex-abroller', keys: ['アブローラー', '腹筋ローラー'] },
+        { id: 'ex-latpull', keys: ['ラットプルダウン', 'ラットプル'] },
+        { id: 'ex-incline', keys: ['インクラインダンベルプレス', 'インクライン'] },
+        { id: 'ex-ohp', keys: ['ショルダープレス', 'ショルプレ'] },
+        { id: 'ex-curl', keys: ['ダンベルカール', 'カール'] },
+        { id: 'ex-row', keys: ['バーベルロウ'] },
+        { id: 'ex-legpress', keys: ['レッグプレス'] },
+        { id: 'ex-sideraise', keys: ['サイドレイズ'] }
+      ];
+      state.customExercises.forEach(ce => {
+        candidates.push({ id: ce.id, keys: [ce.name] });
+      });
+
+      candidates.forEach(cand => {
+        if (seenEx.has(cand.id)) return;
+        let hitIdx = -1, hitLen = 0;
+        for (const k of cand.keys) {
+          const idx = raw.indexOf(k);
+          if (idx >= 0) { hitIdx = idx; hitLen = k.length; break; }
+        }
+        if (hitIdx < 0) return;
+        const ex = getExerciseById(cand.id);
+        const seg = raw.slice(hitIdx + hitLen, hitIdx + hitLen + 30);
+        const isBw = isBodyweightExercise(ex);
+        const wMatch = seg.match(/([+-]?\d+(?:\.\d+)?)\s*(?:kg|キロ)/i);
+        const rMatch = seg.match(/(\d+)\s*(?:回|reps?|レップ)/i);
+        const sMatch = seg.match(/(\d+)\s*(?:セット|sets?)/i);
+        const weight = wMatch ? parseFloat(wMatch[1]) : (isBw ? 0 : null);
+        const reps = rMatch ? parseInt(rMatch[1], 10) : 10;
+        const setCount = sMatch ? Math.min(20, Math.max(1, parseInt(sMatch[1], 10))) : 1;
+        if (weight === null && !rMatch && !sMatch) return;
+        const finalW = weight === null ? 0 : (isBw ? Math.max(-getBodyWeightKg(), weight) : Math.max(0, weight));
+        const sets = [];
+        for (let i = 0; i < setCount; i++) sets.push({ weight: Math.round(finalW * 10) / 10, reps: Math.max(1, reps), memo: '' });
+        workouts.push({ exerciseId: ex.id, sets });
+        seenEx.add(ex.id);
+      });
+
+      // 読書
+      const readings = [];
+      const pMatch = raw.match(/(\d+)\s*(?:p|P|ページ|頁)/);
+      if (pMatch) {
+        const pages = parseInt(pMatch[1], 10);
+        if (pages > 0) {
+          const matchedBook = state.books.find(b => b.title && raw.includes(b.title))
+            || state.books.find(b => b.pinned && b.status !== 'finished')
+            || state.books.find(b => b.status === 'reading')
+            || state.books[0];
+          if (matchedBook) readings.push({ bookId: matchedBook.id, pages, minutes: 0, note: '' });
+        }
+      }
+
+      // 映像
+      const medias = [];
+      const mMatch = raw.match(/(\d+)\s*話/);
+      if (mMatch) {
+        const eps = parseInt(mMatch[1], 10);
+        if (eps > 0) {
+          const matchedMedia = state.mediaItems.find(m => m.title && raw.includes(m.title))
+            || state.mediaItems.find(m => m.status === 'watching')
+            || state.mediaItems[0];
+          if (matchedMedia) medias.push({ mediaId: matchedMedia.id, episodes: eps, minutes: 0, note: '' });
+        }
+      }
+
+      // DS実践
+      const dsLogs = [];
+      if (/kaggle|python|eda|sql|統計|ml|機械学習|xgboost|lightgbm|モデル|notebook|論文|github|前処理|特徴量|検定|submit|提出/i.test(raw)) {
+        let category = 'python';
+        if (/kaggle|submit|提出|cv/i.test(raw)) category = 'kaggle';
+        else if (/sql|ビッグクエリ|bigquery|db/i.test(raw)) category = 'sql';
+        else if (/統計|検定|確率|因果|論文/i.test(raw)) category = 'stats';
+        else if (/ml|機械学習|xgboost|lightgbm|モデル|dl|llm/i.test(raw)) category = 'ml';
+
+        let action = 'code';
+        if (/submit|提出|cv改善/i.test(raw)) action = 'kaggle_submit';
+        else if (/eda|可視化|特徴量/i.test(raw)) action = 'eda';
+        else if (/github|記事|公開|ポートフォリオ/i.test(raw)) action = 'publish';
+        else if (/論文|検定|統計/i.test(raw)) action = 'theory';
+        else if (/過去問|資格/i.test(raw)) action = 'exam';
+        else if (/kaggle|セル|notebook/i.test(raw)) action = 'kaggle_cell';
+
+        const linked = (state.dsItems || []).find(it => it.title && raw.includes(it.title));
+        dsLogs.push({ category, action, dsItemId: linked ? linked.id : '', note: raw.slice(0, 120) });
+      }
+
+      return {
+        date: dateStr,
+        workouts,
+        readings,
+        medias,
+        dsLogs,
+        condition: (condLevel || sleepHours !== null) ? { level: condLevel, sleepHours } : null,
+        dayMemo: ''
+      };
+    }
+
+    function normalizeParsedQuickLog(parsed, sourceLabel) {
+      const today = getTodayStr();
+      const dateStr = (parsed && typeof parsed.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(parsed.date)) ? parsed.date : today;
+
+      const workouts = [];
+      (Array.isArray(parsed?.workouts) ? parsed.workouts : []).forEach(w => {
+        const ex = (w.exerciseId && getAllExercises().some(e => e.id === w.exerciseId))
+          ? getExerciseById(w.exerciseId)
+          : findExerciseByMention(w.exerciseName || w.name || w.exercise || '');
+        if (!ex) return;
+        const isBw = isBodyweightExercise(ex);
+        const minW = -getBodyWeightKg();
+        const sets = (Array.isArray(w.sets) ? w.sets : []).map(s => {
+          const rw = Number(s.weight);
+          const cleanW = Number.isFinite(rw) ? (isBw ? Math.max(minW, rw) : Math.max(0, rw)) : 0;
+          const reps = Math.max(1, parseInt(s.reps, 10) || 1);
+          return { weight: Math.round(cleanW * 10) / 10, reps, memo: String(s.memo || '').trim() };
+        }).filter(s => s.reps > 0);
+        if (sets.length > 0) workouts.push({ enabled: true, exerciseId: ex.id, sets });
+      });
+
+      const readings = [];
+      (Array.isArray(parsed?.readings) ? parsed.readings : []).forEach(r => {
+        const pages = parseInt(r.pages, 10) || 0;
+        if (pages <= 0) return;
+        let book = r.bookId ? getBookById(r.bookId) : null;
+        if (!book && r.title) book = state.books.find(b => b.title && b.title.includes(String(r.title)));
+        if (!book) book = state.books.find(b => b.pinned && b.status !== 'finished') || state.books.find(b => b.status === 'reading') || state.books[0];
+        if (!book) return;
+        readings.push({ enabled: true, bookId: book.id, pages, minutes: Math.max(0, parseInt(r.minutes, 10) || 0), note: String(r.note || '').trim() });
+      });
+
+      const medias = [];
+      (Array.isArray(parsed?.medias) ? parsed.medias : []).forEach(m => {
+        const eps = parseInt(m.episodes ?? m.episodesWatched, 10) || 0;
+        if (eps <= 0) return;
+        let item = m.mediaId ? getMediaById(m.mediaId) : null;
+        if (!item && m.title) item = state.mediaItems.find(x => x.title && x.title.includes(String(m.title)));
+        if (!item) item = state.mediaItems.find(x => x.status === 'watching') || state.mediaItems[0];
+        if (!item) return;
+        medias.push({ enabled: true, mediaId: item.id, episodes: eps, minutes: Math.max(0, parseInt(m.minutes, 10) || 0), note: String(m.note || '').trim() });
+      });
+
+      const dsLogs = [];
+      (Array.isArray(parsed?.dsLogs) ? parsed.dsLogs : []).forEach(l => {
+        const category = DS_CATEGORIES[l.category] ? l.category : 'python';
+        const action = DS_ACTIONS[l.action] ? l.action : 'code';
+        const dsItemId = (l.dsItemId && getDsItemById(l.dsItemId)) ? l.dsItemId : '';
+        dsLogs.push({ enabled: true, category, action, dsItemId, note: String(l.note || '').trim() });
+      });
+
+      const conditions = [];
+      if (parsed?.condition && typeof parsed.condition === 'object') {
+        const lvl = CONDITION_LEVELS[parsed.condition.level] ? parsed.condition.level : '';
+        const shNum = parsed.condition.sleepHours !== null && parsed.condition.sleepHours !== undefined && parsed.condition.sleepHours !== ''
+          ? Number(parsed.condition.sleepHours)
+          : null;
+        const sleepHours = (shNum !== null && Number.isFinite(shNum) && shNum > 0 && shNum <= 16)
+          ? Math.round(shNum * 2) / 2
+          : null;
+        if (lvl || sleepHours !== null) {
+          conditions.push({ enabled: true, level: lvl, sleepHours });
+        }
+      }
+
+      return {
+        source: sourceLabel,
+        date: dateStr,
+        workouts,
+        readings,
+        medias,
+        dsLogs,
+        conditions,
+        dayMemo: String(parsed?.dayMemo || '').trim()
+      };
+    }
+
+    async function parseQuickNaturalLog() {
+      const inp = document.getElementById('ai-quick-input');
+      const btn = document.getElementById('btn-ai-quick-parse');
+      const text = (inp?.value || '').trim();
+      if (!text) return showToast('自然文で今日の行動を入力してください（例: ベンチ60kg10回3セット、本25p、睡眠7時間）', 'error');
+
+      const hasKey = Boolean(state.aiConfig?.geminiApiKey?.trim());
+      if (!hasKey) {
+        ui.pendingAiQuickLog = normalizeParsedQuickLog(parseQuickLogLocally(text), '⚡ ローカル簡易分解');
+        renderAiQuickPreview();
+        const cnt = countPendingQuickItems(ui.pendingAiQuickLog);
+        if (cnt === 0) showToast('項目を抽出できませんでした。数字や種目名（例: 60kg / 20p / 1話 / Kaggle / 睡眠7h）を入れてみてください', 'info', 4200);
+        return;
+      }
+
+      if (btn) { btn.disabled = true; btn.textContent = '⏳ 分解中...'; }
+      try {
+        const today = getTodayStr();
+        const catalog = {
+          today,
+          exercises: getAllExercises().map(e => ({ id: e.id, name: e.name, isBodyweight: Boolean(e.isBodyweight) })),
+          books: state.books.filter(b => b.status !== 'finished').map(b => ({ id: b.id, title: b.title, pinned: Boolean(b.pinned) })).slice(0, 15),
+          mediaItems: state.mediaItems.filter(m => m.status !== 'completed').map(m => ({ id: m.id, title: m.title })).slice(0, 15),
+          dsItems: (state.dsItems || []).filter(d => d.status !== 'completed').map(d => ({ id: d.id, title: d.title })).slice(0, 10)
+        };
+        const prompt = `ユーザーの日本語1行メモから、筋トレ・読書・アニメ/ドラマ・データサイエンス・睡眠/体調を構造化JSONに分解してください。
+今日の日付: ${today}（「昨日」なら1日前、「一昨日」なら2日前）。
+マスタ一覧: ${JSON.stringify(catalog)}
+ルール:
+- 含まれていない科目は空配列にする。推測で捏造しない。
+- 自重種目（懸垂・ディップス・アブローラー等）の weight は加重なら正の数、自重のみなら0、アシストなら負の数。
+- condition.level は "peak"（絶好調） / "normal"（普通） / "sleepy"（眠い・疲労） / "hyper"（過覚醒） / "" のいずれか。
+- dsLogs.category は python/kaggle/stats/ml/sql、action は code/eda/kaggle_submit/kaggle_cell/theory/publish/exam。
+入力文: ${text}
+
+必ず以下のJSONのみを返してください:
+{
+  "date": "YYYY-MM-DD",
+  "workouts": [{ "exerciseId": "id", "exerciseName": "種目名", "sets": [{ "weight": 0, "reps": 10, "memo": "" }] }],
+  "readings": [{ "bookId": "", "title": "", "pages": 0, "minutes": 0, "note": "" }],
+  "medias": [{ "mediaId": "", "title": "", "episodes": 0, "minutes": 0, "note": "" }],
+  "dsLogs": [{ "category": "python", "action": "code", "dsItemId": "", "note": "" }],
+  "condition": { "level": "", "sleepHours": null },
+  "dayMemo": ""
+}`;
+        const aiRes = await callGeminiJson(prompt, 25000);
+        ui.pendingAiQuickLog = normalizeParsedQuickLog(aiRes, '🤖 Gemini AI分解');
+        renderAiQuickPreview();
+        if (countPendingQuickItems(ui.pendingAiQuickLog) === 0) {
+          showToast('記録できる項目が見つかりませんでした。もう少し具体的に入力してみてください', 'info', 4000);
+        }
+      } catch (err) {
+        ui.pendingAiQuickLog = normalizeParsedQuickLog(parseQuickLogLocally(text), '⚡ ローカル簡易分解');
+        renderAiQuickPreview();
+        showToast(`AI接続に失敗したためローカル簡易分解を表示しました（${err.message}）`, 'error', 4200);
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = '✨ AI分解'; }
+      }
+    }
+
+    function countPendingQuickItems(p) {
+      if (!p) return 0;
+      return ['workouts', 'readings', 'medias', 'dsLogs', 'conditions'].reduce((acc, k) => acc + (p[k] || []).filter(x => x.enabled).length, 0);
+    }
+
+    function renderAiQuickPreview() {
+      const box = document.getElementById('ai-quick-preview');
+      if (!box) return;
+      const p = ui.pendingAiQuickLog;
+      if (!p) {
+        box.classList.remove('open');
+        box.innerHTML = '';
+        return;
+      }
+
+      const itemsHtml = [];
+      p.workouts.forEach((w, idx) => {
+        const ex = getExerciseById(w.exerciseId);
+        const setText = w.sets.map(s => `${formatSetWeightLabel(s.weight, w.exerciseId)}×${s.reps}`).join(' / ');
+        itemsHtml.push(`<button type="button" class="ai-quick-item ${w.enabled ? 'enabled' : 'disabled'}" data-action="toggle-quick-item" data-kind="workouts" data-idx="${idx}">
+          <span><span class="badge badge-cyan">🏋️ 筋トレ</span> <strong>${escapeHtml(ex.name)}</strong> ${escapeHtml(setText)}</span>
+          <span class="tabular" style="font-size:11px;font-weight:800;">${w.enabled ? '✓ 登録' : '除外'}</span>
+        </button>`);
+      });
+      p.readings.forEach((r, idx) => {
+        const b = getBookById(r.bookId);
+        itemsHtml.push(`<button type="button" class="ai-quick-item ${r.enabled ? 'enabled' : 'disabled'}" data-action="toggle-quick-item" data-kind="readings" data-idx="${idx}">
+          <span><span class="badge badge-emerald">📖 読書</span> <strong>${escapeHtml(b ? b.title : '不明な本')}</strong> +${r.pages}p</span>
+          <span class="tabular" style="font-size:11px;font-weight:800;">${r.enabled ? '✓ 登録' : '除外'}</span>
+        </button>`);
+      });
+      p.medias.forEach((m, idx) => {
+        const it = getMediaById(m.mediaId);
+        itemsHtml.push(`<button type="button" class="ai-quick-item ${m.enabled ? 'enabled' : 'disabled'}" data-action="toggle-quick-item" data-kind="medias" data-idx="${idx}">
+          <span><span class="badge badge-rose">🎬 映像</span> <strong>${escapeHtml(it ? it.title : '不明な作品')}</strong> +${m.episodes}話</span>
+          <span class="tabular" style="font-size:11px;font-weight:800;">${m.enabled ? '✓ 登録' : '除外'}</span>
+        </button>`);
+      });
+      p.dsLogs.forEach((l, idx) => {
+        const c = getDsCategoryMeta(l.category);
+        const a = getDsActionMeta(l.action);
+        itemsHtml.push(`<button type="button" class="ai-quick-item ${l.enabled ? 'enabled' : 'disabled'}" data-action="toggle-quick-item" data-kind="dsLogs" data-idx="${idx}">
+          <span><span class="badge badge-violet">🧪 DS</span> <strong>${escapeHtml(c.short)} / ${escapeHtml(a.label)}</strong>${l.note ? ` ${escapeHtml(l.note.slice(0, 36))}` : ''}</span>
+          <span class="tabular" style="font-size:11px;font-weight:800;">${l.enabled ? '✓ 登録' : '除外'}</span>
+        </button>`);
+      });
+      p.conditions.forEach((c, idx) => {
+        const meta = c.level ? CONDITION_LEVELS[c.level] : null;
+        const label = [meta ? `${meta.icon}${meta.label}` : '', c.sleepHours !== null ? `💤睡眠 ${c.sleepHours}h` : ''].filter(Boolean).join(' / ');
+        itemsHtml.push(`<button type="button" class="ai-quick-item ${c.enabled ? 'enabled' : 'disabled'}" data-action="toggle-quick-item" data-kind="conditions" data-idx="${idx}">
+          <span><span class="badge badge-gold">🧠 体調</span> <strong>${escapeHtml(label)}</strong></span>
+          <span class="tabular" style="font-size:11px;font-weight:800;">${c.enabled ? '✓ 登録' : '除外'}</span>
+        </button>`);
+      });
+
+      const activeCount = countPendingQuickItems(p);
+      box.classList.add('open');
+      box.innerHTML = `
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <span class="badge ${p.source.includes('Gemini') ? 'badge-gold' : 'badge-neutral'}">${escapeHtml(p.source)}</span>
+            <span style="font-size:12px;font-weight:700;">対象日: ${formatJapaneseDate(p.date)}</span>
+            <span style="font-size:11px;color:var(--text-muted);">（タップで登録/除外を切替）</span>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:10px;">
+          ${itemsHtml.length > 0 ? itemsHtml.join('') : `<div style="font-size:12px;color:var(--text-muted);">抽出できた項目はありません。</div>`}
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-sm btn-ghost" onclick="clearParsedQuickLog()">キャンセル</button>
+          <button type="button" class="btn btn-sm btn-gold" ${activeCount === 0 ? 'disabled' : ''} onclick="commitParsedQuickLog()">✅ まとめて一括保存 (${activeCount}件)</button>
+        </div>
+      `;
+    }
+
+    function clearParsedQuickLog() {
+      ui.pendingAiQuickLog = null;
+      const box = document.getElementById('ai-quick-preview');
+      if (box) {
+        box.classList.remove('open');
+        box.innerHTML = '';
+      }
+    }
+
+    function commitParsedQuickLog() {
+      const p = ui.pendingAiQuickLog;
+      if (!p) return false;
+      const activeCount = countPendingQuickItems(p);
+      if (activeCount === 0) return showToast('登録する項目が選択されていません', 'error');
+
+      const lvBefore = captureLevelSnapshot();
+      const dateStr = p.date || getTodayStr();
+      const baseNow = Date.now();
+      const createdW = [], createdR = [], createdM = [], createdD = [];
+      const bookSnapshots = {};
+      const mediaSnapshots = {};
+      const prevCond = state.dayConditions && state.dayConditions[dateStr] ? { ...state.dayConditions[dateStr] } : null;
+      const prevMemo = state.dayMemos ? (state.dayMemos[dateStr] ?? null) : null;
+
+      (p.workouts || []).filter(w => w.enabled).forEach((w, i) => {
+        const id = uid('w');
+        createdW.push(id);
+        state.workouts.push({ id, date: dateStr, exerciseId: w.exerciseId, sets: w.sets.map(s => ({ ...s })), createdAt: baseNow + i });
+      });
+
+      (p.readings || []).filter(r => r.enabled).forEach((r, i) => {
+        const book = getBookById(r.bookId);
+        if (!book) return;
+        if (!bookSnapshots[book.id]) {
+          bookSnapshots[book.id] = { currentPages: book.currentPages, status: book.status, finishedDate: book.finishedDate, pinned: Boolean(book.pinned) };
+        }
+        const prevP = Number(book.currentPages) || 0;
+        const clamped = book.totalPages > 0 ? Math.min(book.totalPages, prevP + r.pages) : (prevP + r.pages);
+        const actual = clamped - prevP;
+        if (actual <= 0) return;
+        book.currentPages = clamped;
+        if (book.status === 'tsundoku') book.status = 'reading';
+        if (book.totalPages > 0 && clamped >= book.totalPages) {
+          book.status = 'finished';
+          book.pinned = false;
+          if (!book.finishedDate) book.finishedDate = dateStr;
+        }
+        const id = uid('r');
+        createdR.push(id);
+        state.readingLogs.push({ id, date: dateStr, bookId: book.id, pages: actual, reachedPage: clamped, minutes: r.minutes || 0, note: r.note || '', createdAt: baseNow + 100 + i });
+      });
+
+      (p.medias || []).filter(m => m.enabled).forEach((m, i) => {
+        const item = getMediaById(m.mediaId);
+        if (!item) return;
+        if (!mediaSnapshots[item.id]) {
+          mediaSnapshots[item.id] = { currentEpisode: item.currentEpisode, status: item.status, finishedDate: item.finishedDate };
+        }
+        const prevE = Number(item.currentEpisode) || 0;
+        const clamped = item.totalEpisodes > 0 ? Math.min(item.totalEpisodes, prevE + m.episodes) : (prevE + m.episodes);
+        const actual = clamped - prevE;
+        if (actual <= 0) return;
+        item.currentEpisode = clamped;
+        if (item.status === 'plan') item.status = 'watching';
+        if (item.totalEpisodes > 0 && clamped >= item.totalEpisodes) {
+          item.status = 'completed';
+          if (!item.finishedDate) item.finishedDate = dateStr;
+        }
+        const id = uid('ml');
+        createdM.push(id);
+        state.mediaLogs.push({ id, date: dateStr, mediaId: item.id, episodesWatched: actual, reachedEpisode: clamped, minutes: m.minutes || actual * (item.episodeMinutes || 24), note: m.note || '', createdAt: baseNow + 200 + i });
+      });
+
+      (p.dsLogs || []).filter(l => l.enabled).forEach((l, i) => {
+        if (!Array.isArray(state.dsLogs)) state.dsLogs = [];
+        const id = uid('ds');
+        createdD.push(id);
+        state.dsLogs.push({ id, date: dateStr, category: l.category, action: l.action, dsItemId: l.dsItemId || '', note: l.note || '', createdAt: baseNow + 300 + i });
+      });
+
+      let appliedCond = false;
+      (p.conditions || []).filter(c => c.enabled).forEach(c => {
+        if (!state.dayConditions || typeof state.dayConditions !== 'object') state.dayConditions = {};
+        const cur = state.dayConditions[dateStr] || { level: '', sleepHours: null, updatedAt: 0 };
+        state.dayConditions[dateStr] = {
+          level: c.level || cur.level || '',
+          sleepHours: c.sleepHours !== null ? c.sleepHours : (cur.sleepHours ?? null),
+          updatedAt: baseNow
+        };
+        appliedCond = true;
+      });
+
+      if (p.dayMemo) {
+        state.dayMemos[dateStr] = state.dayMemos[dateStr] ? `${state.dayMemos[dateStr]}\n${p.dayMemo}` : p.dayMemo;
+      }
+
+      const undoFn = () => {
+        if (createdW.length) state.workouts = state.workouts.filter(x => !createdW.includes(x.id));
+        if (createdR.length) state.readingLogs = state.readingLogs.filter(x => !createdR.includes(x.id));
+        if (createdM.length) state.mediaLogs = state.mediaLogs.filter(x => !createdM.includes(x.id));
+        if (createdD.length) state.dsLogs = (state.dsLogs || []).filter(x => !createdD.includes(x.id));
+        Object.entries(bookSnapshots).forEach(([bid, snap]) => {
+          const b = getBookById(bid);
+          if (b) Object.assign(b, snap);
+        });
+        Object.entries(mediaSnapshots).forEach(([mid, snap]) => {
+          const m = getMediaById(mid);
+          if (m) Object.assign(m, snap);
+        });
+        if (appliedCond) {
+          if (prevCond) state.dayConditions[dateStr] = prevCond;
+          else delete state.dayConditions[dateStr];
+        }
+        if (p.dayMemo) {
+          if (prevMemo !== null) state.dayMemos[dateStr] = prevMemo;
+          else delete state.dayMemos[dateStr];
+        }
+        cachedAiEvalReport = null;
+        saveState();
+        renderAll();
+        showToast('↩ 一括登録を取り消しました', 'info');
+      };
+
+      const inp = document.getElementById('ai-quick-input');
+      if (inp) inp.value = '';
+      clearParsedQuickLog();
+      cachedAiEvalReport = null;
+      saveState();
+      renderAll();
+
+      const afterLv = computeAllLevels();
+      const gained = Math.max(0, afterLv.overall.xp - lvBefore.overallXP);
+      const savedTotal = createdW.length + createdR.length + createdM.length + createdD.length + (appliedCond ? 1 : 0);
+      showToast(`✨ ${savedTotal}件を一括登録しました！（+${gained} XP）`, 'success', 6000, undoFn);
+      if (afterLv.overall.level > lvBefore.overallLv) {
+        showToast(`⭐ 総合レベル Lv.${afterLv.overall.level} 到達！`, 'pr', 5200);
+      }
+      return true;
+    }
+
     function renderGrassHeatmap() {
       const box = document.getElementById('grass-heatmap-container');
       const footer = document.getElementById('grass-heatmap-footer');
@@ -6664,7 +7570,7 @@ JSON配列のみを出力してください。`;
       // 過去112日分の日別集計マップ
       const actMap = {};
       const ensure = (d) => {
-        if (!actMap[d]) actMap[d] = { wCount: 0, wSets: 0, rPages: 0, mEps: 0, dsCount: 0, dsOutputs: 0 };
+        if (!actMap[d]) actMap[d] = { wCount: 0, wSets: 0, rPages: 0, rFinished: 0, mEps: 0, mFinished: 0, dsCount: 0, dsOutputs: 0 };
         return actMap[d];
       };
       state.workouts.forEach(w => {
@@ -6679,9 +7585,19 @@ JSON配列のみを出力してください。`;
           ensure(r.date).rPages += (Number(r.pages) || 0);
         }
       });
+      state.books.forEach(b => {
+        if (b.status === 'finished' && b.finishedDate && b.finishedDate >= startStr && b.finishedDate <= todayStr) {
+          ensure(b.finishedDate).rFinished += 1;
+        }
+      });
       state.mediaLogs.forEach(m => {
         if (m.date >= startStr && m.date <= todayStr) {
           ensure(m.date).mEps += (Number(m.episodesWatched) || 0);
+        }
+      });
+      state.mediaItems.forEach(m => {
+        if (m.status === 'completed' && m.finishedDate && m.finishedDate >= startStr && m.finishedDate <= todayStr) {
+          ensure(m.finishedDate).mFinished += 1;
         }
       });
       (state.dsLogs || []).forEach(l => {
@@ -6702,16 +7618,16 @@ JSON配列のみを出力してください。`;
           return 1;
         }
         if (mode === 'reading') {
-          if (a.rPages <= 0) return 0;
-          if (a.rPages >= 80) return 4;
-          if (a.rPages >= 40) return 3;
+          if (a.rPages <= 0 && a.rFinished <= 0) return 0;
+          if (a.rPages >= 80 || a.rFinished >= 2) return 4;
+          if (a.rPages >= 40 || a.rFinished >= 1) return 3;
           if (a.rPages >= 15) return 2;
           return 1;
         }
         if (mode === 'media') {
-          if (a.mEps <= 0) return 0;
-          if (a.mEps >= 5) return 4;
-          if (a.mEps >= 3) return 3;
+          if (a.mEps <= 0 && a.mFinished <= 0) return 0;
+          if (a.mEps >= 5 || a.mFinished >= 2) return 4;
+          if (a.mEps >= 3 || a.mFinished >= 1) return 3;
           if (a.mEps >= 2) return 2;
           return 1;
         }
@@ -6722,11 +7638,11 @@ JSON配列のみを出力してください。`;
           if (a.dsCount >= 2) return 2;
           return 1;
         }
-        const subCnt = (a.wCount > 0 ? 1 : 0) + (a.rPages > 0 ? 1 : 0) + (a.mEps > 0 ? 1 : 0) + (a.dsCount > 0 ? 1 : 0);
+        const subCnt = (a.wCount > 0 ? 1 : 0) + ((a.rPages > 0 || a.rFinished > 0) ? 1 : 0) + ((a.mEps > 0 || a.mFinished > 0) ? 1 : 0) + (a.dsCount > 0 ? 1 : 0);
         if (subCnt === 0) return 0;
         if (subCnt >= 3) return 4;
         if (subCnt === 2) return 3;
-        const solid = a.wSets >= 4 || a.rPages >= 25 || a.mEps >= 2 || a.dsOutputs >= 1;
+        const solid = a.wSets >= 4 || a.rPages >= 25 || a.rFinished >= 1 || a.mEps >= 2 || a.mFinished >= 1 || a.dsOutputs >= 1;
         return solid ? 2 : 1;
       };
 
@@ -6760,7 +7676,9 @@ JSON配列のみを出力してください。`;
           const parts = [];
           if (a && a.wCount > 0) parts.push(`筋トレ${a.wCount}種目(${a.wSets}set)`);
           if (a && a.rPages > 0) parts.push(`読書${a.rPages}p`);
+          if (a && a.rFinished > 0) parts.push(`読了${a.rFinished}冊`);
           if (a && a.mEps > 0) parts.push(`映像${a.mEps}話`);
+          if (a && a.mFinished > 0) parts.push(`完走${a.mFinished}本`);
           if (a && a.dsCount > 0) parts.push(`DS ${a.dsCount}件`);
           const tip = isFuture ? `${dStr}` : `${formatJapaneseDate(dStr)}: ${parts.length ? parts.join(' / ') : isRest ? '🛌 戦略的オフ（休養日・ストリーク保護）' : '記録なし（タップで追加）'}`;
           colCells += `<button type="button" class="grass-cell ${isRest ? 'lv-rest' : `lv-${lv}`} ${isFuture ? 'future' : ''} ${dStr === todayStr ? 'is-today' : ''}" title="${escapeHtml(tip)}" aria-label="${escapeHtml(tip)}" ${isFuture ? 'disabled' : `data-action="open-day" data-date="${dStr}" data-mode="summary"`}></button>`;
@@ -7110,23 +8028,24 @@ JSON配列のみを出力してください。`;
 
       const sel = document.getElementById('w-exercise');
       const prevVal = sel.value;
-      sel.innerHTML = filtered.map(e => `<option value="${e.id}">${escapeHtml(e.name)}（${escapeHtml(e.part)}）</option>`).join('');
-      if (filtered.some(e => e.id === prevVal)) sel.value = prevVal;
+      sel.innerHTML = filtered.map(e => `<option value="${e.id}">${escapeHtml(e.name)}（${escapeHtml(e.part)}${e.isBodyweight ? '・自重' : ''}）</option>`).join('');
+      restoreSelectValue(sel, prevVal, filtered.length > 0 ? filtered[0].id : '');
 
       const histSel = document.getElementById('w-history-filter');
       const prevHist = histSel.value;
       histSel.innerHTML = `<option value="all">すべての種目</option>` + all.map(e => `<option value="${e.id}">${escapeHtml(e.name)}</option>`).join('');
-      if (prevHist) histSel.value = prevHist;
+      restoreSelectValue(histSel, prevHist, 'all');
 
       const chartSel = document.getElementById('w-chart-exercise');
       chartSel.innerHTML = all.map(e => `<option value="${e.id}">${escapeHtml(e.name)}（${escapeHtml(e.part)}）</option>`).join('');
-      if (all.some(e => e.id === ui.workoutChartExerciseId)) chartSel.value = ui.workoutChartExerciseId;
+      const resolvedChartId = restoreSelectValue(chartSel, ui.workoutChartExerciseId, all.length > 0 ? all[0].id : '');
+      ui.workoutChartExerciseId = resolvedChartId;
 
       const dmSel = document.getElementById('dm-w-exercise');
       if (dmSel) {
         const dmPrev = dmSel.value;
-        dmSel.innerHTML = all.map(e => `<option value="${e.id}">${escapeHtml(e.name)}（${escapeHtml(e.part)}）</option>`).join('');
-        if (all.some(e => e.id === dmPrev)) dmSel.value = dmPrev;
+        dmSel.innerHTML = all.map(e => `<option value="${e.id}">${escapeHtml(e.name)}（${escapeHtml(e.part)}${e.isBodyweight ? '・自重' : ''}）</option>`).join('');
+        restoreSelectValue(dmSel, dmPrev, all.length > 0 ? all[0].id : '');
       }
     }
 
@@ -7139,13 +8058,31 @@ JSON配列のみを出力してください。`;
     function onWorkoutExerciseChange() {
       const exId = document.getElementById('w-exercise').value;
       const ex = getExerciseById(exId);
-      document.getElementById('w-exercise-part-badge').textContent = ex.part;
+      const isBw = isBodyweightExercise(ex);
+      document.getElementById('w-exercise-part-badge').textContent = isBw ? `${ex.part}・自重` : ex.part;
+
+      const wHead = document.getElementById('w-sets-weight-head');
+      if (wHead) wHead.textContent = isBw ? '加重/ｱｼｽﾄ (kg)' : '重量 (kg)';
+      const bwHint = document.getElementById('w-bw-hint');
+      if (bwHint) {
+        if (isBw) {
+          bwHint.style.display = 'block';
+          bwHint.textContent = `🤸 自重連動：体重 ${getBodyWeightKg()}kg + 入力値で負荷計算（0=自重 / +10=加重 / -15=アシスト）`;
+        } else {
+          bwHint.style.display = 'none';
+        }
+      }
+      document.querySelectorAll('#w-sets-container .set-weight').forEach(inp => {
+        inp.setAttribute('min', isBw ? '-150' : '0');
+        inp.setAttribute('inputmode', isBw ? 'text' : 'decimal');
+        inp.setAttribute('placeholder', isBw ? '0=自重 / -15' : 'kg');
+      });
 
       const prev = getLatestWorkoutForExercise(exId, ui.editingWorkoutId);
       const infoEl = document.getElementById('prev-copy-info');
       const btn = document.getElementById('btn-copy-prev');
       if (prev) {
-        infoEl.innerHTML = `<strong>前回の記録（${formatJapaneseDate(prev.date)}）:</strong> <span class="tabular">${escapeHtml(prev.sets.map(s => `${s.weight}kg×${s.reps}`).join(' / '))}</span>`;
+        infoEl.innerHTML = `<strong>前回の記録（${formatJapaneseDate(prev.date)}）:</strong> <span class="tabular">${escapeHtml(prev.sets.map(s => `${formatSetWeightLabel(s.weight, exId)}×${s.reps}`).join(' / '))}</span>`;
         btn.disabled = false;
       } else {
         infoEl.innerHTML = `この種目の記録はまだありません（初回記録になります）`;
@@ -7167,26 +8104,32 @@ JSON配列のみを出力してください。`;
 
     function resetWorkoutSetsToDefault() {
       const c = document.getElementById('w-sets-container');
+      const exId = document.getElementById('w-exercise')?.value || '';
+      const defW = isBodyweightExercise(exId) ? 0 : 60;
       c.innerHTML = '';
-      addWorkoutSetRow(60, 10, '');
-      addWorkoutSetRow(60, 10, '');
-      addWorkoutSetRow(60, 10, '');
+      addWorkoutSetRow(defW, 10, '');
+      addWorkoutSetRow(defW, 10, '');
+      addWorkoutSetRow(defW, 10, '');
       updateLiveWorkoutCalc();
     }
 
     function addWorkoutSetRow(weight = null, reps = null, memo = '') {
       const container = document.getElementById('w-sets-container');
       const existing = container.querySelectorAll('.set-row');
+      const exId = document.getElementById('w-exercise')?.value || '';
+      const isBw = isBodyweightExercise(exId);
       if (weight === null && existing.length > 0) {
         const last = existing[existing.length - 1];
         weight = last.querySelector('.set-weight').value;
         reps = last.querySelector('.set-reps').value;
+      } else if (weight === null && isBw) {
+        weight = 0;
       }
       const row = document.createElement('div');
       row.className = 'set-row';
       row.innerHTML = `
         <span class="set-num tabular">${existing.length + 1}</span>
-        <input type="number" step="0.5" min="0" inputmode="decimal" class="input set-weight tabular" placeholder="kg" value="${weight !== null ? escapeHtml(weight) : ''}" oninput="updateLiveWorkoutCalc()">
+        <input type="number" step="0.5" min="${isBw ? -150 : 0}" inputmode="${isBw ? 'text' : 'decimal'}" class="input set-weight tabular" placeholder="${isBw ? '0=自重 / -15' : 'kg'}" value="${weight !== null ? escapeHtml(weight) : ''}" oninput="updateLiveWorkoutCalc()">
         <input type="number" step="1" min="1" inputmode="numeric" class="input set-reps tabular" placeholder="回" value="${reps !== null ? escapeHtml(reps) : ''}" oninput="updateLiveWorkoutCalc()">
         <input type="text" class="input set-memo-input" placeholder="メモ（任意）" value="${escapeHtml(memo)}">
         <div style="display:flex;gap:4px;justify-content:flex-end;">
@@ -7219,13 +8162,19 @@ JSON配列のみを出力してください。`;
       });
     }
 
-    function readSetsFromContainer(containerId) {
+    function readSetsFromContainer(containerId, exerciseId = null) {
+      const isBw = isBodyweightExercise(exerciseId);
+      const minAssist = -getBodyWeightKg();
       const sets = [];
       document.querySelectorAll(`#${containerId} .set-row`).forEach(r => {
         const w = parseFloat(r.querySelector('.set-weight').value);
         const reps = parseInt(r.querySelector('.set-reps').value, 10);
         const memo = (r.querySelector('.set-memo-input')?.value || '').trim();
-        if (!isNaN(reps) && reps > 0) sets.push({ weight: isNaN(w) || w < 0 ? 0 : w, reps, memo });
+        let cleanW = 0;
+        if (!isNaN(w)) {
+          cleanW = isBw ? Math.max(minAssist, w) : Math.max(0, w);
+        }
+        if (!isNaN(reps) && reps > 0) sets.push({ weight: Math.round(cleanW * 10) / 10, reps, memo });
       });
       return sets;
     }
@@ -7235,24 +8184,24 @@ JSON配列のみを出力してください。`;
       if (prior.length === 0) return { isPR: false, reasons: [] };
       let prevMaxW = 0, prevMaxRM = 0;
       prior.forEach(w => {
-        const m = calcSessionMetrics(w.sets);
+        const m = calcSessionMetrics(w.sets, exerciseId);
         if (m.maxWeight > prevMaxW) prevMaxW = m.maxWeight;
         if (m.max1RM > prevMaxRM) prevMaxRM = m.max1RM;
       });
-      const cur = calcSessionMetrics(sets);
+      const cur = calcSessionMetrics(sets, exerciseId);
       const reasons = [];
-      if (cur.maxWeight > prevMaxW && cur.maxWeight > 0) reasons.push(`最大重量 ${cur.maxWeight}kg`);
+      if (cur.maxWeight > prevMaxW && cur.maxWeight > 0) reasons.push(`${isBodyweightExercise(exerciseId) ? '最大負荷' : '最大重量'} ${cur.maxWeight}kg`);
       if (cur.max1RM > prevMaxRM && cur.max1RM > 0) reasons.push(`推定1RM ${cur.max1RM}kg`);
       return { isPR: reasons.length > 0, reasons };
     }
 
     function updateLiveWorkoutCalc() {
-      const sets = readSetsFromContainer('w-sets-container');
-      const m = calcSessionMetrics(sets);
+      const exId = document.getElementById('w-exercise').value;
+      const sets = readSetsFromContainer('w-sets-container', exId);
+      const m = calcSessionMetrics(sets, exId);
       document.getElementById('live-volume').textContent = `${m.volume.toLocaleString()} kg`;
       document.getElementById('live-1rm').textContent = `${m.max1RM.toLocaleString()} kg`;
 
-      const exId = document.getElementById('w-exercise').value;
       const dateStr = document.getElementById('w-date').value || getTodayStr();
       const prCheck = checkPotentialPR(exId, sets, dateStr, ui.editingWorkoutId);
       document.getElementById('live-pr-indicator').innerHTML = prCheck.isPR
@@ -7263,7 +8212,7 @@ JSON配列のみを出力してください。`;
     function saveWorkoutSession() {
       const dateStr = document.getElementById('w-date').value || getTodayStr();
       const exId = document.getElementById('w-exercise').value;
-      const sets = readSetsFromContainer('w-sets-container');
+      const sets = readSetsFromContainer('w-sets-container', exId);
       if (!exId) return showToast('種目を選択してください', 'error');
       if (sets.length === 0) return showToast('回数（reps）を1セット以上入力してください', 'error');
 
@@ -7471,13 +8420,14 @@ JSON配列のみを出力してください。`;
       el.innerHTML = list.map(w => {
         const ex = getExerciseById(w.exerciseId);
         const an = prBySessionId[w.id] || { volume: 0, max1RM: 0, isPR: false, isHypertrophy: false };
-        const pills = w.sets.map((s, i) => `<span class="set-pill tabular">#${i + 1}: <strong>${s.weight}kg</strong> × ${s.reps}${s.memo ? ` <span style="color:var(--text-muted);">(${escapeHtml(s.memo)})</span>` : ''}</span>`).join('');
+        const pills = w.sets.map((s, i) => `<span class="set-pill tabular">#${i + 1}: <strong>${escapeHtml(formatSetWeightLabel(s.weight, w.exerciseId))}</strong> × ${s.reps}${s.memo ? ` <span style="color:var(--text-muted);">(${escapeHtml(s.memo)})</span>` : ''}</span>`).join('');
         return `<div class="history-item">
           <div class="history-top">
             <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
               <span class="tabular" style="font-size:12px;color:var(--text-muted);font-weight:700;">${formatJapaneseDate(w.date)}</span>
               <span class="badge badge-cyan">${escapeHtml(ex.part)}</span>
               <strong>${escapeHtml(ex.name)}</strong>
+              ${ex.isBodyweight ? `<span class="badge badge-neutral" style="font-size:10px;padding:1px 6px;">🤸 自重連動</span>` : ''}
               ${an.isPR ? `<span class="badge badge-gold">🏆 PR更新</span>` : ''}
               ${an.isHypertrophy ? `<span class="badge badge-cyan" title="5〜10回×3セット以上完遂 (+35 XP)">💪 筋肥大</span>` : ''}
             </div>
@@ -7511,7 +8461,7 @@ JSON配列のみを出力してください。`;
           <div style="font-weight:800;font-size:14px;margin-bottom:8px;">${escapeHtml(ex.name)}</div>
           <div style="display:flex;justify-content:space-between;gap:8px;">
             <div><div style="font-size:10.5px;color:var(--text-muted);">推定1RM</div><div style="font-size:16px;font-weight:800;color:var(--gold);" class="tabular">${item.max1RM} kg</div></div>
-            <div style="text-align:right;"><div style="font-size:10.5px;color:var(--text-muted);">最大重量</div><div style="font-size:15px;font-weight:800;color:var(--cyan);" class="tabular">${item.maxWeight} kg</div></div>
+            <div style="text-align:right;"><div style="font-size:10.5px;color:var(--text-muted);">${ex.isBodyweight ? '最大負荷' : '最大重量'}</div><div style="font-size:15px;font-weight:800;color:var(--cyan);" class="tabular">${item.maxWeight} kg</div></div>
           </div>
           <div style="font-size:11px;color:var(--text-muted);margin-top:6px;">更新日: ${formatJapaneseDate(item.max1RMDate)}</div>
         </div>`;
@@ -7543,7 +8493,7 @@ JSON配列のみを出力してください。`;
         .filter(w => w.exerciseId === exId)
         .sort((a, b) => a.date.localeCompare(b.date) || (a.createdAt || 0) - (b.createdAt || 0))
         .map(w => {
-          const m = calcSessionMetrics(w.sets);
+          const m = calcSessionMetrics(w.sets, w.exerciseId);
           const val = ui.workoutChartMetric === '1rm' ? m.max1RM : ui.workoutChartMetric === 'weight' ? m.maxWeight : m.volume;
           return { date: w.date, val, metrics: m };
         });
@@ -7619,6 +8569,8 @@ JSON配列のみを出力してください。`;
     /* カスタム種目モーダル */
     function openCustomExerciseModal() {
       document.getElementById('ce-name').value = '';
+      const bwEl = document.getElementById('ce-bodyweight');
+      if (bwEl) bwEl.checked = false;
       openModal('exercise-modal');
       setTimeout(() => document.getElementById('ce-name').focus(), 80);
     }
@@ -7626,8 +8578,9 @@ JSON配列のみを出力してください。`;
     function saveCustomExercise() {
       const name = document.getElementById('ce-name').value.trim();
       const part = document.getElementById('ce-part').value;
+      const isBodyweight = Boolean(document.getElementById('ce-bodyweight')?.checked);
       if (!name) return showToast('種目名を入力してください', 'error');
-      const newEx = { id: uid('ex-custom'), name, part, isCustom: true };
+      const newEx = { id: uid('ex-custom'), name, part, isCustom: true, isBodyweight };
       state.customExercises.push(newEx);
       saveState();
       closeModal('exercise-modal');
@@ -7635,7 +8588,7 @@ JSON配列のみを出力してください。`;
       renderAll();
       document.getElementById('w-exercise').value = newEx.id;
       onWorkoutExerciseChange();
-      showToast(`カスタム種目「${name}」を追加しました`, 'success');
+      showToast(`カスタム種目「${name}」${isBodyweight ? '（自重連動）' : ''}を追加しました`, 'success');
     }
 
     function deleteCustomExercise(exId) {
@@ -7860,19 +8813,18 @@ JSON配列のみを出力してください。`;
       const prev = sel.value;
       const ordered = [...state.books].sort((a, b) => ({ reading: 0, tsundoku: 1, finished: 2 }[a.status] ?? 9) - ({ reading: 0, tsundoku: 1, finished: 2 }[b.status] ?? 9));
       sel.innerHTML = ordered.length ? ordered.map(b => `<option value="${b.id}">${escapeHtml(b.title)}（${b.currentPages}/${b.totalPages}p）</option>`).join('') : `<option value="">本を登録してください</option>`;
-      if (ordered.some(b => b.id === prev)) sel.value = prev;
-      else if (ordered.length > 0) sel.value = ordered[0].id;
+      restoreSelectValue(sel, prev, ordered.length > 0 ? ordered[0].id : '');
 
       const lf = document.getElementById('r-log-book-filter');
       const prevF = lf.value;
       lf.innerHTML = `<option value="all">すべての本</option>` + state.books.map(b => `<option value="${b.id}">${escapeHtml(b.title)}</option>`).join('');
-      if (prevF) lf.value = prevF;
+      restoreSelectValue(lf, prevF, 'all');
 
       const dmSel = document.getElementById('dm-r-book');
       if (dmSel) {
         const dmPrev = dmSel.value;
         dmSel.innerHTML = ordered.length ? ordered.map(b => `<option value="${b.id}">${escapeHtml(b.title)}（${b.currentPages}/${b.totalPages}p）</option>`).join('') : `<option value="">本を登録してください</option>`;
-        if (ordered.some(b => b.id === dmPrev)) dmSel.value = dmPrev;
+        restoreSelectValue(dmSel, dmPrev, ordered.length > 0 ? ordered[0].id : '');
       }
       renderReadingQuickBooks();
     }
@@ -7891,37 +8843,46 @@ JSON配列のみを出力してください。`;
       const val = parseInt(document.getElementById('r-pages').value, 10);
       const el = document.getElementById('r-progress-preview');
       if (!book) { el.textContent = ''; return; }
+      const prevPages = Number(book.currentPages) || 0;
       if (isNaN(val) || val <= 0) {
-        const pct = book.totalPages > 0 ? Math.min(100, Math.round((book.currentPages / book.totalPages) * 100)) : 0;
-        el.textContent = `現在の進捗: ${book.currentPages} / ${book.totalPages}p (${pct}%)`;
+        const pct = book.totalPages > 0 ? Math.min(100, Math.round((prevPages / book.totalPages) * 100)) : 0;
+        el.textContent = `現在の進捗: ${prevPages} / ${book.totalPages}p (${pct}%)`;
         return;
       }
-      let added = val, nextPage = book.currentPages + val;
-      if (ui.readInputMode === 'reached') { nextPage = val; added = Math.max(0, val - book.currentPages); }
-      const clamped = Math.min(book.totalPages || nextPage, nextPage);
+      let nextPage = prevPages + val;
+      if (ui.readInputMode === 'reached') nextPage = val;
+      const clamped = book.totalPages > 0 ? Math.min(book.totalPages, nextPage) : nextPage;
+      const actualAdded = Math.max(0, clamped - prevPages);
       const pct = book.totalPages > 0 ? Math.min(100, Math.round((clamped / book.totalPages) * 100)) : 0;
-      el.textContent = `記録後の進捗: ${clamped} / ${book.totalPages}p (${pct}%) ｜ 今回 +${added}ページ${clamped >= book.totalPages && book.totalPages > 0 ? ' 🎉 読了達成！' : ''}`;
+      el.textContent = `記録後の進捗: ${clamped} / ${book.totalPages}p (${pct}%) ｜ 今回 +${actualAdded}ページ${clamped >= book.totalPages && book.totalPages > 0 ? ' 🎉 読了達成！' : ''}`;
     }
 
     function recordReadingEntry({ dateStr, bookId, rawPages, mode, minutes, note }) {
       const book = getBookById(bookId);
       if (!book) { showToast('対象の本を選択してください', 'error'); return false; }
-      let addedPages = rawPages, reachedPage = book.currentPages + rawPages;
+      const prevPages = Number(book.currentPages) || 0;
+      let addedPages = rawPages, reachedPage = prevPages + rawPages;
       if (mode === 'reached') {
-        if (rawPages <= book.currentPages) { showToast(`現在のページ数（${book.currentPages}p）より大きい値を入力してください`, 'error'); return false; }
-        addedPages = rawPages - book.currentPages;
+        if (rawPages <= prevPages) { showToast(`現在のページ数（${prevPages}p）より大きい値を入力してください`, 'error'); return false; }
+        addedPages = rawPages - prevPages;
         reachedPage = rawPages;
       }
       if (isNaN(addedPages) || addedPages <= 0) { showToast('読んだページ数を1以上で入力してください', 'error'); return false; }
 
-      const lvBefore = captureLevelSnapshot();
       const clamped = book.totalPages > 0 ? Math.min(book.totalPages, reachedPage) : reachedPage;
+      const actualAdded = clamped - prevPages;
+      if (actualAdded <= 0) {
+        showToast(book.totalPages > 0 && prevPages >= book.totalPages ? 'この本はすでに総ページ数に到達しています' : '読んだページ数を1以上で入力してください', 'error');
+        return false;
+      }
+
+      const lvBefore = captureLevelSnapshot();
       book.currentPages = clamped;
       if (book.status === 'tsundoku') book.status = 'reading';
 
       state.readingLogs.push({
         id: uid('r'), date: dateStr, bookId: book.id,
-        pages: addedPages, reachedPage: clamped,
+        pages: actualAdded, reachedPage: clamped,
         minutes: isNaN(minutes) || minutes < 0 ? 0 : minutes,
         note: (note || '').trim(), createdAt: Date.now()
       });
@@ -7933,7 +8894,7 @@ JSON配列のみを出力してください。`;
       if (book.totalPages > 0 && book.currentPages >= book.totalPages && book.status !== 'finished') {
         openFinishItemModal('book', book.id, dateStr);
       } else {
-        showToast(`『${book.title}』+${addedPages}ページを記録しました`, 'success');
+        showToast(`『${book.title}』+${actualAdded}ページを記録しました`, 'success');
       }
       notifyXpAndLevelChanges(lvBefore, 'reading');
       return true;
@@ -8306,13 +9267,12 @@ JSON配列のみを出力してください。`;
       sel.innerHTML = ordered.length
         ? ordered.map(m => `<option value="${m.id}">[${m.mediaType === 'drama' ? 'ドラマ' : 'アニメ'}] ${escapeHtml(m.title)}（${m.currentEpisode}/${m.totalEpisodes}話）</option>`).join('')
         : `<option value="">作品を登録してください</option>`;
-      if (ordered.some(m => m.id === prev)) sel.value = prev;
-      else if (ordered.length > 0) sel.value = ordered[0].id;
+      restoreSelectValue(sel, prev, ordered.length > 0 ? ordered[0].id : '');
 
       const lf = document.getElementById('m-log-item-filter');
       const prevF = lf.value;
       lf.innerHTML = `<option value="all">すべての作品</option>` + state.mediaItems.map(m => `<option value="${m.id}">${escapeHtml(m.title)}</option>`).join('');
-      if (prevF) lf.value = prevF;
+      restoreSelectValue(lf, prevF, 'all');
 
       const dmSel = document.getElementById('dm-m-item');
       if (dmSel) {
@@ -8320,7 +9280,7 @@ JSON配列のみを出力してください。`;
         dmSel.innerHTML = ordered.length
           ? ordered.map(m => `<option value="${m.id}">[${m.mediaType === 'drama' ? 'ドラマ' : 'アニメ'}] ${escapeHtml(m.title)}（${m.currentEpisode}/${m.totalEpisodes}話）</option>`).join('')
           : `<option value="">作品を登録してください</option>`;
-        if (ordered.some(m => m.id === dmPrev)) dmSel.value = dmPrev;
+        restoreSelectValue(dmSel, dmPrev, ordered.length > 0 ? ordered[0].id : '');
       }
       renderMediaQuickChips();
     }
@@ -8338,7 +9298,10 @@ JSON配列のみを出力してください。`;
       const m = getMediaById(document.getElementById('m-select').value);
       const val = parseInt(document.getElementById('m-episodes').value, 10);
       if (m && !isNaN(val) && val > 0) {
-        const eps = ui.mediaInputMode === 'reached' ? Math.max(0, val - m.currentEpisode) : val;
+        const prevEp = Number(m.currentEpisode) || 0;
+        const nextEp = ui.mediaInputMode === 'reached' ? val : prevEp + val;
+        const clamped = m.totalEpisodes > 0 ? Math.min(m.totalEpisodes, nextEp) : nextEp;
+        const eps = Math.max(0, clamped - prevEp);
         if (eps > 0 && m.episodeMinutes) {
           document.getElementById('m-minutes').value = eps * m.episodeMinutes;
         }
@@ -8351,39 +9314,48 @@ JSON配列のみを出力してください。`;
       const val = parseInt(document.getElementById('m-episodes').value, 10);
       const el = document.getElementById('m-progress-preview');
       if (!m) { el.textContent = ''; return; }
+      const prevEp = Number(m.currentEpisode) || 0;
       if (isNaN(val) || val <= 0) {
-        const pct = m.totalEpisodes > 0 ? Math.min(100, Math.round((m.currentEpisode / m.totalEpisodes) * 100)) : 0;
-        el.textContent = `現在の進捗: ${m.currentEpisode} / ${m.totalEpisodes}話 (${pct}%) ｜ 1話約${m.episodeMinutes || 24}分`;
+        const pct = m.totalEpisodes > 0 ? Math.min(100, Math.round((prevEp / m.totalEpisodes) * 100)) : 0;
+        el.textContent = `現在の進捗: ${prevEp} / ${m.totalEpisodes}話 (${pct}%) ｜ 1話約${m.episodeMinutes || 24}分`;
         return;
       }
-      let added = val, nextEp = m.currentEpisode + val;
-      if (ui.mediaInputMode === 'reached') { nextEp = val; added = Math.max(0, val - m.currentEpisode); }
-      const clamped = Math.min(m.totalEpisodes || nextEp, nextEp);
+      let nextEp = prevEp + val;
+      if (ui.mediaInputMode === 'reached') nextEp = val;
+      const clamped = m.totalEpisodes > 0 ? Math.min(m.totalEpisodes, nextEp) : nextEp;
+      const actualAdded = Math.max(0, clamped - prevEp);
       const pct = m.totalEpisodes > 0 ? Math.min(100, Math.round((clamped / m.totalEpisodes) * 100)) : 0;
-      el.textContent = `記録後の進捗: ${clamped} / ${m.totalEpisodes}話 (${pct}%) ｜ 今回 +${added}話${clamped >= m.totalEpisodes && m.totalEpisodes > 0 ? ' 🎉 全話完走！' : ''}`;
+      el.textContent = `記録後の進捗: ${clamped} / ${m.totalEpisodes}話 (${pct}%) ｜ 今回 +${actualAdded}話${clamped >= m.totalEpisodes && m.totalEpisodes > 0 ? ' 🎉 全話完走！' : ''}`;
     }
 
     function recordMediaEntry({ dateStr, mediaId, rawEps, mode, minutes, note }) {
       const item = getMediaById(mediaId);
       if (!item) { showToast('対象の作品を選択してください', 'error'); return false; }
 
-      let added = rawEps, reached = item.currentEpisode + rawEps;
+      const prevEp = Number(item.currentEpisode) || 0;
+      let added = rawEps, reached = prevEp + rawEps;
       if (mode === 'reached') {
-        if (rawEps <= item.currentEpisode) { showToast(`現在の話数（${item.currentEpisode}話）より大きい値を入力してください`, 'error'); return false; }
-        added = rawEps - item.currentEpisode;
+        if (rawEps <= prevEp) { showToast(`現在の話数（${prevEp}話）より大きい値を入力してください`, 'error'); return false; }
+        added = rawEps - prevEp;
         reached = rawEps;
       }
       if (isNaN(added) || added <= 0) { showToast('見た話数を1以上で入力してください', 'error'); return false; }
 
-      const lvBefore = captureLevelSnapshot();
       const clamped = item.totalEpisodes > 0 ? Math.min(item.totalEpisodes, reached) : reached;
+      const actualAdded = clamped - prevEp;
+      if (actualAdded <= 0) {
+        showToast(item.totalEpisodes > 0 && prevEp >= item.totalEpisodes ? 'この作品はすでに全話に到達しています' : '見た話数を1以上で入力してください', 'error');
+        return false;
+      }
+
+      const lvBefore = captureLevelSnapshot();
       item.currentEpisode = clamped;
       if (item.status === 'plan') item.status = 'watching';
 
-      const finalMin = (!isNaN(minutes) && minutes > 0) ? minutes : added * (item.episodeMinutes || 24);
+      const finalMin = (!isNaN(minutes) && minutes > 0) ? minutes : actualAdded * (item.episodeMinutes || 24);
       state.mediaLogs.push({
         id: uid('ml'), date: dateStr, mediaId: item.id,
-        episodesWatched: added, reachedEpisode: clamped,
+        episodesWatched: actualAdded, reachedEpisode: clamped,
         minutes: finalMin, note: (note || '').trim(), createdAt: Date.now()
       });
 
@@ -8394,7 +9366,7 @@ JSON配列のみを出力してください。`;
       if (item.totalEpisodes > 0 && item.currentEpisode >= item.totalEpisodes && item.status !== 'completed') {
         openFinishItemModal('media', item.id, dateStr);
       } else {
-        showToast(`『${item.title}』+${added}話を記録しました`, 'rose');
+        showToast(`『${item.title}』+${actualAdded}話を記録しました`, 'rose');
       }
       notifyXpAndLevelChanges(lvBefore, 'media');
       return true;
@@ -8709,7 +9681,7 @@ JSON配列のみを出力してください。`;
         if (!el) return;
         const prev = el.value;
         el.innerHTML = opts;
-        if (prev && items.some(i => i.id === prev)) el.value = prev;
+        restoreSelectValue(el, prev, '');
       });
     }
 
@@ -9277,7 +10249,7 @@ JSON配列のみを出力してください。`;
                   <button class="btn btn-sm btn-danger-soft" style="min-height:26px;padding:1px 7px;" data-action="delete-workout" data-id="${escapeHtml(w.id)}">削除</button>
                 </div>
               </div>
-              <div class="tabular" style="font-size:12px;color:var(--text-secondary);">${escapeHtml(w.sets.map(s => `${s.weight}kg×${s.reps}`).join(' / '))}（計 ${an.volume.toLocaleString()}kg）</div>
+              <div class="tabular" style="font-size:12px;color:var(--text-secondary);">${escapeHtml(w.sets.map(s => `${formatSetWeightLabel(s.weight, w.exerciseId)}×${s.reps}`).join(' / '))}（計 ${an.volume.toLocaleString()}kg）</div>
             </div>`;
           }).join('');
 
@@ -9344,14 +10316,18 @@ JSON配列のみを出力してください。`;
     function addDayModalSetRow(w = null, r = null, m = '') {
       const c = document.getElementById('dm-sets-container');
       const existing = c.querySelectorAll('.set-row');
+      const exId = document.getElementById('dm-w-exercise')?.value || '';
+      const isBw = isBodyweightExercise(exId);
       if (w === null && existing.length > 0) {
         const last = existing[existing.length - 1];
         w = last.querySelector('.set-weight').value; r = last.querySelector('.set-reps').value;
+      } else if (w === null && isBw) {
+        w = 0;
       }
       const row = document.createElement('div');
       row.className = 'set-row';
       row.innerHTML = `<span class="set-num tabular">${existing.length + 1}</span>
-        <input type="number" step="0.5" min="0" inputmode="decimal" class="input set-weight tabular" placeholder="kg" value="${w !== null ? escapeHtml(w) : ''}">
+        <input type="number" step="0.5" min="${isBw ? -150 : 0}" inputmode="${isBw ? 'text' : 'decimal'}" class="input set-weight tabular" placeholder="${isBw ? '0=自重 / -15' : 'kg'}" value="${w !== null ? escapeHtml(w) : ''}">
         <input type="number" step="1" min="1" inputmode="numeric" class="input set-reps tabular" placeholder="回" value="${r !== null ? escapeHtml(r) : ''}">
         <input type="text" class="input set-memo-input" placeholder="メモ" value="${escapeHtml(m)}">
         <div style="display:flex;justify-content:flex-end;"><button type="button" class="btn btn-sm btn-danger-soft" style="min-height:34px;padding:0 8px;" onclick="removeSetRow(this)">✕</button></div>`;
@@ -9359,12 +10335,19 @@ JSON配列のみを出力してください。`;
     }
 
     function updateDayModalPrevWorkout() {
-      const prev = getLatestWorkoutForExercise(document.getElementById('dm-w-exercise').value);
+      const exId = document.getElementById('dm-w-exercise').value;
+      const isBw = isBodyweightExercise(exId);
+      document.querySelectorAll('#dm-sets-container .set-weight').forEach(inp => {
+        inp.setAttribute('min', isBw ? '-150' : '0');
+        inp.setAttribute('inputmode', isBw ? 'text' : 'decimal');
+        inp.setAttribute('placeholder', isBw ? '0=自重 / -15' : 'kg');
+      });
+      const prev = getLatestWorkoutForExercise(exId);
       const info = document.getElementById('dm-prev-info'), btn = document.getElementById('dm-copy-prev-btn');
       if (prev) {
-        info.innerHTML = `前回(${formatJapaneseDate(prev.date)}): <span class="tabular">${escapeHtml(prev.sets.map(s => `${s.weight}×${s.reps}`).join(' / '))}</span>`;
+        info.innerHTML = `前回(${formatJapaneseDate(prev.date)}): <span class="tabular">${escapeHtml(prev.sets.map(s => `${formatSetWeightLabel(s.weight, exId)}×${s.reps}`).join(' / '))}</span>`;
         btn.disabled = false;
-      } else { info.textContent = '前回記録なし（初回）'; btn.disabled = true; }
+      } else { info.textContent = isBw ? `前回記録なし（自重連動: 体重${getBodyWeightKg()}kg+入力値）` : '前回記録なし（初回）'; btn.disabled = true; }
     }
 
     function copyDayModalPrevWorkout() {
@@ -9377,7 +10360,7 @@ JSON配列のみを出力してください。`;
 
     function saveDayModalWorkout() {
       const dateStr = ui.dayModalDate, exId = document.getElementById('dm-w-exercise').value;
-      const sets = readSetsFromContainer('dm-sets-container');
+      const sets = readSetsFromContainer('dm-sets-container', exId);
       if (sets.length === 0) return showToast('回数を1セット以上入力してください', 'error');
       const lvBefore = captureLevelSnapshot();
       const prCheck = checkPotentialPR(exId, sets, dateStr);
@@ -9562,7 +10545,7 @@ JSON配列のみを出力してください。`;
       const ceEl = document.getElementById('custom-exercises-list');
       ceEl.innerHTML = state.customExercises.length === 0
         ? `<span style="font-size:12px;color:var(--text-muted);">カスタム種目はまだありません</span>`
-        : state.customExercises.map(e => `<span class="badge badge-cyan" style="padding:4px 9px;">${escapeHtml(e.name)} (${escapeHtml(e.part)}) <button type="button" style="background:none;border:none;color:inherit;cursor:pointer;font-weight:800;margin-left:3px;" data-action="delete-custom-ex" data-id="${escapeHtml(e.id)}">×</button></span>`).join('');
+        : state.customExercises.map(e => `<span class="badge badge-cyan" style="padding:4px 9px;">${e.isBodyweight ? '🤸 ' : ''}${escapeHtml(e.name)} (${escapeHtml(e.part)}${e.isBodyweight ? '・自重' : ''}) <button type="button" style="background:none;border:none;color:inherit;cursor:pointer;font-weight:800;margin-left:3px;" data-action="delete-custom-ex" data-id="${escapeHtml(e.id)}">×</button></span>`).join('');
     }
 
     function savePersonalGoals() {
@@ -9586,6 +10569,7 @@ JSON配列のみを出力してください。`;
        ========================================================================= */
     let gasSyncTimer = null;
     let gasSyncInFlight = false;
+    let gasSyncPending = false;
 
     function buildSafeExportState() {
       return {
@@ -9782,7 +10766,8 @@ JSON配列のみを出力してください。`;
         const ex = getExerciseById(w.exerciseId);
         const isPR = prBySessionId[w.id]?.isPR ? 'PR' : '';
         w.sets.forEach((s, i) => {
-          rows.push([w.date, DOW_LABELS[getDowIndex(w.date)], ex.part, ex.name, i + 1, s.weight, s.reps, Math.round(s.weight * s.reps * 10) / 10, calcEpley1RM(s.weight, s.reps), isPR, s.memo || '']);
+          const effW = getEffectiveSetWeight(s.weight, w.exerciseId);
+          rows.push([w.date, DOW_LABELS[getDowIndex(w.date)], ex.part, ex.name, i + 1, s.weight, s.reps, Math.round(effW * s.reps * 10) / 10, calcEpley1RM(effW, s.reps), isPR, s.memo || '']);
         });
       });
       return rows;
@@ -9943,11 +10928,16 @@ JSON配列のみを出力してください。`;
       lastCloudMetaCheckAt = now;
 
       try {
-        const sep = url.includes('?') ? '&' : '?';
-        const metaUrl = `${url}${sep}action=meta${token ? '&token=' + encodeURIComponent(token) : ''}`;
-        const res = await fetchWithTimeout(metaUrl, { method: 'GET' }, 10000);
+        // トークンのURL露出を防ぐためPOSTのJSONボディ（text/plain）で送信
+        const res = await fetchWithTimeout(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'meta', token })
+        }, 10000);
         if (!res.ok) return false;
-        const data = await res.json();
+        const rawText = await res.text();
+        let data = null;
+        try { data = JSON.parse(rawText); } catch (e) { return false; }
         if (!data || data.ok === false || !data.hasData || !data.updatedAt) return false;
 
         const localKnown = state.gasConfig?.lastServerUpdatedAt || '';
@@ -10002,8 +10992,14 @@ JSON配列のみを出力してください。`;
         if (!silent) showToast('有効なHTTPS URLを入力してください', 'error');
         return false;
       }
-      if (gasSyncInFlight) return false;
+      if (gasSyncInFlight) {
+        // 連続操作時の2回目の変更を落とさないよう保留フラグを立てて完了後に再送する
+        gasSyncPending = true;
+        if (!silent) showToast('同期処理中のため、完了後に最新データを自動で再同期します', 'info', 3000);
+        return false;
+      }
       gasSyncInFlight = true;
+      let pushSucceeded = false;
 
       if (!silent) {
         state.gasConfig = { ...(state.gasConfig || {}), webAppUrl: url, secretToken: token };
@@ -10051,6 +11047,7 @@ JSON配列のみを出力してください。`;
         try { data = JSON.parse(rawText); } catch (e) {}
 
         if (data && data.conflict) {
+          gasSyncPending = false;
           state.gasConfig = {
             ...(state.gasConfig || {}),
             lastSyncStatus: '競合あり（クラウドに新しいデータがあります）'
@@ -10078,12 +11075,14 @@ JSON配列のみを出力してください。`;
           lastServerUpdatedAt: syncedAt,
           lastSyncStatus: 'ok'
         };
+        pushSucceeded = true;
         hideCloudSyncBanner();
         saveState(true);
         if (ui.activeTab === 'settings') renderSettingsTab();
         if (!silent) showToast('☁️ Googleスプレッドシートへ同期しました！', 'success', 4000);
         return true;
       } catch (err) {
+        gasSyncPending = false;
         state.gasConfig = {
           ...(state.gasConfig || {}),
           lastSyncStatus: `エラー: ${err.message || '通信失敗'}`
@@ -10096,6 +11095,10 @@ JSON配列のみを出力してください。`;
       } finally {
         gasSyncInFlight = false;
         if (btn && !silent) { btn.disabled = false; btn.textContent = '📤 今すぐ同期 (Push)'; }
+        if (pushSucceeded && gasSyncPending) {
+          gasSyncPending = false;
+          setTimeout(() => { syncPushToGas(true); }, 250);
+        }
       }
     }
 
@@ -10113,10 +11116,15 @@ JSON配列のみを出力してください。`;
       if (btn) { btn.disabled = true; btn.textContent = '⏳ 取得中...'; }
 
       try {
-        const sep = url.includes('?') ? '&' : '?';
-        const pullUrl = `${url}${sep}action=pull${token ? '&token=' + encodeURIComponent(token) : ''}`;
-        const res = await fetchWithTimeout(pullUrl, { method: 'GET' }, 18000);
-        const data = await res.json();
+        // トークンのURL露出を防ぐためPOSTのJSONボディ（text/plain）で送信
+        const res = await fetchWithTimeout(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'pull', token })
+        }, 18000);
+        const rawText = await res.text();
+        let data = null;
+        try { data = JSON.parse(rawText); } catch (e) {}
         if (!res.ok || !data || data.ok === false || !data.state) {
           throw new Error(data?.error || 'スプレッドシートに同期データが見つかりません');
         }
@@ -10171,6 +11179,10 @@ JSON配列のみを出力してください。`;
             gasConfig: keepGas
           };
           cachedAiEvalReport = null;
+          if (ui.editingWorkoutId) cancelWorkoutEdit();
+          ui.lastQuickDsLogId = null;
+          ui.pendingAiQuickLog = null;
+          if (typeof clearParsedQuickLog === 'function') clearParsedQuickLog();
           hideCloudSyncBanner();
           saveState(true);
           renderAll();
@@ -10196,7 +11208,7 @@ JSON配列のみを出力してください。`;
 
     function getGasTemplateCode() {
       const tokenVal = (state.gasConfig?.secretToken || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
-      return `// 筋トレ＆読書・映像・DSログ｜Googleスプレッドシート自動同期 GASスクリプト（競合ロック＆コンディション対応）
+      return `// 筋トレ＆読書・映像・DSログ｜Googleスプレッドシート自動同期 GASスクリプト（排他ロック・POST認証統一・コンディション対応）
 // 手順: 1) スプレッドシートの「拡張機能 → Apps Script」に貼り付け保存
 //       2)「デプロイ → 新しいデプロイ → ウェブアプリ（アクセス権: 全員）」で発行されたURLをアプリへ登録
 //       ※更新時は必ず「デプロイを管理 → 編集 → バージョン: 新バージョン → デプロイ」を実行してください
@@ -10237,12 +11249,42 @@ function readRawMeta(ss) {
 }
 
 function doPost(e) {
+  let lock = null;
+  let locked = false;
   try {
     const body = JSON.parse(e.postData && e.postData.contents ? e.postData.contents : '{}');
     if (!verifyToken(body.token)) {
       return jsonResponse({ ok: false, error: 'トークンが一致しません' });
     }
+
+    // 排他ロック：複数端末の同時アクセスでシート更新が交錯して壊れるのを防止
+    lock = LockService.getScriptLock();
+    locked = lock.tryLock(15000);
+    if (!locked) {
+      return jsonResponse({ ok: false, busy: true, error: '別端末からの同期処理中です。数秒後に再試行してください' });
+    }
+
     const ss = SpreadsheetApp.getActiveSpreadsheet();
+    const action = body.action || 'push';
+
+    if (action === 'meta') {
+      const meta = readRawMeta(ss);
+      if (!meta || !meta.updatedAt) {
+        return jsonResponse({ ok: true, hasData: false, updatedAt: '', summary: null });
+      }
+      return jsonResponse({ ok: true, hasData: true, updatedAt: meta.updatedAt, summary: meta.summary || null });
+    }
+
+    if (action === 'pull') {
+      const rawSheet = ss.getSheetByName('RAW_STATE');
+      if (!rawSheet) return jsonResponse({ ok: false, error: 'RAW_STATEシートがまだありません' });
+      const meta = readRawMeta(ss);
+      if (!meta) return jsonResponse({ ok: false, error: '保存データが空です' });
+      const count = Number(meta.chunks) || 0;
+      const values = count > 0 ? rawSheet.getRange(2, 1, count, 1).getValues() : [];
+      const joined = values.map(function(r) { return r[0] || ''; }).join('');
+      return jsonResponse({ ok: true, updatedAt: meta.updatedAt || '', state: JSON.parse(joined) });
+    }
 
     // 楽観的ロック：クラウド側に別端末からの新しい更新があれば上書きを停止
     const existingMeta = readRawMeta(ss);
@@ -10292,37 +11334,16 @@ function doPost(e) {
     return jsonResponse({ ok: true, updatedAt: updatedAt });
   } catch (err) {
     return jsonResponse({ ok: false, error: String(err && err.message ? err.message : err) });
+  } finally {
+    if (locked && lock) {
+      try { lock.releaseLock(); } catch (e) {}
+    }
   }
 }
 
 function doGet(e) {
-  try {
-    const params = (e && e.parameter) || {};
-    if (!verifyToken(params.token)) {
-      return jsonResponse({ ok: false, error: 'トークンが一致しません' });
-    }
-    const ss = SpreadsheetApp.getActiveSpreadsheet();
-    if (params.action === 'meta') {
-      const meta = readRawMeta(ss);
-      if (!meta || !meta.updatedAt) {
-        return jsonResponse({ ok: true, hasData: false, updatedAt: '', summary: null });
-      }
-      return jsonResponse({ ok: true, hasData: true, updatedAt: meta.updatedAt, summary: meta.summary || null });
-    }
-    if (params.action === 'pull') {
-      const rawSheet = ss.getSheetByName('RAW_STATE');
-      if (!rawSheet) return jsonResponse({ ok: false, error: 'RAW_STATEシートがまだありません' });
-      const meta = readRawMeta(ss);
-      if (!meta) return jsonResponse({ ok: false, error: '保存データが空です' });
-      const count = Number(meta.chunks) || 0;
-      const values = count > 0 ? rawSheet.getRange(2, 1, count, 1).getValues() : [];
-      const joined = values.map(function(r) { return r[0] || ''; }).join('');
-      return jsonResponse({ ok: true, updatedAt: meta.updatedAt || '', state: JSON.parse(joined) });
-    }
-    return jsonResponse({ ok: true, status: 'ready' });
-  } catch (err) {
-    return jsonResponse({ ok: false, error: String(err && err.message ? err.message : err) });
-  }
+  // トークンのURL露出を防ぐため、meta/pull/pushはすべてdoPostのJSONボディで統一
+  return jsonResponse({ ok: true, status: 'ready' });
 }`;
     }
 
@@ -10469,6 +11490,10 @@ function doGet(e) {
                 gasConfig: keepGas
               };
               cachedAiEvalReport = null;
+              if (ui.editingWorkoutId) cancelWorkoutEdit();
+              ui.lastQuickDsLogId = null;
+              ui.pendingAiQuickLog = null;
+              if (typeof clearParsedQuickLog === 'function') clearParsedQuickLog();
               saveState(); renderAll();
               showToast('JSONデータを読み込みました', 'success');
             }
@@ -10480,7 +11505,18 @@ function doGet(e) {
       reader.readAsText(file, 'UTF-8');
     }
 
-    function csvEscape(v) { return `"${(v === null || v === undefined ? '' : String(v)).replace(/"/g, '""')}"`; }
+    function csvEscape(v) {
+      if (v === null || v === undefined) return '""';
+      if (typeof v === 'number') {
+        return Number.isFinite(v) ? `"${String(v)}"` : '""';
+      }
+      let s = String(v);
+      // Excel等の数式インジェクション対策（先頭が = + - @ 等ならシングルクォートを付与）
+      if (/^[=+\-@\t\r]/.test(s)) {
+        s = `'${s}`;
+      }
+      return `"${s.replace(/"/g, '""')}"`;
+    }
 
     function exportCSV(kind) {
       const today = getTodayStr(), BOM = '\uFEFF';
@@ -10536,6 +11572,10 @@ function doGet(e) {
         state.bodyWeightKg = keepBw;
         state.weeklyGoalDays = keepWg;
         cachedAiEvalReport = null;
+        if (ui.editingWorkoutId) cancelWorkoutEdit();
+        ui.lastQuickDsLogId = null;
+        ui.pendingAiQuickLog = null;
+        if (typeof clearParsedQuickLog === 'function') clearParsedQuickLog();
         saveState(); ui.selectedMonth = getMonthKey(getTodayStr()); renderAll();
         showToast('初期サンプルデータに戻しました', 'info');
       });
@@ -10549,6 +11589,12 @@ function doGet(e) {
         state.dsItems = []; state.dsLogs = []; state.dsAiEval = null; state.dsEvalHistory = []; state.dsPeakLevel = 1;
         state.dayMemos = {}; state.dayConditions = {}; state.restDays = []; state.customExercises = [];
         cachedAiEvalReport = null;
+        ui.workoutPartFilter = 'すべて';
+        ui.workoutChartExerciseId = 'ex-bench';
+        ui.lastQuickDsLogId = null;
+        ui.pendingAiQuickLog = null;
+        if (typeof clearParsedQuickLog === 'function') clearParsedQuickLog();
+        cancelWorkoutEdit();
         saveState(); renderAll();
         showToast('すべてのデータを消去しました', 'info');
       });
@@ -10602,6 +11648,15 @@ function doGet(e) {
       if (action === 'delete-custom-ex') return deleteCustomExercise(ds.id);
       if (action === 'apply-book-cand') return applyBookCandidate(parseInt(ds.idx, 10) || 0, false);
       if (action === 'apply-media-cand') return applyMediaCandidate(parseInt(ds.idx, 10) || 0, false);
+      if (action === 'toggle-quick-item') {
+        const kind = ds.kind;
+        const idx = parseInt(ds.idx, 10);
+        if (ui.pendingAiQuickLog && Array.isArray(ui.pendingAiQuickLog[kind]) && ui.pendingAiQuickLog[kind][idx]) {
+          ui.pendingAiQuickLog[kind][idx].enabled = !ui.pendingAiQuickLog[kind][idx].enabled;
+          renderAiQuickPreview();
+        }
+        return;
+      }
       if (action === 'star-pick') {
         const val = parseInt(ds.val, 10) || 0;
         if (ds.target === 'book') return setBookModalRating(val);
@@ -10674,6 +11729,17 @@ function doGet(e) {
       } catch (e) {}
     }
 
+    function registerServiceWorker() {
+      try {
+        if (!('serviceWorker' in navigator) || !navigator.serviceWorker || typeof navigator.serviceWorker.register !== 'function') return;
+        const proto = location && location.protocol;
+        const host = location && location.hostname;
+        if (proto === 'https:' || host === 'localhost' || host === '127.0.0.1') {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        }
+      } catch (e) {}
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
       setupDelegatedEvents();
       generateAppleTouchIconPng();
@@ -10681,6 +11747,7 @@ function doGet(e) {
       updateTimerUI();
       checkPwaStandaloneTip();
       checkCloudUpdateOnStartup(true);
+      registerServiceWorker();
     });
   </script>
 </body>
