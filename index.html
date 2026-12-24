@@ -52,6 +52,11 @@
       --rose-bg: rgba(251, 113, 133, 0.14);
       --rose-border: rgba(251, 113, 133, 0.38);
 
+      --violet: #c084fc;
+      --violet-strong: #a855f7;
+      --violet-bg: rgba(192, 132, 252, 0.14);
+      --violet-border: rgba(192, 132, 252, 0.40);
+
       --gold: #fbbf24;
       --gold-strong: #f59e0b;
       --gold-bg: rgba(251, 191, 36, 0.15);
@@ -103,6 +108,11 @@
       --rose-strong: #be123c;
       --rose-bg: rgba(225, 29, 72, 0.10);
       --rose-border: rgba(225, 29, 72, 0.30);
+
+      --violet: #7c3aed;
+      --violet-strong: #6d28d9;
+      --violet-bg: rgba(124, 58, 237, 0.10);
+      --violet-border: rgba(124, 58, 237, 0.32);
 
       --gold: #b45309;
       --gold-strong: #d97706;
@@ -191,6 +201,7 @@
     .nav-btn.active .nav-icon-workout { color: var(--cyan); }
     .nav-btn.active .nav-icon-reading { color: var(--emerald); }
     .nav-btn.active .nav-icon-media { color: var(--rose); }
+    .nav-btn.active .nav-icon-ds { color: var(--violet); }
     .nav-btn.active .nav-icon-levels { color: var(--gold); }
     .nav-btn.active .nav-icon-settings { color: var(--text-primary); }
 
@@ -231,11 +242,11 @@
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .mobile-header-actions {
-      display: flex; align-items: center; gap: 5px; flex-shrink: 0;
+      display: flex; align-items: center; gap: 4px; flex-shrink: 0;
     }
     .mobile-header-actions .badge { padding: 2px 6px; font-size: 10.5px; }
-    .mobile-header-actions .btn-icon { min-width: 32px; min-height: 32px; }
-    .mobile-header-actions .btn-sm { min-height: 32px; padding: 4px 8px; font-size: 11.5px; }
+    .mobile-header-actions .btn-icon { min-width: 30px; min-height: 30px; font-size: 13px; }
+    .mobile-header-actions .btn-sm { min-height: 30px; padding: 3px 7px; font-size: 11px; }
 
     .main-wrap {
       flex: 1; min-width: 0; display: flex; flex-direction: column;
@@ -248,7 +259,7 @@
     .main-container { width: 100%; max-width: 1280px; margin: 0 auto; padding: 16px 14px; }
     @media (min-width: 900px) { .main-container { padding: 26px 30px; } }
 
-    /* スマホ下部固定ナビ（6タブ） */
+    /* スマホ下部固定ナビ（6タブ：設定は上部ヘッダーへ配置） */
     .bottom-nav {
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
       display: grid; grid-template-columns: repeat(6, 1fr);
@@ -274,6 +285,7 @@
     .bottom-nav-btn[data-tab="workout"].active::before { background: var(--cyan); }
     .bottom-nav-btn[data-tab="reading"].active::before { background: var(--emerald); }
     .bottom-nav-btn[data-tab="media"].active::before { background: var(--rose); }
+    .bottom-nav-btn[data-tab="ds"].active::before { background: var(--violet); }
     .bottom-nav-btn[data-tab="levels"].active::before { background: var(--gold); }
     .bottom-nav-btn[data-tab="settings"].active::before { background: var(--text-secondary); }
 
@@ -335,6 +347,9 @@
     .btn-rose { background: var(--rose-strong); border-color: var(--rose-strong); color: #ffffff; }
     .btn-rose:hover { filter: brightness(1.08); background: var(--rose-strong); }
 
+    .btn-violet { background: var(--violet-strong); border-color: var(--violet-strong); color: #ffffff; }
+    .btn-violet:hover { filter: brightness(1.08); background: var(--violet-strong); }
+
     .btn-gold { background: var(--gold-strong); border-color: var(--gold-strong); color: #1f1300; }
     .btn-gold:hover { filter: brightness(1.08); background: var(--gold-strong); }
 
@@ -346,6 +361,9 @@
 
     .btn-rose-soft { background: var(--rose-bg); border-color: var(--rose-border); color: var(--rose); }
     .btn-rose-soft:hover { background: rgba(251, 113, 133, 0.22); }
+
+    .btn-violet-soft { background: var(--violet-bg); border-color: var(--violet-border); color: var(--violet); }
+    .btn-violet-soft:hover { background: rgba(192, 132, 252, 0.24); }
 
     .btn-gold-soft { background: var(--gold-bg); border-color: var(--gold-border); color: var(--gold); }
     .btn-gold-soft:hover { background: rgba(251, 191, 36, 0.24); }
@@ -365,6 +383,7 @@
     .badge-cyan { background: var(--cyan-bg); color: var(--cyan); border: 1px solid var(--cyan-border); }
     .badge-emerald { background: var(--emerald-bg); color: var(--emerald); border: 1px solid var(--emerald-border); }
     .badge-rose { background: var(--rose-bg); color: var(--rose); border: 1px solid var(--rose-border); }
+    .badge-violet { background: var(--violet-bg); color: var(--violet); border: 1px solid var(--violet-border); }
     .badge-gold { background: var(--gold-bg); color: var(--gold); border: 1px solid var(--gold-border); }
     .badge-neutral { background: var(--bg-subtle); color: var(--text-secondary); border: 1px solid var(--border); }
 
@@ -385,6 +404,7 @@
     .input:focus, .select:focus, .textarea:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px var(--cyan-bg); }
     .reading-theme .input:focus, .reading-theme .select:focus, .reading-theme .textarea:focus { border-color: var(--emerald); box-shadow: 0 0 0 3px var(--emerald-bg); }
     .media-theme .input:focus, .media-theme .select:focus, .media-theme .textarea:focus { border-color: var(--rose); box-shadow: 0 0 0 3px var(--rose-bg); }
+    .ds-theme .input:focus, .ds-theme .select:focus, .ds-theme .textarea:focus { border-color: var(--violet); box-shadow: 0 0 0 3px var(--violet-bg); }
 
     .input-with-action {
       display: flex; gap: 8px; align-items: stretch;
@@ -420,6 +440,7 @@
     .chip.active-cyan { background: var(--cyan-bg); color: var(--cyan); border-color: var(--cyan-border); }
     .chip.active-emerald { background: var(--emerald-bg); color: var(--emerald); border-color: var(--emerald-border); }
     .chip.active-rose { background: var(--rose-bg); color: var(--rose); border-color: var(--rose-border); }
+    .chip.active-violet { background: var(--violet-bg); color: var(--violet); border-color: var(--violet-border); }
     .chip.active-gold { background: var(--gold-bg); color: var(--gold); border-color: var(--gold-border); }
 
     /* =========================================
@@ -432,6 +453,8 @@
 
     .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; height: 100%; }
     @media (max-width: 440px) { .kpi-grid { grid-template-columns: 1fr; } }
+    .kpi-card.kpi-span-2 { grid-column: span 2; }
+    @media (max-width: 440px) { .kpi-card.kpi-span-2 { grid-column: span 1; } }
 
     .kpi-card {
       background: var(--bg-surface); border: 1px solid var(--border);
@@ -469,6 +492,7 @@
     .cal-cell.status-workout { background: var(--cyan-bg); border-color: var(--cyan-border); color: var(--cyan); }
     .cal-cell.status-reading { background: var(--emerald-bg); border-color: var(--emerald-border); color: var(--emerald); }
     .cal-cell.status-media { background: var(--rose-bg); border-color: var(--rose-border); color: var(--rose); }
+    .cal-cell.status-ds { background: var(--violet-bg); border-color: var(--violet-border); color: var(--violet); }
     .cal-cell.status-multi { background: var(--gold-bg); border-color: var(--gold-border); color: var(--gold); }
     .cal-cell.is-today { box-shadow: inset 0 0 0 2px var(--text-primary); }
 
@@ -490,7 +514,7 @@
       border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--bg-surface);
     }
 
-    .daily-table { width: 100%; border-collapse: separate; border-spacing: 0; min-width: 920px; }
+    .daily-table { width: 100%; border-collapse: separate; border-spacing: 0; min-width: 1080px; }
     .daily-table th {
       text-align: left; font-size: 12px; font-weight: 700; color: var(--text-secondary);
       background: var(--bg-elevated); padding: 11px 12px; border-bottom: 1px solid var(--border); white-space: nowrap;
@@ -511,6 +535,7 @@
     .status-strip.workout { background: var(--cyan); }
     .status-strip.reading { background: var(--emerald); }
     .status-strip.media { background: var(--rose); }
+    .status-strip.ds { background: var(--violet); }
     .status-strip.multi { background: var(--gold); }
 
     .dow-sun { color: #f87171; }
@@ -709,14 +734,14 @@
     .modal-title { margin: 0; font-size: 17px; font-weight: 800; }
 
     .modal-tabs {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px;
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px;
       margin-bottom: 16px; background: var(--bg-elevated); padding: 4px;
       border-radius: var(--radius-sm); border: 1px solid var(--border);
     }
     .modal-tab-btn {
-      padding: 8px 4px; border: none; border-radius: 6px;
+      padding: 8px 2px; border: none; border-radius: 6px;
       background: transparent; color: var(--text-secondary);
-      font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap;
+      font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
     }
     .modal-tab-btn.active { background: var(--bg-surface); color: var(--text-primary); box-shadow: var(--shadow-sm); }
 
@@ -735,6 +760,7 @@
     .toast.success { border-color: var(--emerald); }
     .toast.info { border-color: var(--cyan); }
     .toast.rose { border-color: var(--rose); }
+    .toast.violet { border-color: var(--violet); box-shadow: 0 8px 28px rgba(168, 85, 247, 0.24); }
     .toast.error { border-color: var(--danger); }
     @keyframes toastIn { from { opacity: 0; transform: translateX(18px); } to { opacity: 1; transform: translateX(0); } }
 
@@ -744,10 +770,10 @@
     .star-pick-btn.lit { color: var(--gold); }
 
     /* =========================================
-       レベル＆XPシステム・AIレベル査定
+       レベル＆XPシステム・AIレベル査定・4軸レーダー
        ========================================= */
     .level-banner {
-      background: linear-gradient(135deg, rgba(251, 191, 36, 0.11), rgba(34, 211, 238, 0.08) 52%, rgba(251, 113, 133, 0.09));
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.11), rgba(34, 211, 238, 0.08) 40%, rgba(192, 132, 252, 0.11) 75%, rgba(251, 113, 133, 0.08));
       border: 1px solid var(--gold-border);
       border-radius: var(--radius-lg);
       padding: 15px 18px;
@@ -756,6 +782,31 @@
       gap: 12px;
       box-shadow: var(--shadow-sm);
     }
+
+    .level-banner-body {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      align-items: center;
+    }
+    @media (min-width: 820px) {
+      .level-banner-body { grid-template-columns: 1fr 188px; }
+    }
+
+    .home-mini-radar {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      border-radius: var(--radius-md);
+      background: rgba(15, 23, 42, 0.28);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: border-color 0.14s ease, transform 0.1s ease;
+    }
+    [data-theme="light"] .home-mini-radar { background: rgba(255, 255, 255, 0.65); }
+    .home-mini-radar:hover { border-color: var(--violet-border); transform: translateY(-1px); }
 
     .level-banner-top {
       display: flex;
@@ -784,15 +835,18 @@
 
     .level-mini-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 9px;
     }
-    @media (max-width: 640px) {
+    @media (max-width: 860px) {
+      .level-mini-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 460px) {
       .level-mini-grid { grid-template-columns: 1fr; }
     }
 
     .level-mini-card {
-      padding: 10px 12px;
+      padding: 10px 11px;
       border-radius: var(--radius-md);
       background: var(--bg-surface);
       border: 1px solid var(--border);
@@ -820,6 +874,7 @@
     .xp-bar-fill.cyan { background: linear-gradient(90deg, #06b6d4, #22d3ee); }
     .xp-bar-fill.emerald { background: linear-gradient(90deg, #10b981, #34d399); }
     .xp-bar-fill.rose { background: linear-gradient(90deg, #f43f5e, #fb7185); }
+    .xp-bar-fill.violet { background: linear-gradient(90deg, #9333ea, #c084fc); }
 
     .level-hero-grid {
       display: grid;
@@ -974,10 +1029,13 @@
     }
     .norma-checks {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 8px;
     }
-    @media (max-width: 640px) {
+    @media (max-width: 960px) {
+      .norma-checks { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 520px) {
       .norma-checks { grid-template-columns: 1fr; }
     }
     .norma-check-item {
@@ -1057,6 +1115,57 @@
       color: var(--cyan);
     }
     .quick-tap-btn.cyan:hover { background: rgba(34, 211, 238, 0.25); }
+    .quick-tap-btn.violet {
+      background: var(--violet-bg);
+      border-color: var(--violet-border);
+      color: var(--violet);
+    }
+    .quick-tap-btn.violet:hover { background: rgba(192, 132, 252, 0.26); }
+
+    /* データサイエンス 5軸スキル査定・着火バー */
+    .ds-hero-card {
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.16), var(--bg-surface) 55%, rgba(34, 211, 238, 0.08));
+      border: 1.5px solid var(--violet-border);
+    }
+    .ds-axis-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 9px;
+    }
+    .ds-axis-card {
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .ds-ignition-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 9px;
+    }
+    .ds-ignition-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--violet-bg);
+      border: 1.5px solid var(--violet-border);
+      color: var(--text-primary);
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    .ds-ignition-btn:hover { background: rgba(192, 132, 252, 0.24); border-color: var(--violet); }
+    .ds-ignition-btn:active { transform: scale(0.98); }
+    .book-spine.ds-active { background: var(--violet); }
+    .book-spine.ds-done { background: var(--gold); }
+    .book-spine.ds-plan { background: var(--text-muted); }
+    .progress-fill.ds { background: var(--violet); }
 
     .clone-menu-bar {
       padding: 11px 13px;
@@ -1146,7 +1255,7 @@
       outline: 1.5px solid var(--gold);
     }
 
-    /* 草の色階調（総合=GitHubエメラルド / 筋トレ=シアン / 読書=エメラルド / 映像=ローズ） */
+    /* 草の色階調（総合=GitHubエメラルド / 筋トレ=シアン / 読書=エメラルド / 映像=ローズ / DS=バイオレット） */
     .grass-all .lv-1 { background: rgba(16, 185, 129, 0.30); border-color: rgba(16, 185, 129, 0.38); }
     .grass-all .lv-2 { background: rgba(16, 185, 129, 0.56); border-color: rgba(16, 185, 129, 0.65); }
     .grass-all .lv-3 { background: rgba(52, 211, 153, 0.84); border-color: rgba(52, 211, 153, 0.92); }
@@ -1166,6 +1275,11 @@
     .grass-media .lv-2 { background: rgba(251, 113, 133, 0.54); border-color: rgba(251, 113, 133, 0.65); }
     .grass-media .lv-3 { background: rgba(244, 63, 94, 0.82); border-color: rgba(251, 113, 133, 0.92); }
     .grass-media .lv-4 { background: #fb7185; border-color: #fda4af; }
+
+    .grass-ds .lv-1 { background: rgba(192, 132, 252, 0.28); border-color: rgba(192, 132, 252, 0.40); }
+    .grass-ds .lv-2 { background: rgba(192, 132, 252, 0.54); border-color: rgba(192, 132, 252, 0.68); }
+    .grass-ds .lv-3 { background: rgba(168, 85, 247, 0.84); border-color: rgba(192, 132, 252, 0.92); }
+    .grass-ds .lv-4 { background: #c084fc; border-color: #d8b4fe; }
 
     .grass-footer {
       display: flex;
@@ -1351,6 +1465,10 @@
           <svg class="nav-icon-media" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="2"/><polygon points="10 8 15 11 10 14 10 8"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="18" x2="12" y2="21"/></svg>
           アニメ・ドラマ
         </button>
+        <button class="nav-btn" data-tab="ds" onclick="switchTab('ds')">
+          <svg class="nav-icon-ds" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.31"/><path d="M14 9.3V2"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/><path d="M5.52 16h12.96"/></svg>
+          データサイエンス
+        </button>
         <button class="nav-btn" data-tab="levels" onclick="switchTab('levels')">
           <svg class="nav-icon-levels" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
           レベル・AI査定
@@ -1396,17 +1514,18 @@
       <!-- スマホ上部ヘッダー -->
       <header class="mobile-header">
         <div class="mobile-header-brand">
-          <div class="brand-icon" style="width:28px;height:28px;border-radius:7px;">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+          <div class="brand-icon" style="width:26px;height:26px;border-radius:7px;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
               <path d="M3 8h2v8H3V8zm16 0h2v8h-2V8zM6 6h2v12H6V6zm10 0h2v12h-2V6zM8 11h8v2H8v-2z" fill="var(--cyan)"/>
             </svg>
           </div>
-          <span class="mobile-header-title">筋トレ＆読書・映像</span>
+          <span class="mobile-header-title">習慣＆DSログ</span>
         </div>
         <div class="mobile-header-actions">
           <span class="badge badge-gold tabular" id="mobile-overall-lv" style="cursor:pointer;" onclick="switchTab('levels')">⭐ Lv.1</span>
           <span class="badge badge-neutral tabular" id="mobile-streak-badge">🔥 0日</span>
           <button class="btn btn-icon btn-sm" id="mobile-theme-btn" onclick="toggleTheme()" aria-label="テーマ切替">☀️</button>
+          <button class="btn btn-icon btn-sm" onclick="switchTab('settings')" aria-label="AI・データ設定" title="AI・データ設定">⚙️</button>
           <button class="btn btn-sm btn-gold" onclick="openDayModal(getTodayStr(), 'quick')">＋追加</button>
         </div>
       </header>
@@ -1419,7 +1538,7 @@
           <div class="page-header">
             <div>
               <h1 class="page-title" id="heading-home">日別テーブル</h1>
-              <p class="page-subtitle">筋トレ・読書・アニメ・ドラマの毎日を1行で一覧管理</p>
+              <p class="page-subtitle">筋トレ・読書・アニメ/ドラマ・データサイエンスの4軸を毎日一覧管理</p>
             </div>
             <button class="btn btn-gold" id="btn-quick-add-today" onclick="openDayModal(getTodayStr(), 'quick')">
               ＋ 今日の記録をサクッと追加
@@ -1430,10 +1549,10 @@
             <!-- 今日のノルマ達成チェックカード（超低ハードル継続UI） -->
             <div class="norma-card" id="home-daily-norma"></div>
 
-            <!-- 総合レベル＆3科目XPサマリーバナー -->
+            <!-- 総合レベル＆4科目XP＋ミニ4角形レーダーバナー -->
             <div class="level-banner" id="home-level-banner"></div>
 
-            <!-- 上部ダッシュボード：4 KPI + 簡易月間カレンダー -->
+            <!-- 上部ダッシュボード：5 KPI + 簡易月間カレンダー -->
             <div class="home-top-grid">
               <div class="kpi-grid">
                 <div class="kpi-card">
@@ -1457,12 +1576,19 @@
                     <div class="kpi-sub tabular" id="kpi-media-sub">完走 0本 / 0分</div>
                   </div>
                 </div>
-                <div class="kpi-card">
-                  <div class="kpi-label"><span class="kpi-dot" style="background:var(--gold);"></span>連続ストリーク</div>
+                <div class="kpi-card" style="cursor:pointer;" onclick="switchTab('ds')" title="データサイエンスタブを開く">
+                  <div class="kpi-label"><span class="kpi-dot" style="background:var(--violet);"></span>今月のDS実践</div>
                   <div>
-                    <div class="kpi-main tabular" style="color:var(--gold);" id="kpi-streak-days">0<span class="kpi-unit">日</span></div>
+                    <div class="kpi-main tabular" style="color:var(--violet);" id="kpi-ds-days">0<span class="kpi-unit">日</span></div>
+                    <div class="kpi-sub tabular" id="kpi-ds-sub">記録 0件 / 達成 0件</div>
+                  </div>
+                </div>
+                <div class="kpi-card kpi-span-2" style="flex-direction:row;align-items:center;">
+                  <div>
+                    <div class="kpi-label"><span class="kpi-dot" style="background:var(--gold);"></span>連続ストリーク</div>
                     <div class="kpi-sub tabular" id="kpi-streak-sub">最長 0日 / 複数達成 0日</div>
                   </div>
+                  <div class="kpi-main tabular" style="color:var(--gold);" id="kpi-streak-days">0<span class="kpi-unit">日</span></div>
                 </div>
               </div>
 
@@ -1477,6 +1603,7 @@
                     <span class="cal-legend-item"><span class="cal-swatch" style="background:var(--cyan);"></span>筋トレ</span>
                     <span class="cal-legend-item"><span class="cal-swatch" style="background:var(--emerald);"></span>読書</span>
                     <span class="cal-legend-item"><span class="cal-swatch" style="background:var(--rose);"></span>映像</span>
+                    <span class="cal-legend-item"><span class="cal-swatch" style="background:var(--violet);"></span>DS</span>
                     <span class="cal-legend-item"><span class="cal-swatch" style="background:var(--gold);"></span>複数達成</span>
                   </div>
                 </div>
@@ -1496,6 +1623,7 @@
                   <button class="chip" data-grass="workout" onclick="setHeatmapFilter('workout')">筋トレ</button>
                   <button class="chip" data-grass="reading" onclick="setHeatmapFilter('reading')">読書</button>
                   <button class="chip" data-grass="media" onclick="setHeatmapFilter('media')">映像</button>
+                  <button class="chip" data-grass="ds" onclick="setHeatmapFilter('ds')">🧪 DS</button>
                 </div>
               </div>
               <div class="grass-scroll" id="grass-heatmap-container"></div>
@@ -1520,6 +1648,7 @@
                     <button class="chip" data-filter="workout" onclick="setHomeFilter('workout')">筋トレ</button>
                     <button class="chip" data-filter="reading" onclick="setHomeFilter('reading')">読書</button>
                     <button class="chip" data-filter="media" onclick="setHomeFilter('media')">アニメ・ドラマ</button>
+                    <button class="chip" data-filter="ds" onclick="setHomeFilter('ds')">🧪 DS</button>
                     <button class="chip" data-filter="multi" onclick="setHomeFilter('multi')">複数達成</button>
                   </div>
 
@@ -1539,6 +1668,7 @@
                       <th>筋トレ内容（部位・種目・ボリューム・PR）</th>
                       <th>読書内容（書籍・ページ・時間）</th>
                       <th>アニメ・ドラマ（作品・話数・時間）</th>
+                      <th>🧪 DS実践（領域・アクション・成果）</th>
                       <th>今日のひとことメモ</th>
                       <th style="width:74px;text-align:center;">操作</th>
                     </tr>
@@ -1917,27 +2047,188 @@
         </section>
 
         <!-- ==========================================================
-             タブ5：レベル・AI査定（3科目XP＆総合レベル MAX 100）
+             タブ5：データサイエンス（AI実力査定・1タップ着火・実践ログ・実績棚）
+             ========================================================== -->
+        <section id="view-ds" class="tab-view ds-theme" aria-labelledby="heading-ds">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title" id="heading-ds" style="color:var(--violet);">🧪 データサイエンス</h1>
+              <p class="page-subtitle">勉強時間ではなく「実践・アウトプット・実績」をAIが5軸査定（1タップで毎日着火）</p>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <button class="btn btn-violet" id="btn-run-ds-ai-eval" onclick="runDsAiAssessment(true)">
+                🤖 AIにDS成長度を査定してもらう
+              </button>
+              <button class="btn btn-violet-soft" onclick="openDsItemModal()">
+                ＋ コンペ・資格・案件を追加
+              </button>
+            </div>
+          </div>
+
+          <div class="section-stack">
+            <!-- 🤖 AI 5軸実力査定＆成長ステータスカード -->
+            <div class="card ds-hero-card" id="ds-ai-level-panel"></div>
+
+            <!-- ⚡ 超低ハードル1タップ着火バー（デイリー初回 +100 XP） -->
+            <div class="card">
+              <div class="card-header" style="margin-bottom:10px;">
+                <h2 class="card-title" style="color:var(--violet);">⚡ 超低ハードル 1タップ着火（デイリー初回 +100 XP）</h2>
+                <span class="badge badge-violet">時間入力不要・押すだけでストリーク維持</span>
+              </div>
+              <div class="ds-ignition-bar">
+                <button type="button" class="ds-ignition-btn" onclick="quickTapDs('python', 'code', 'Python/実装に触れた（15分着火）')">
+                  <div>
+                    <div style="font-weight:800;font-size:13.5px;">🐍 Python / 実装に着火</div>
+                    <div style="font-size:11px;color:var(--text-secondary);">+15分コード・スクリプト実行・前処理</div>
+                  </div>
+                  <span class="badge badge-violet">1タップ</span>
+                </button>
+                <button type="button" class="ds-ignition-btn" onclick="quickTapDs('kaggle', 'kaggle_cell', 'Kaggle 1セル実行 / EDA・実験')">
+                  <div>
+                    <div style="font-weight:800;font-size:13.5px;">🏆 Kaggle 1セル / 実験</div>
+                    <div style="font-size:11px;color:var(--text-secondary);">Notebook実行・特徴量・Submit</div>
+                  </div>
+                  <span class="badge badge-violet">1タップ</span>
+                </button>
+                <button type="button" class="ds-ignition-btn" onclick="quickTapDs('stats', 'theory', '統計・論文メモ / 数理整理')">
+                  <div>
+                    <div style="font-weight:800;font-size:13.5px;">📐 統計・論文メモ</div>
+                    <div style="font-size:11px;color:var(--text-secondary);">統計検定・数理理解・論文要約</div>
+                  </div>
+                  <span class="badge badge-violet">1タップ</span>
+                </button>
+              </div>
+              <div id="ds-quick-memo-bar" style="display:none;margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--bg-elevated);border:1px solid var(--violet-border);">
+                <div style="font-size:11.5px;font-weight:700;color:var(--violet);margin-bottom:6px;">✨ いまの1タップ記録に「今日やった具体内容」を1行追記（AI査定の証拠になります）</div>
+                <div class="input-with-action">
+                  <input type="text" id="ds-quick-memo-input" class="input" placeholder="例: LightGBMのStratifiedKFold実装、CV 0.81→0.83に改善" onkeydown="if(event.key==='Enter'){event.preventDefault();appendQuickDsMemo();}">
+                  <button type="button" class="btn btn-violet btn-sm" onclick="appendQuickDsMemo()">追記</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="two-col-layout">
+              <!-- 左：実践・アウトプットログフォーム -->
+              <div class="card">
+                <div class="card-header">
+                  <h2 class="card-title">📝 実践・アウトプットを記録（AI査定の一次証拠）</h2>
+                  <span class="badge badge-neutral" style="font-size:11px;">学び・成果メモがレベル査定に直結</span>
+                </div>
+                <div class="form-grid" style="margin-bottom:10px;">
+                  <div class="field">
+                    <label class="field-label" for="ds-date">日付</label>
+                    <input type="date" id="ds-date" class="input tabular">
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="ds-category">スキル領域</label>
+                    <select id="ds-category" class="select">
+                      <option value="python">🐍 Python / 実装</option>
+                      <option value="kaggle">🏆 Kaggle / コンペ</option>
+                      <option value="stats">📐 統計・数理</option>
+                      <option value="ml">🤖 機械学習・AI</option>
+                      <option value="sql">🗄️ SQL・データ基盤</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="ds-action">アクション種別</label>
+                    <select id="ds-action" class="select">
+                      <option value="code">コード実装・前処理</option>
+                      <option value="eda">EDA・可視化・特徴量設計</option>
+                      <option value="kaggle_submit">Kaggle Submit / CV改善実験</option>
+                      <option value="kaggle_cell">Kaggle 1セル・Notebook作成</option>
+                      <option value="theory">論文読み・統計/数理整理</option>
+                      <option value="publish">記事・GitHub・ポートフォリオ公開</option>
+                      <option value="exam">資格演習・過去問検証</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-grid" style="margin-bottom:10px;">
+                  <div class="field">
+                    <label class="field-label" for="ds-item-select">紐づけるプロジェクト・資格（任意）</label>
+                    <select id="ds-item-select" class="select"></select>
+                  </div>
+                  <div class="field">
+                    <label class="field-label" for="ds-minutes">参考時間（分・任意／レベル計算には不使用）</label>
+                    <input type="number" id="ds-minutes" class="input tabular" min="0" inputmode="numeric" placeholder="空欄OK（例: 30）">
+                  </div>
+                </div>
+                <div class="field" style="margin-bottom:12px;">
+                  <label class="field-label" for="ds-note">
+                    <span>具体的な成果・学び・気づきメモ</span>
+                    <span style="font-size:11px;color:var(--violet);">AI査定で最重要評価</span>
+                  </label>
+                  <textarea id="ds-note" class="textarea" placeholder="例: 時系列リークに気づいてGroupKFoldへ修正。特徴量エンジニアリングでValidation AUCが0.782→0.804へ改善。"></textarea>
+                </div>
+                <div style="display:flex;justify-content:flex-end;">
+                  <button type="button" class="btn btn-violet" onclick="saveDsLog()">実践ログを保存</button>
+                </div>
+              </div>
+
+              <!-- 右：DSプロジェクト・コンペ・資格棚 -->
+              <div class="card">
+                <div class="card-header">
+                  <h2 class="card-title">🗂️ コンペ・資格・ポートフォリオ棚</h2>
+                  <div class="chip-group" id="ds-shelf-filter">
+                    <button class="chip active-violet" data-ds-status="all" onclick="setDsShelfFilter('all')">すべて</button>
+                    <button class="chip" data-ds-status="active" onclick="setDsShelfFilter('active')">進行中</button>
+                    <button class="chip" data-ds-status="completed" onclick="setDsShelfFilter('completed')">達成</button>
+                    <button class="chip" data-ds-status="plan" onclick="setDsShelfFilter('plan')">計画</button>
+                  </div>
+                </div>
+                <div id="ds-items-grid" class="books-grid" style="grid-template-columns:1fr;"></div>
+              </div>
+            </div>
+
+            <!-- 実践ログ履歴 & AI査定の成長ログ -->
+            <div class="two-col-layout">
+              <div class="card">
+                <div class="card-header">
+                  <h2 class="card-title">📋 DS実践・アウトプット履歴</h2>
+                  <div class="chip-group" id="ds-log-filter">
+                    <button class="chip active-violet" data-ds-cat="all" onclick="setDsLogFilter('all')">全領域</button>
+                    <button class="chip" data-ds-cat="python" onclick="setDsLogFilter('python')">Python</button>
+                    <button class="chip" data-ds-cat="kaggle" onclick="setDsLogFilter('kaggle')">Kaggle</button>
+                    <button class="chip" data-ds-cat="stats" onclick="setDsLogFilter('stats')">統計</button>
+                    <button class="chip" data-ds-cat="ml" onclick="setDsLogFilter('ml')">ML/AI</button>
+                    <button class="chip" data-ds-cat="sql" onclick="setDsLogFilter('sql')">SQL</button>
+                  </div>
+                </div>
+                <div id="ds-history-list" class="history-list"></div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <h2 class="card-title">📈 AI実力査定の成長ヒストリー</h2>
+                  <span style="font-size:11.5px;color:var(--text-muted);">査定のたびに根拠とスコア変化を保存</span>
+                </div>
+                <div id="ds-eval-history-list" class="quote-list"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==========================================================
+             タブ6：レベル・AI査定（4科目＆総合レベル MAX 100）
              ========================================================== -->
         <section id="view-levels" class="tab-view" aria-labelledby="heading-levels">
           <div class="page-header">
             <div>
               <h1 class="page-title" id="heading-levels" style="color:var(--gold);">⭐ レベル・AI査定</h1>
-              <p class="page-subtitle">筋トレ・読書・アニメ/ドラマの3科目レベル＆総合レベル（MAX 100・XP制）</p>
+              <p class="page-subtitle">筋トレ・読書・アニメ/ドラマ・データサイエンス（AI実力査定）の4軸バランス＆総合レベル（MAX 100）</p>
             </div>
             <button class="btn btn-gold" id="btn-run-ai-eval" onclick="runAiLevelAssessment(true)">
-              🤖 AIに3科目レベルを査定してもらう
+              🤖 AIに4科目レベルを査定してもらう
             </button>
           </div>
 
           <div class="section-stack">
-            <!-- 総合レベル ヒーローカード + 3科目レーダーチャート -->
+            <!-- 総合レベル ヒーローカード + 4角形レーダーチャート -->
             <div class="card level-banner" style="padding:20px;">
               <div class="level-hero-grid">
                 <div id="levels-hero-summary"></div>
                 <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;">
-                  <div style="font-size:12px;font-weight:700;color:var(--text-secondary);margin-bottom:4px;">3科目バランスチャート (MAX 100)</div>
-                  <div id="levels-radar-chart" style="width:100%;max-width:280px;"></div>
+                  <div style="font-size:12px;font-weight:700;color:var(--text-secondary);margin-bottom:4px;">4科目バランスチャート (MAX 100)</div>
+                  <div id="levels-radar-chart" style="width:100%;max-width:300px;"></div>
                 </div>
               </div>
             </div>
@@ -1949,6 +2240,18 @@
                 <span class="badge badge-gold" id="ai-eval-source-badge">スマート査定</span>
               </div>
               <div id="ai-eval-content"></div>
+            </div>
+
+            <!-- 🧪 データサイエンス実力レベル詳細（AI 5軸ルーブリック査定） -->
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title" style="color:var(--violet);">🧪 データサイエンス実力レベル詳細（AI 5軸査定・成果ベース）</h2>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <span class="badge badge-violet tabular" id="lv-ds-header-badge">Lv.1 / 100</span>
+                  <button type="button" class="btn btn-sm btn-violet-soft" onclick="runDsAiAssessment(true)">🤖 DSを再査定</button>
+                </div>
+              </div>
+              <div id="levels-ds-detail"></div>
             </div>
 
             <!-- 🏋️ 筋トレレベル詳細（総合XP + BIG3重量レベル + 個別種目レベル） -->
@@ -2159,10 +2462,11 @@
                 ExcelやGoogleスプレッドシートで文字化けせずそのまま開ける形式で出力します。
               </p>
               <div style="display:flex;flex-direction:column;gap:8px;">
-                <button class="btn btn-wrap" onclick="exportCSV('daily')">📅 日別統合表 CSV（筋トレ・読書・映像・メモ）</button>
+                <button class="btn btn-wrap" onclick="exportCSV('daily')">📅 日別統合表 CSV（筋トレ・読書・映像・DS・メモ）</button>
                 <button class="btn btn-wrap" onclick="exportCSV('workout')">🏋️ 筋トレ詳細 CSV（セット別・推定1RM・PR）</button>
                 <button class="btn btn-wrap" onclick="exportCSV('reading')">📖 読書ログ CSV（書籍・ページ数・時間・メモ）</button>
                 <button class="btn btn-wrap" onclick="exportCSV('media')">🎬 アニメ・ドラマログ CSV（作品・話数・時間・感想）</button>
+                <button class="btn btn-wrap" onclick="exportCSV('ds')">🧪 DS実践ログ CSV（領域・アクション・プロジェクト・学びメモ）</button>
               </div>
             </div>
 
@@ -2185,7 +2489,7 @@
       </main>
     </div>
 
-    <!-- ==================== スマホ下部固定ナビ（6タブ） ==================== -->
+    <!-- ==================== スマホ下部固定ナビ（6タブ：設定は上部⚙️へ） ==================== -->
     <nav class="bottom-nav" aria-label="モバイルナビゲーション">
       <button class="bottom-nav-btn active" data-tab="home" onclick="switchTab('home')">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="9" y1="10" x2="9" y2="22"/></svg>
@@ -2203,13 +2507,13 @@
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="2"/><polygon points="10 8 15 11 10 14 10 8"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="18" x2="12" y2="21"/></svg>
         <span>映像</span>
       </button>
+      <button class="bottom-nav-btn" data-tab="ds" onclick="switchTab('ds')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.31"/><path d="M14 9.3V2"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/><path d="M5.52 16h12.96"/></svg>
+        <span>DS</span>
+      </button>
       <button class="bottom-nav-btn" data-tab="levels" onclick="switchTab('levels')">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
         <span>レベル</span>
-      </button>
-      <button class="bottom-nav-btn" data-tab="settings" onclick="switchTab('settings')">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-        <span>設定</span>
       </button>
     </nav>
   </div>
@@ -2238,6 +2542,7 @@
         <button class="modal-tab-btn" data-dtab="workout" onclick="switchDayModalTab('workout')">🏋️ 筋トレ</button>
         <button class="modal-tab-btn" data-dtab="reading" onclick="switchDayModalTab('reading')">📖 読書</button>
         <button class="modal-tab-btn" data-dtab="media" onclick="switchDayModalTab('media')">🎬 映像</button>
+        <button class="modal-tab-btn" data-dtab="ds" onclick="switchDayModalTab('ds')">🧪 DS</button>
       </div>
 
       <!-- まとめ・日別メモ -->
@@ -2254,6 +2559,10 @@
         <div style="margin-bottom:12px;">
           <div class="field-label" style="margin-bottom:6px;">この日のアニメ・ドラマ記録</div>
           <div id="day-modal-media" class="history-list"></div>
+        </div>
+        <div style="margin-bottom:12px;">
+          <div class="field-label" style="margin-bottom:6px;">この日のDS実践記録</div>
+          <div id="day-modal-ds" class="history-list"></div>
         </div>
         <div class="field">
           <label class="field-label" for="day-modal-memo">今日のひとことメモ（日別テーブルに表示）</label>
@@ -2332,6 +2641,107 @@
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
           <button type="button" class="btn btn-sm btn-ghost" onclick="closeModal('day-modal');openMediaModal();">＋ 新しい作品を登録</button>
           <button type="button" class="btn btn-rose" onclick="saveDayModalMedia()">この日の視聴を追加</button>
+        </div>
+      </div>
+
+      <!-- クイックDS実践追加 -->
+      <div id="dtab-ds" style="display:none;" class="ds-theme">
+        <div class="form-grid" style="margin-bottom:10px;">
+          <div class="field">
+            <label class="field-label" for="dm-ds-cat">スキル領域</label>
+            <select id="dm-ds-cat" class="select">
+              <option value="python">🐍 Python / 実装</option>
+              <option value="kaggle">🏆 Kaggle / コンペ</option>
+              <option value="stats">📐 統計・数理</option>
+              <option value="ml">🤖 機械学習・AI</option>
+              <option value="sql">🗄️ SQL・データ基盤</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="field-label" for="dm-ds-action">アクション</label>
+            <select id="dm-ds-action" class="select">
+              <option value="code">コード実装・前処理</option>
+              <option value="eda">EDA・特徴量設計</option>
+              <option value="kaggle_submit">Kaggle Submit / CV改善</option>
+              <option value="kaggle_cell">Kaggle 1セル・Notebook</option>
+              <option value="theory">論文読み・統計/数理整理</option>
+              <option value="publish">記事・GitHub公開</option>
+              <option value="exam">資格演習・過去問</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="field-label" for="dm-ds-item">案件・資格（任意）</label>
+            <select id="dm-ds-item" class="select"></select>
+          </div>
+        </div>
+        <div class="field" style="margin-bottom:12px;">
+          <label class="field-label" for="dm-ds-note">具体的な成果・学びメモ（AI査定の証拠になります）</label>
+          <textarea id="dm-ds-note" class="textarea" placeholder="例: XGBoostとLightGBMをアンサンブルしてCV改善、欠損補完ロジック実装..."></textarea>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <button type="button" class="btn btn-sm btn-ghost" onclick="closeModal('day-modal');openDsItemModal();">＋ 案件・資格を登録</button>
+          <button type="button" class="btn btn-violet" onclick="saveDayModalDs()">この日のDS実践を追加</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== モーダル：DSプロジェクト・資格・コンペ登録 ==================== -->
+  <div class="modal-backdrop" id="ds-item-modal" role="dialog" aria-modal="true" aria-labelledby="ds-item-modal-title">
+    <div class="modal-dialog ds-theme" style="max-width:560px;">
+      <div class="modal-header">
+        <h2 class="modal-title" id="ds-item-modal-title">🧪 DS案件・コンペ・資格を登録</h2>
+        <button class="btn btn-icon btn-ghost" onclick="closeModal('ds-item-modal')" aria-label="閉じる">✕</button>
+      </div>
+      <input type="hidden" id="dsi-edit-id">
+      <div class="section-stack" style="gap:12px;">
+        <div class="field">
+          <label class="field-label" for="dsi-title">タイトル（コンペ名・資格名・プロジェクト名）</label>
+          <input type="text" id="dsi-title" class="input" placeholder="例: Kaggle Titanic / 統計検定2級 / 個人需要予測モデル">
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label class="field-label" for="dsi-kind">種別</label>
+            <select id="dsi-kind" class="select">
+              <option value="kaggle">🏆 Kaggle / コンペ</option>
+              <option value="cert">📜 資格・検定</option>
+              <option value="project">💻 個人開発・ポートフォリオ</option>
+              <option value="course">📚 教材・書籍実装</option>
+              <option value="paper">📄 論文・数理研究</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="field-label" for="dsi-category">主スキル領域</label>
+            <select id="dsi-category" class="select">
+              <option value="python">🐍 Python / 実装</option>
+              <option value="kaggle">🏆 Kaggle / コンペ</option>
+              <option value="stats">📐 統計・数理</option>
+              <option value="ml">🤖 機械学習・AI</option>
+              <option value="sql">🗄️ SQL・データ基盤</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label class="field-label" for="dsi-status">ステータス</label>
+            <select id="dsi-status" class="select">
+              <option value="active">進行中</option>
+              <option value="completed">達成・完了（実績としてAI高評価）</option>
+              <option value="plan">計画中</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="field-label" for="dsi-progress">進捗目安（%）</label>
+            <input type="number" id="dsi-progress" class="input tabular" min="0" max="100" value="0" inputmode="numeric">
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label" for="dsi-outcome">実績・成果メモ（例：銅メダル / CV 0.84 / 82点合格 / GitHub公開）</label>
+          <textarea id="dsi-outcome" class="textarea" placeholder="具体的なスコア、実装した手法、獲得した資格や気づきを記入（AI査定で高く評価されます）"></textarea>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;">
+          <button type="button" class="btn" onclick="closeModal('ds-item-modal')">キャンセル</button>
+          <button type="button" class="btn btn-violet" onclick="saveDsItem()">保存する</button>
         </div>
       </div>
     </div>
@@ -2803,11 +3213,50 @@
       }
     }
 
+    const DS_CATEGORIES = {
+      python: { key: 'python', label: 'Python / 実装', icon: '🐍', short: 'Python' },
+      kaggle: { key: 'kaggle', label: 'Kaggle / コンペ', icon: '🏆', short: 'Kaggle' },
+      stats:  { key: 'stats',  label: '統計・数理',     icon: '📐', short: '統計' },
+      ml:     { key: 'ml',     label: '機械学習・AI',   icon: '🤖', short: 'ML/AI' },
+      sql:    { key: 'sql',    label: 'SQL・データ基盤', icon: '🗄️', short: 'SQL' }
+    };
+
+    const DS_ACTIONS = {
+      code:          { key: 'code',          label: 'コード実装・前処理',          isOutput: false },
+      eda:           { key: 'eda',           label: 'EDA・可視化・特徴量設計',      isOutput: true },
+      kaggle_submit: { key: 'kaggle_submit', label: 'Kaggle Submit / CV改善実験',  isOutput: true },
+      kaggle_cell:   { key: 'kaggle_cell',   label: 'Kaggle 1セル・Notebook作成',  isOutput: false },
+      theory:        { key: 'theory',        label: '論文読み・統計/数理整理',      isOutput: false },
+      publish:       { key: 'publish',       label: '記事・GitHub・ポートフォリオ公開', isOutput: true },
+      exam:          { key: 'exam',          label: '資格演習・過去問検証',         isOutput: false }
+    };
+
+    const DS_ITEM_KINDS = {
+      kaggle:  { key: 'kaggle',  label: 'Kaggle / コンペ', icon: '🏆' },
+      cert:    { key: 'cert',    label: '資格・検定',       icon: '📜' },
+      project: { key: 'project', label: '個人開発・PF',     icon: '💻' },
+      course:  { key: 'course',  label: '教材・書籍実装',   icon: '📚' },
+      paper:   { key: 'paper',   label: '論文・数理研究',   icon: '📄' }
+    };
+
+    const DS_AXES = [
+      { key: 'engineering', label: '実装・エンジニアリング力', short: '実装力', icon: '🐍', desc: 'Python/SQL・前処理・パイプライン・再現性' },
+      { key: 'eda',         label: 'EDA・特徴量設計力',       short: 'EDA力',  icon: '🔍', desc: 'データ理解・仮説検証・可視化・特徴量設計' },
+      { key: 'stats',       label: '統計・数理基礎',          short: '統計力', icon: '📐', desc: '確率・検定・評価指標・実験設計・因果推論' },
+      { key: 'modeling',    label: 'モデリング・ML/AI力',     short: 'ML/AI力', icon: '🤖', desc: 'CV設計・リーク防止・モデル選定・DL/LLM活用' },
+      { key: 'output',      label: '実践・アウトプット力',    short: '実践力', icon: '🏆', desc: 'Kaggle Submit/メダル・資格合格・PF公開' }
+    ];
+
+    function getDsCategoryMeta(key) { return DS_CATEGORIES[key] || { key: 'python', label: 'Python / 実装', icon: '🐍', short: 'Python' }; }
+    function getDsActionMeta(key) { return DS_ACTIONS[key] || { key: 'code', label: 'コード実装・前処理', isOutput: false }; }
+    function getDsItemKindMeta(key) { return DS_ITEM_KINDS[key] || { key: 'project', label: 'プロジェクト', icon: '💻' }; }
+
     function computeStreaks() {
       const activeDatesSet = new Set();
       state.workouts.forEach(w => activeDatesSet.add(w.date));
       state.readingLogs.forEach(r => activeDatesSet.add(r.date));
       state.mediaLogs.forEach(m => activeDatesSet.add(m.date));
+      (state.dsLogs || []).forEach(l => activeDatesSet.add(l.date));
       const restDatesSet = new Set(Array.isArray(state.restDays) ? state.restDays : []);
       const coveredDatesSet = new Set([...activeDatesSet, ...restDatesSet]);
 
@@ -2858,6 +3307,7 @@
       state.workouts.forEach(w => activeSet.add(w.date));
       state.readingLogs.forEach(r => activeSet.add(r.date));
       state.mediaLogs.forEach(m => activeSet.add(m.date));
+      (state.dsLogs || []).forEach(l => activeSet.add(l.date));
       const restSet = new Set(Array.isArray(state.restDays) ? state.restDays : []);
 
       const dowNames = ['月', '火', '水', '木', '金', '土', '日'];
@@ -2911,6 +3361,11 @@
         { id: 'media-4', title: 'SHOGUN 将軍', mediaType: 'drama', genre: '歴史・時代劇', totalEpisodes: 10, currentEpisode: 0, episodeMinutes: 60, status: 'plan', rating: 0, platform: 'Disney+', finishedDate: null }
       ];
 
+      const dsItems = [
+        { id: 'ds-item-1', title: 'Kaggle Titanic（特徴量＆CVベースライン）', kind: 'kaggle', category: 'kaggle', status: 'active', progress: 65, outcome: 'StratifiedKFold + LightGBMベースライン構築・Submit済', createdAt: 1500, completedDate: null },
+        { id: 'ds-item-2', title: '統計検定2級 合格プロジェクト', kind: 'cert', category: 'stats', status: 'active', progress: 40, outcome: '推測統計・仮説検定の過去問演習中', createdAt: 1510, completedDate: null }
+      ];
+
       const workouts = [
         { id: 'w-base-1', date: d(-8), exerciseId: 'ex-bench', sets: [{ weight: 65, reps: 8, memo: 'フォーム確認' }, { weight: 65, reps: 8, memo: '' }, { weight: 65, reps: 7, memo: '' }], createdAt: 1001 },
         { id: 'w-base-2', date: d(-6), exerciseId: 'ex-squat', sets: [{ weight: 80, reps: 8, memo: 'フルボトム意識' }, { weight: 80, reps: 8, memo: '' }, { weight: 80, reps: 8, memo: '' }], createdAt: 1002 },
@@ -2942,11 +3397,16 @@
         { id: 'm-recent-3', date: d(0), mediaId: 'media-1', episodesWatched: 2, reachedEpisode: 18, minutes: 48, note: '一級魔法使い試験編へ突入。バトル作画が圧巻。', createdAt: 2203 }
       ];
 
+      const dsLogs = [
+        { id: 'ds-recent-1', date: d(-2), category: 'kaggle', action: 'eda', dsItemId: 'ds-item-1', minutes: 25, note: '欠損値とAge分布を可視化。敬称(Title)特徴量を追加する仮説を立てた。', createdAt: 2301 },
+        { id: 'ds-recent-2', date: d(-1), category: 'kaggle', action: 'kaggle_submit', dsItemId: 'ds-item-1', minutes: 30, note: 'StratifiedKFold + LightGBMでSubmit。CV 0.818→0.831に改善。', createdAt: 2302 }
+      ];
+
       const dayMemos = {
         [d(-3)]: 'ベンチ70kg初クリア！夜の読書時間も確保できて良いリズム。',
         [d(-2)]: 'スクワット85kg更新。夜はフリーレン2話見てリラックス。',
-        [d(-1)]: 'デッドリフト110kg×5達成！VIVANTの展開が熱すぎた。',
-        [d(0)]: '筋トレ・読書・アニメの3拍子達成。充実した1日！'
+        [d(-1)]: 'デッドリフト110kg×5達成！Kaggle SubmitもCV改善できた。',
+        [d(0)]: '筋トレ・読書・アニメ達成。あとはDS15分着火で4冠！'
       };
 
       return {
@@ -2959,6 +3419,10 @@
         readingLogs,
         mediaItems,
         mediaLogs,
+        dsItems,
+        dsLogs,
+        dsAiEval: null,
+        dsEvalHistory: [],
         dayMemos,
         restDays: [],
         weeklyGoalDays: 5,
@@ -2995,6 +3459,10 @@
       mediaTypeFilter: 'all',
       mediaStatusFilter: 'all',
       mediaModalRating: 0,
+
+      dsShelfFilter: 'all',
+      dsLogFilter: 'all',
+      lastQuickDsLogId: null,
 
       dayModalDate: getTodayStr(),
       finishContext: null, // { kind: 'book' | 'media', id, dateStr }
@@ -3035,6 +3503,10 @@
           dayMemos: parsed.dayMemos && typeof parsed.dayMemos === 'object' ? parsed.dayMemos : {},
           mediaItems: Array.isArray(parsed.mediaItems) ? parsed.mediaItems : [],
           mediaLogs: Array.isArray(parsed.mediaLogs) ? parsed.mediaLogs : [],
+          dsItems: Array.isArray(parsed.dsItems) ? parsed.dsItems : [],
+          dsLogs: Array.isArray(parsed.dsLogs) ? parsed.dsLogs : [],
+          dsAiEval: parsed.dsAiEval && typeof parsed.dsAiEval === 'object' ? parsed.dsAiEval : null,
+          dsEvalHistory: Array.isArray(parsed.dsEvalHistory) ? parsed.dsEvalHistory : [],
           restDays: Array.isArray(parsed.restDays) ? parsed.restDays : [],
           weeklyGoalDays: Number.isFinite(wgNum) && wgNum >= 1 && wgNum <= 7 ? Math.round(wgNum) : 5,
           bodyWeightKg: Number.isFinite(bwNum) && bwNum >= 35 && bwNum <= 180 ? Math.round(bwNum * 10) / 10 : 70,
@@ -3064,6 +3536,10 @@
           dayMemos: {},
           mediaItems: [],
           mediaLogs: [],
+          dsItems: [],
+          dsLogs: [],
+          dsAiEval: null,
+          dsEvalHistory: [],
           restDays: [],
           weeklyGoalDays: 5,
           bodyWeightKg: 70,
@@ -3094,6 +3570,7 @@
     function getExerciseById(id) { return getAllExercises().find(e => e.id === id) || { id, name: '不明な種目', part: 'その他' }; }
     function getBookById(id) { return state.books.find(b => b.id === id); }
     function getMediaById(id) { return state.mediaItems.find(m => m.id === id); }
+    function getDsItemById(id) { return (state.dsItems || []).find(d => d.id === id); }
 
     /* =========================================================================
        テーマ・トースト・タブ切替
@@ -3178,6 +3655,7 @@
       if (tabName === 'workout') renderWorkoutTab();
       if (tabName === 'reading') renderReadingTab();
       if (tabName === 'media') renderMediaTab();
+      if (tabName === 'ds') renderDsTab();
       if (tabName === 'levels') renderLevelsTab();
       if (tabName === 'settings') renderSettingsTab();
       window.scrollTo({ top: 0, behavior: 'instant' });
@@ -3204,6 +3682,7 @@
       renderWorkoutTab();
       renderReadingTab();
       renderMediaTab();
+      renderDsTab(lvData);
       renderLevelsTab(lvData);
       renderSettingsTab();
     }
@@ -3755,8 +4234,11 @@
         return { key: k, ...t, ...xpToLevelInfo(xp, CATEGORY_XP_TABLE) };
       });
 
-      /* -------- 4. 総合値レベル（3科目合計XPを参照） -------- */
-      const overallTotalXP = workoutTotalXP + readingTotalXP + mediaTotalXP;
+      /* -------- 4. データサイエンス実力レベル（勉強時間ではなくAI 5軸査定＆成果ベース） -------- */
+      const dsObj = computeDsLevelData();
+
+      /* -------- 5. 総合値レベル（既存3科目基準を維持しつつDS継続＆AI実力ボーナスを加算＝既存Lvが下がらない案B） -------- */
+      const overallTotalXP = workoutTotalXP + readingTotalXP + mediaTotalXP + dsObj.xp;
       const overallLevelInfo = xpToLevelInfo(overallTotalXP, OVERALL_XP_TABLE);
 
       return {
@@ -3801,7 +4283,156 @@
           byType: mediaByType,
           categories: mediaCategories,
           breakdown: { dayXP: mediaDayXP, epXP: mediaEpXP, minXP: mediaMinXP, newXP: mediaNewXP, completedXP: mediaCompXP, noteXP: mediaNoteXP }
-        }
+        },
+        ds: dsObj
+      };
+    }
+
+    function getDsTierLabel(level) {
+      const lv = Number(level) || 1;
+      if (lv >= 85) return '👑 リードDS / Master・殿堂級';
+      if (lv >= 70) return '💎 シニアDS / Kaggle Expert級';
+      if (lv >= 55) return '📊 自走データサイエンティスト級';
+      if (lv >= 40) return '🏆 Kaggleコンペティター / 実務ジュニア級';
+      if (lv >= 25) return '🐍 実装＆モデリング実践者';
+      if (lv >= 10) return '🔍 データ探索見習い（EDA入門）';
+      return '🌱 DSスタート（着火フェーズ）';
+    }
+
+    // 勉強時間ではなく「アウトプット・実践メモ・完了案件・コンペ/資格実績」から算出するローカル仮推定（AI査定前／APIキー未設定時）
+    function computeLocalDsEstimate() {
+      const logs = Array.isArray(state.dsLogs) ? state.dsLogs : [];
+      const items = Array.isArray(state.dsItems) ? state.dsItems : [];
+      const clamp20 = (v) => Math.max(0, Math.min(20, Math.round(v)));
+
+      let engPts = 0, edaPts = 0, statsPts = 0, mlPts = 0, outPts = 0;
+      const daySet = new Set();
+
+      logs.forEach(l => {
+        if (l.date) daySet.add(l.date);
+        const richNote = (l.note || '').trim().length >= 18 ? 1.5 : ((l.note || '').trim().length >= 5 ? 0.8 : 0.3);
+        const act = l.action || 'code';
+        const cat = l.category || 'python';
+
+        if (cat === 'python' || cat === 'sql' || act === 'code') engPts += 1.0 * richNote;
+        if (act === 'eda' || (cat === 'kaggle' && act !== 'kaggle_submit')) edaPts += 1.1 * richNote;
+        if (cat === 'stats' || act === 'theory' || act === 'exam') statsPts += 1.1 * richNote;
+        if (cat === 'ml' || act === 'kaggle_submit' || act === 'kaggle_cell') mlPts += 1.1 * richNote;
+        if (act === 'kaggle_submit' || act === 'publish') outPts += 2.2 * richNote;
+        else if (act === 'eda') outPts += 0.8 * richNote;
+      });
+
+      items.forEach(it => {
+        const bonus = it.status === 'completed' ? 4.5 : (it.status === 'active' ? 1.4 : 0.3);
+        const hasOutcome = (it.outcome || '').trim().length >= 10 ? 1.2 : 0;
+        if (it.category === 'python' || it.category === 'sql' || it.kind === 'project') engPts += bonus + hasOutcome;
+        if (it.kind === 'kaggle') { edaPts += bonus * 0.7; mlPts += bonus * 0.8; outPts += bonus + hasOutcome; }
+        if (it.category === 'stats' || it.kind === 'cert' || it.kind === 'paper') statsPts += bonus + hasOutcome;
+        if (it.category === 'ml') mlPts += bonus + hasOutcome;
+        if (it.status === 'completed') outPts += 2.5;
+      });
+
+      // 継続着火による最低限の底上げ（空タップ連打で実力インフレしないよう上限抑制）
+      const consistencyBoost = Math.min(3, Math.floor(daySet.size / 4));
+      const axes = {
+        engineering: clamp20(engPts + (logs.length > 0 ? Math.min(2, consistencyBoost) : 0)),
+        eda: clamp20(edaPts),
+        stats: clamp20(statsPts),
+        modeling: clamp20(mlPts),
+        output: clamp20(outPts + (daySet.size >= 3 ? 1 : 0))
+      };
+      const sum = axes.engineering + axes.eda + axes.stats + axes.modeling + axes.output;
+      const level = Math.max(1, Math.min(MAX_LEVEL, sum || 1));
+
+      return {
+        level,
+        axes,
+        tier: getDsTierLabel(level),
+        summary: logs.length === 0 && items.length === 0
+          ? 'まだDS実践記録がありません。まずは上の「1タップ着火」またはコンペ・資格の登録から始めて、AIに実力査定してもらいましょう。'
+          : `実践${daySet.size}日・ログ${logs.length}件・登録案件${items.length}件の実績から仮推定しています。Gemini AI査定を実行すると、学びメモや成果物の難易度・深さを直接読み込んで実力レベルを精密判定します。`,
+        deltaReason: '',
+        strengths: [],
+        gaps: [],
+        nextMissions: []
+      };
+    }
+
+    function computeDsLevelData() {
+      const logs = Array.isArray(state.dsLogs) ? state.dsLogs : [];
+      const items = Array.isArray(state.dsItems) ? state.dsItems : [];
+      const dsDatesSet = new Set();
+      let outputCount = 0;
+      let noteCount = 0;
+      const catCounts = { python: 0, kaggle: 0, stats: 0, ml: 0, sql: 0 };
+
+      logs.forEach(l => {
+        if (l.date) dsDatesSet.add(l.date);
+        if (getDsActionMeta(l.action).isOutput) outputCount++;
+        if ((l.note || '').trim().length >= 5) noteCount++;
+        const k = DS_CATEGORIES[l.category] ? l.category : 'python';
+        catCounts[k] = (catCounts[k] || 0) + 1;
+      });
+
+      const completedItems = items.filter(i => i.status === 'completed').length;
+      const activeItems = items.filter(i => i.status === 'active').length;
+      const dsDays = dsDatesSet.size;
+
+      const localEst = computeLocalDsEstimate();
+      const aiEval = state.dsAiEval && Number.isFinite(Number(state.dsAiEval.level)) ? state.dsAiEval : null;
+      const isAi = Boolean(aiEval);
+
+      const level = Math.max(1, Math.min(MAX_LEVEL, Math.round(isAi ? Number(aiEval.level) : localEst.level)));
+      const axes = isAi && aiEval.axes ? {
+        engineering: Math.max(0, Math.min(20, Math.round(Number(aiEval.axes.engineering) || 0))),
+        eda:         Math.max(0, Math.min(20, Math.round(Number(aiEval.axes.eda) || 0))),
+        stats:       Math.max(0, Math.min(20, Math.round(Number(aiEval.axes.stats) || 0))),
+        modeling:    Math.max(0, Math.min(20, Math.round(Number(aiEval.axes.modeling) || 0))),
+        output:      Math.max(0, Math.min(20, Math.round(Number(aiEval.axes.output) || 0)))
+      } : localEst.axes;
+
+      const tier = (isAi && aiEval.tier) ? String(aiEval.tier) : getDsTierLabel(level);
+
+      // 総合レベルへの寄与XP（勉強時間は不使用：デイリー着火 + 成果物 + 達成案件 + 学びメモ + 実力レベル連動ボーナス）
+      const dayXP = dsDays * 100;
+      const outputXP = outputCount * 40;
+      const completedXP = completedItems * 160;
+      const noteXP = noteCount * 15;
+      const skillBonusXP = (logs.length > 0 || items.length > 0 || isAi) ? Math.max(0, level - 1) * 120 : 0;
+      const totalXP = dayXP + outputXP + completedXP + noteXP + skillBonusXP;
+
+      // 最新ログがAI査定より新しい場合は「再査定おすすめ」フラグを立てる
+      const evalTs = isAi && aiEval.evaluatedAt ? new Date(aiEval.evaluatedAt).getTime() : 0;
+      const latestLogTs = logs.reduce((mx, l) => Math.max(mx, Number(l.createdAt) || 0), 0);
+      const newLogsSinceEval = isAi ? logs.filter(l => (Number(l.createdAt) || 0) > evalTs).length : logs.length;
+
+      return {
+        level,
+        xp: totalXP,
+        progressPct: level >= MAX_LEVEL ? 100 : level,
+        isMax: level >= MAX_LEVEL,
+        source: isAi ? 'ai' : 'local',
+        sourceLabel: isAi ? `🤖 AI査定 (${aiEval.model || 'Gemini'})` : '📊 成果ベース仮推定',
+        evaluatedAt: isAi ? aiEval.evaluatedAt : null,
+        axes,
+        tier,
+        summary: isAi ? (aiEval.summary || '') : localEst.summary,
+        deltaReason: isAi ? (aiEval.deltaReason || '') : '',
+        deltaLevel: isAi && Number.isFinite(Number(aiEval.deltaLevel)) ? Number(aiEval.deltaLevel) : 0,
+        strengths: isAi && Array.isArray(aiEval.strengths) ? aiEval.strengths : [],
+        gaps: isAi && Array.isArray(aiEval.gaps) ? aiEval.gaps : [],
+        nextMissions: isAi && Array.isArray(aiEval.nextMissions) ? aiEval.nextMissions : [],
+        dsDays,
+        totalLogs: logs.length,
+        outputCount,
+        noteCount,
+        totalItems: items.length,
+        activeItems,
+        completedItems,
+        catCounts,
+        newLogsSinceEval,
+        needsReeval: isAi && latestLogTs > evalTs,
+        breakdown: { dayXP, outputXP, completedXP, noteXP, skillBonusXP }
       };
     }
 
@@ -3812,6 +4443,7 @@
         workoutLv: d.workout.level, workoutXP: d.workout.xp,
         readingLv: d.reading.level, readingXP: d.reading.xp,
         mediaLv: d.media.level, mediaXP: d.media.xp,
+        dsLv: d.ds.level, dsXP: d.ds.xp,
         benchLv: d.workout.big3['ex-bench'].level,
         squatLv: d.workout.big3['ex-squat'].level,
         deadliftLv: d.workout.big3['ex-deadlift'].level
@@ -3828,6 +4460,7 @@
       if (after.workoutLv > before.workoutLv) ups.push(`筋トレ Lv.${before.workoutLv}→${after.workoutLv}`);
       if (after.readingLv > before.readingLv) ups.push(`読書 Lv.${before.readingLv}→${after.readingLv}`);
       if (after.mediaLv > before.mediaLv) ups.push(`映像 Lv.${before.mediaLv}→${after.mediaLv}`);
+      if (after.dsLv > before.dsLv) ups.push(`DS Lv.${before.dsLv}→${after.dsLv}`);
       if (after.overallLv > before.overallLv) ups.push(`総合 Lv.${before.overallLv}→${after.overallLv}`);
 
       const big3Ups = [];
@@ -3839,12 +4472,12 @@
         const msg = `🎉 +${gained.toLocaleString()} XP！ LEVEL UP: ${[...ups, ...big3Ups].join(' / ')}`;
         showToast(msg, 'pr', 5500);
       } else {
-        const subjLabel = subjectKey === 'workout' ? '筋トレ' : subjectKey === 'reading' ? '読書' : '映像';
-        showToast(`✨ ${subjLabel} +${gained.toLocaleString()} XP 獲得！`, 'info', 2800);
+        const subjLabel = subjectKey === 'workout' ? '筋トレ' : subjectKey === 'reading' ? '読書' : subjectKey === 'ds' ? '🧪 DS' : '映像';
+        showToast(`✨ ${subjLabel} +${gained.toLocaleString()} XP 獲得！`, subjectKey === 'ds' ? 'violet' : 'info', 2800);
       }
     }
 
-    /* -------- ホーム上部：総合＆3科目コンパクトレベルバナー -------- */
+    /* -------- ホーム上部：総合＆4科目＋ミニ4角形レーダーバナー -------- */
     function renderHomeLevelBanner(preData) {
       const el = document.getElementById('home-level-banner');
       if (!el) return;
@@ -3868,48 +4501,69 @@
               </div>
             </div>
           </div>
-          <button type="button" class="btn btn-sm btn-gold-soft" onclick="switchTab('levels')">
-            🤖 AIレベル査定・詳細を見る →
-          </button>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <button type="button" class="btn btn-sm btn-violet-soft" onclick="switchTab('ds')">🧪 DSタブ</button>
+            <button type="button" class="btn btn-sm btn-gold-soft" onclick="switchTab('levels')">🤖 AI査定・詳細 →</button>
+          </div>
         </div>
 
-        <div class="xp-bar-track"><div class="xp-bar-fill gold" style="width:${d.overall.progressPct}%;"></div></div>
+        <div class="level-banner-body">
+          <div style="display:flex;flex-direction:column;gap:10px;min-width:0;">
+            <div class="xp-bar-track"><div class="xp-bar-fill gold" style="width:${d.overall.progressPct}%;"></div></div>
+            <div class="level-mini-grid">
+              <div class="level-mini-card" onclick="switchTab('workout')">
+                <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;">
+                  <strong style="color:var(--cyan);">🏋️ 筋トレ</strong>
+                  <span class="tabular" style="font-weight:800;color:var(--cyan);">Lv.${d.workout.level}</span>
+                </div>
+                <div class="xp-bar-track" style="height:6px;"><div class="xp-bar-fill cyan" style="width:${d.workout.progressPct}%;"></div></div>
+                <div style="display:flex;justify-content:space-between;font-size:10.5px;color:var(--text-muted);" class="tabular">
+                  <span>${d.workout.xp.toLocaleString()} XP</span>
+                  <span>BIG3 ${d.workout.big3.total.maxWeight}kg</span>
+                </div>
+              </div>
 
-        <div class="level-mini-grid">
-          <div class="level-mini-card" onclick="switchTab('levels')">
-            <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;">
-              <strong style="color:var(--cyan);">🏋️ 筋トレ</strong>
-              <span class="tabular" style="font-weight:800;color:var(--cyan);">Lv.${d.workout.level}</span>
-            </div>
-            <div class="xp-bar-track" style="height:6px;"><div class="xp-bar-fill cyan" style="width:${d.workout.progressPct}%;"></div></div>
-            <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-muted);" class="tabular">
-              <span>${d.workout.xp.toLocaleString()} XP</span>
-              <span>BIG3計 ${d.workout.big3.total.maxWeight}kg (Lv.${d.workout.big3.total.level})</span>
+              <div class="level-mini-card" onclick="switchTab('reading')">
+                <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;">
+                  <strong style="color:var(--emerald);">📖 読書</strong>
+                  <span class="tabular" style="font-weight:800;color:var(--emerald);">Lv.${d.reading.level}</span>
+                </div>
+                <div class="xp-bar-track" style="height:6px;"><div class="xp-bar-fill emerald" style="width:${d.reading.progressPct}%;"></div></div>
+                <div style="display:flex;justify-content:space-between;font-size:10.5px;color:var(--text-muted);" class="tabular">
+                  <span>${d.reading.xp.toLocaleString()} XP</span>
+                  <span>${d.reading.totalPages.toLocaleString()}p / ${d.reading.finishedBooks}冊</span>
+                </div>
+              </div>
+
+              <div class="level-mini-card" onclick="switchTab('media')">
+                <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;">
+                  <strong style="color:var(--rose);">🎬 映像</strong>
+                  <span class="tabular" style="font-weight:800;color:var(--rose);">Lv.${d.media.level}</span>
+                </div>
+                <div class="xp-bar-track" style="height:6px;"><div class="xp-bar-fill rose" style="width:${d.media.progressPct}%;"></div></div>
+                <div style="display:flex;justify-content:space-between;font-size:10.5px;color:var(--text-muted);" class="tabular">
+                  <span>${d.media.xp.toLocaleString()} XP</span>
+                  <span>${d.media.totalEpisodes}話 / ${d.media.completedItems}本</span>
+                </div>
+              </div>
+
+              <div class="level-mini-card" style="border-color:var(--violet-border);" onclick="switchTab('ds')">
+                <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;">
+                  <strong style="color:var(--violet);">🧪 DS</strong>
+                  <span class="tabular" style="font-weight:800;color:var(--violet);">Lv.${d.ds.level}</span>
+                </div>
+                <div class="xp-bar-track" style="height:6px;"><div class="xp-bar-fill violet" style="width:${d.ds.progressPct}%;"></div></div>
+                <div style="display:flex;justify-content:space-between;font-size:10.5px;color:var(--text-muted);" class="tabular">
+                  <span>${d.ds.source === 'ai' ? '🤖 AI査定' : '📊 成果推定'}</span>
+                  <span>実践${d.ds.dsDays}日 / 成果${d.ds.outputCount}</span>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div class="level-mini-card" onclick="switchTab('levels')">
-            <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;">
-              <strong style="color:var(--emerald);">📖 読書</strong>
-              <span class="tabular" style="font-weight:800;color:var(--emerald);">Lv.${d.reading.level}</span>
-            </div>
-            <div class="xp-bar-track" style="height:6px;"><div class="xp-bar-fill emerald" style="width:${d.reading.progressPct}%;"></div></div>
-            <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-muted);" class="tabular">
-              <span>${d.reading.xp.toLocaleString()} XP</span>
-              <span>${d.reading.totalPages.toLocaleString()}p / 読了${d.reading.finishedBooks}冊</span>
-            </div>
-          </div>
-
-          <div class="level-mini-card" onclick="switchTab('levels')">
-            <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;">
-              <strong style="color:var(--rose);">🎬 アニメ・ドラマ</strong>
-              <span class="tabular" style="font-weight:800;color:var(--rose);">Lv.${d.media.level}</span>
-            </div>
-            <div class="xp-bar-track" style="height:6px;"><div class="xp-bar-fill rose" style="width:${d.media.progressPct}%;"></div></div>
-            <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-muted);" class="tabular">
-              <span>${d.media.xp.toLocaleString()} XP</span>
-              <span>${d.media.totalEpisodes}話 / 完走${d.media.completedItems}本</span>
-            </div>
+          <div class="home-mini-radar" onclick="switchTab('levels')" title="クリックして4科目レーダー＆AI査定を開く">
+            <div style="font-size:10px;font-weight:800;color:var(--text-secondary);margin-bottom:2px;">4軸バランス</div>
+            ${renderRadarChartSvg(d.workout.level, d.reading.level, d.media.level, d.ds.level, true)}
           </div>
         </div>
       `;
@@ -4028,11 +4682,16 @@
       `;
     }
 
-    /* -------- SVG 3科目レーダーチャート -------- */
-    function renderRadarChartSvg(wLv, rLv, mLv) {
-      const cx = 140, cy = 128, R = 82;
-      // 3頂点: 上=筋トレ(-90°), 右下=読書(30°), 左下=映像(150°)
-      const angles = [-90, 30, 150].map(deg => (deg * Math.PI) / 180);
+    /* -------- SVG 4科目ダイヤモンド型レーダーチャート（通常＆ホームミニ版） -------- */
+    function renderRadarChartSvg(wLv, rLv, mLv, dsLv = 1, compact = false) {
+      const gradId = compact ? 'radarGradMini' : 'radarGradFull';
+      const vbW = compact ? 184 : 320;
+      const vbH = compact ? 160 : 260;
+      const cx = compact ? 92 : 160;
+      const cy = compact ? 80 : 130;
+      const R = compact ? 48 : 84;
+      // 4頂点: 上=筋トレ(-90°), 右=DS(0°), 下=読書(90°), 左=映像(180°)
+      const angles = [-90, 0, 90, 180].map(deg => (deg * Math.PI) / 180);
       const pt = (r, idx) => [cx + r * Math.cos(angles[idx]), cy + r * Math.sin(angles[idx])];
 
       let rings = '';
@@ -4046,33 +4705,42 @@
         return `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--border-strong)" stroke-width="1"/>`;
       }).join('');
 
-      const vals = [Math.max(4, wLv), Math.max(4, rLv), Math.max(4, mLv)];
+      const vals = [Math.max(4, wLv), Math.max(4, dsLv), Math.max(4, rLv), Math.max(4, mLv)];
       const polyPts = vals.map((v, i) => pt(R * (Math.min(100, v) / 100), i).map(n => n.toFixed(1)).join(',')).join(' ');
       const dots = [
         { lv: wLv, color: 'var(--cyan)', i: 0 },
-        { lv: rLv, color: 'var(--emerald)', i: 1 },
-        { lv: mLv, color: 'var(--rose)', i: 2 }
+        { lv: dsLv, color: 'var(--violet)', i: 1 },
+        { lv: rLv, color: 'var(--emerald)', i: 2 },
+        { lv: mLv, color: 'var(--rose)', i: 3 }
       ].map(d => {
         const [x, y] = pt(R * (Math.min(100, Math.max(4, d.lv)) / 100), d.i);
-        return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="var(--bg-surface)" stroke="${d.color}" stroke-width="2.6"/>`;
+        return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${compact ? 3.5 : 5}" fill="var(--bg-surface)" stroke="${d.color}" stroke-width="${compact ? 2.1 : 2.6}"/>`;
       }).join('');
 
-      return `<svg viewBox="0 0 280 232" class="chart-svg" role="img" aria-label="3科目レベルレーダーチャート">
+      const labels = compact
+        ? `<text x="${cx}" y="18" text-anchor="middle" fill="var(--cyan)" font-size="9.5" font-weight="800">🏋️ ${wLv}</text>
+           <text x="${vbW - 6}" y="${cy + 3}" text-anchor="end" fill="var(--violet)" font-size="9.5" font-weight="800">🧪 ${dsLv}</text>
+           <text x="${cx}" y="${vbH - 8}" text-anchor="middle" fill="var(--emerald)" font-size="9.5" font-weight="800">📖 ${rLv}</text>
+           <text x="6" y="${cy + 3}" text-anchor="start" fill="var(--rose)" font-size="9.5" font-weight="800">🎬 ${mLv}</text>`
+        : `<text x="${cx}" y="26" text-anchor="middle" fill="var(--cyan)" font-size="12" font-weight="800">🏋️ 筋トレ Lv.${wLv}</text>
+           <text x="${cx + R + 12}" y="${cy + 4}" text-anchor="start" fill="var(--violet)" font-size="12" font-weight="800">🧪 DS Lv.${dsLv}</text>
+           <text x="${cx}" y="${vbH - 16}" text-anchor="middle" fill="var(--emerald)" font-size="12" font-weight="800">📖 読書 Lv.${rLv}</text>
+           <text x="${cx - R - 12}" y="${cy + 4}" text-anchor="end" fill="var(--rose)" font-size="12" font-weight="800">🎬 映像 Lv.${mLv}</text>`;
+
+      return `<svg viewBox="0 0 ${vbW} ${vbH}" class="chart-svg" role="img" aria-label="4科目レベルレーダーチャート">
         <defs>
-          <linearGradient id="radarGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="var(--cyan)" stop-opacity="0.35"/>
-            <stop offset="50%" stop-color="var(--emerald)" stop-opacity="0.30"/>
-            <stop offset="100%" stop-color="var(--rose)" stop-opacity="0.35"/>
+          <linearGradient id="${gradId}" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="var(--cyan)" stop-opacity="0.34"/>
+            <stop offset="35%" stop-color="var(--violet)" stop-opacity="0.34"/>
+            <stop offset="70%" stop-color="var(--emerald)" stop-opacity="0.28"/>
+            <stop offset="100%" stop-color="var(--rose)" stop-opacity="0.32"/>
           </linearGradient>
         </defs>
         ${rings}
         ${axes}
-        <polygon points="${polyPts}" fill="url(#radarGrad)" stroke="var(--gold)" stroke-width="2.4" stroke-linejoin="round"/>
+        <polygon points="${polyPts}" fill="url(#${gradId})" stroke="var(--gold)" stroke-width="${compact ? 1.9 : 2.4}" stroke-linejoin="round"/>
         ${dots}
-        <text x="140" y="24" text-anchor="middle" fill="var(--cyan)" font-size="12" font-weight="800">🏋️ 筋トレ Lv.${wLv}</text>
-        <text x="234" y="190" text-anchor="middle" fill="var(--emerald)" font-size="12" font-weight="800">📖 読書 Lv.${rLv}</text>
-        <text x="46" y="190" text-anchor="middle" fill="var(--rose)" font-size="12" font-weight="800">🎬 映像 Lv.${mLv}</text>
-        <text x="140" y="132" text-anchor="middle" fill="var(--text-muted)" font-size="10" font-weight="700">100</text>
+        ${labels}
       </svg>`;
     }
 
@@ -4095,8 +4763,8 @@
           <div>
             <div style="font-size:18px;font-weight:900;">${escapeHtml(d.overall.rankTitle)}</div>
             <div style="font-size:12.5px;color:var(--text-secondary);" class="tabular">
-              3科目合計 <strong>${d.overall.xp.toLocaleString()} XP</strong>
-              （筋トレ ${d.workout.xp.toLocaleString()} + 読書 ${d.reading.xp.toLocaleString()} + 映像 ${d.media.xp.toLocaleString()}）
+              4科目合計 <strong>${d.overall.xp.toLocaleString()} XP</strong>
+              （筋トレ ${d.workout.xp.toLocaleString()} + 読書 ${d.reading.xp.toLocaleString()} + 映像 ${d.media.xp.toLocaleString()} + DS ${d.ds.xp.toLocaleString()}）
             </div>
           </div>
         </div>
@@ -4109,27 +4777,68 @@
           <div class="level-mini-card" onclick="switchTab('workout')">
             <div style="display:flex;justify-content:space-between;font-size:12px;"><strong style="color:var(--cyan);">🏋️ 筋トレ</strong><span class="tabular" style="font-weight:800;color:var(--cyan);">Lv.${d.workout.level}</span></div>
             <div class="xp-bar-track" style="height:6px;"><div class="xp-bar-fill cyan" style="width:${d.workout.progressPct}%;"></div></div>
-            <div style="font-size:11px;color:var(--text-muted);" class="tabular">${d.workout.xp.toLocaleString()} XP（次まで ${d.workout.remainingXP.toLocaleString()}）</div>
+            <div style="font-size:10.5px;color:var(--text-muted);" class="tabular">${d.workout.xp.toLocaleString()} XP（次まで ${d.workout.remainingXP.toLocaleString()}）</div>
           </div>
           <div class="level-mini-card" onclick="switchTab('reading')">
             <div style="display:flex;justify-content:space-between;font-size:12px;"><strong style="color:var(--emerald);">📖 読書</strong><span class="tabular" style="font-weight:800;color:var(--emerald);">Lv.${d.reading.level}</span></div>
             <div class="xp-bar-track" style="height:6px;"><div class="xp-bar-fill emerald" style="width:${d.reading.progressPct}%;"></div></div>
-            <div style="font-size:11px;color:var(--text-muted);" class="tabular">${d.reading.xp.toLocaleString()} XP（次まで ${d.reading.remainingXP.toLocaleString()}）</div>
+            <div style="font-size:10.5px;color:var(--text-muted);" class="tabular">${d.reading.xp.toLocaleString()} XP（次まで ${d.reading.remainingXP.toLocaleString()}）</div>
           </div>
           <div class="level-mini-card" onclick="switchTab('media')">
             <div style="display:flex;justify-content:space-between;font-size:12px;"><strong style="color:var(--rose);">🎬 映像</strong><span class="tabular" style="font-weight:800;color:var(--rose);">Lv.${d.media.level}</span></div>
             <div class="xp-bar-track" style="height:6px;"><div class="xp-bar-fill rose" style="width:${d.media.progressPct}%;"></div></div>
-            <div style="font-size:11px;color:var(--text-muted);" class="tabular">${d.media.xp.toLocaleString()} XP（次まで ${d.media.remainingXP.toLocaleString()}）</div>
+            <div style="font-size:10.5px;color:var(--text-muted);" class="tabular">${d.media.xp.toLocaleString()} XP（次まで ${d.media.remainingXP.toLocaleString()}）</div>
+          </div>
+          <div class="level-mini-card" style="border-color:var(--violet-border);" onclick="switchTab('ds')">
+            <div style="display:flex;justify-content:space-between;font-size:12px;"><strong style="color:var(--violet);">🧪 DS</strong><span class="tabular" style="font-weight:800;color:var(--violet);">Lv.${d.ds.level}</span></div>
+            <div class="xp-bar-track" style="height:6px;"><div class="xp-bar-fill violet" style="width:${d.ds.progressPct}%;"></div></div>
+            <div style="font-size:10.5px;color:var(--text-muted);" class="tabular">${d.ds.source === 'ai' ? '🤖 AI査定済' : '📊 成果仮推定'}（+${d.ds.xp.toLocaleString()} XP）</div>
           </div>
         </div>
       `;
 
-      document.getElementById('levels-radar-chart').innerHTML = renderRadarChartSvg(d.workout.level, d.reading.level, d.media.level);
+      document.getElementById('levels-radar-chart').innerHTML = renderRadarChartSvg(d.workout.level, d.reading.level, d.media.level, d.ds.level, false);
 
       // ヘッダーバッジ更新
       document.getElementById('lv-workout-header-badge').textContent = `Lv.${d.workout.level} / ${MAX_LEVEL}（${d.workout.xp.toLocaleString()} XP）`;
       document.getElementById('lv-reading-header-badge').textContent = `Lv.${d.reading.level} / ${MAX_LEVEL}（${d.reading.xp.toLocaleString()} XP）`;
       document.getElementById('lv-media-header-badge').textContent = `Lv.${d.media.level} / ${MAX_LEVEL}（${d.media.xp.toLocaleString()} XP）`;
+      const dsBadge = document.getElementById('lv-ds-header-badge');
+      if (dsBadge) dsBadge.textContent = `Lv.${d.ds.level} / ${MAX_LEVEL}（${d.ds.source === 'ai' ? '🤖 AI査定' : '📊 成果仮推定'}）`;
+
+      // 🧪 DS詳細（AI 5軸ルーブリック査定）
+      const ds = d.ds;
+      const dsDetailEl = document.getElementById('levels-ds-detail');
+      if (dsDetailEl) {
+        dsDetailEl.innerHTML = `
+          <div class="cell-meta-row" style="margin-bottom:10px;">
+            <span class="badge badge-violet">${escapeHtml(ds.tier)}</span>
+            <span class="badge ${ds.source === 'ai' ? 'badge-gold' : 'badge-neutral'}">${escapeHtml(ds.sourceLabel)}</span>
+            <span class="badge badge-gold tabular">🔥 デイリー着火: +${ds.breakdown.dayXP.toLocaleString()} (${ds.dsDays}日)</span>
+            <span class="badge badge-violet tabular">🚀 アウトプット: +${ds.breakdown.outputXP.toLocaleString()} (${ds.outputCount}件)</span>
+            <span class="badge badge-gold tabular">🎉 案件達成: +${ds.breakdown.completedXP.toLocaleString()} (${ds.completedItems}件)</span>
+            <span class="badge badge-violet tabular">🤖 実力連動ボーナス: +${ds.breakdown.skillBonusXP.toLocaleString()} XP</span>
+          </div>
+          <div style="font-size:12.5px;color:var(--text-secondary);line-height:1.6;margin-bottom:12px;">
+            ${escapeHtml(ds.summary)}
+            ${ds.deltaReason ? `<div style="margin-top:4px;color:var(--violet);font-weight:700;">📈 前回査定からの変化：${escapeHtml(ds.deltaReason)}</div>` : ''}
+          </div>
+          <div class="ds-axis-grid">
+            ${DS_AXES.map(ax => {
+              const score = ds.axes[ax.key] || 0;
+              const pct = Math.round((score / 20) * 100);
+              return `<div class="ds-axis-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                  <strong style="font-size:12.5px;">${ax.icon} ${ax.short}</strong>
+                  <span class="badge badge-violet tabular">${score} / 20</span>
+                </div>
+                <div class="xp-bar-track" style="height:6px;"><div class="xp-bar-fill violet" style="width:${pct}%;"></div></div>
+                <div style="font-size:10.5px;color:var(--text-muted);">${ax.desc}</div>
+              </div>`;
+            }).join('')}
+          </div>
+        `;
+      }
 
       // 🏋️ 筋トレ詳細（BIG3 + 個別種目 + XP内訳）
       const w = d.workout;
@@ -4352,12 +5061,22 @@
               ・✍️ 感想・セリフメモ：<strong>+10 XP</strong> / 件
             </div>
           </div>
+          <div class="level-item-card" style="border-color:var(--violet-border);">
+            <strong style="color:var(--violet);">🧪 データサイエンス（AI 5軸実力査定）</strong>
+            <div style="font-size:12px;color:var(--text-secondary);line-height:1.7;">
+              ・🤖 <strong>DSレベル（Lv.1〜100）は勉強時間ではなくAIが中身を5軸査定</strong>（実装 / EDA / 統計 / ML・AI / 実践 各20点）<br>
+              ・🔥 デイリー初回着火：<strong>+100 XP</strong> / 日（総合Lvに加算）<br>
+              ・🚀 アウトプット（Submit / EDA / 公開）：<strong>+40 XP</strong> ／ 案件達成：<strong>+160 XP</strong><br>
+              ・💎 AI査定レベル連動ボーナス：<strong>(DS Lv − 1) × 120 XP</strong>
+            </div>
+          </div>
         </div>
         <div style="margin-top:12px;padding:11px 13px;border-radius:10px;background:var(--bg-elevated);border:1px solid var(--border);font-size:11.5px;color:var(--text-secondary);line-height:1.65;">
-          <strong style="color:var(--text-primary);">📊 参照した実測・公的統計データ（3科目バランス校正）</strong><br>
+          <strong style="color:var(--text-primary);">📊 参照した実測・公的統計データ＆査定基準（4軸バランス）</strong><br>
           ・<strong>筋トレ</strong>：Strength Level（2015–2026 世界数千万リフト統計・現在設定の体重${bw}kg基準：ベンチ 初級${bmBench.novice} / 中級${bmBench.intermediate} / 上級${bmBench.advanced} / エリート${bmBench.elite}kg、スクワット 中級${bmSquat.intermediate}kg、デッドリフト 中級${bmDeadlift.intermediate}kg、BIG3合計 中級${bmTotal.intermediate}kg）、SmartWorkout実測データ、笹川スポーツ財団・厚生労働省推奨頻度（週2〜3回）<br>
           ・<strong>読書</strong>：文化庁 令和5年度「国語に関する世論調査」（月0冊 62.6% / 月1〜2冊 27.6%［上位37.4%］ / 月3〜4冊 6.0%［上位9.3%］ / 月5〜6冊 1.5%［上位3.3%］ / 月7冊以上 1.8%［上位1.8%］）、国内書籍平均250〜300p/冊<br>
-          ・<strong>アニメ・ドラマ</strong>：DTI エンタミート全国2,000人視聴調査（未視聴 48.3% / 1〜2本 28.0% / 3〜4本 11.3%［上位23.7%］ / 10本以上 6.4%［上位6.4%］）
+          ・<strong>アニメ・ドラマ</strong>：DTI エンタミート全国2,000人視聴調査（未視聴 48.3% / 1〜2本 28.0% / 3〜4本 11.3%［上位23.7%］ / 10本以上 6.4%［上位6.4%］）<br>
+          ・<strong>データサイエンス</strong>：学習時間ではなく「実践ログの学びメモ・コード/EDA/Submit・コンペ/資格/PF実績」の質と難易度を Gemini AI が5軸ルーブリックで査定（総合Lvの必要XPは既存3科目基準を維持し、DSの成果がそのまま上乗せされます）
         </div>
         <div style="margin-top:14px;overflow-x:auto;">
           <table class="xp-table-mini tabular">
@@ -4366,7 +5085,7 @@
                 <th>到達レベル</th>
                 <th>次Lvへの必要XP</th>
                 <th>1科目 累計XP</th>
-                <th>総合 累計XP (3科目計)</th>
+                <th>総合 累計XP (既存基準維持)</th>
                 <th>継続＆統計ベース到達目安</th>
               </tr>
             </thead>
@@ -4390,25 +5109,40 @@
       renderAiAssessmentReport(cachedAiEvalReport || buildLocalAiAssessment(d));
     }
 
-    /* -------- 🤖 AIレベル査定（Gemini API + 内蔵スマートコーチ自動フォールバック） -------- */
+    /* -------- 🤖 AIレベル査定（4科目総合 + DS専用5軸ルーブリック実力査定） -------- */
     function buildLocalAiAssessment(d) {
       const subjects = [
         { key: 'workout', name: '筋トレ', lv: d.workout.level, xp: d.workout.xp },
         { key: 'reading', name: '読書', lv: d.reading.level, xp: d.reading.xp },
-        { key: 'media', name: 'アニメ・ドラマ', lv: d.media.level, xp: d.media.xp }
+        { key: 'media', name: 'アニメ・ドラマ', lv: d.media.level, xp: d.media.xp },
+        { key: 'ds', name: 'データサイエンス', lv: d.ds.level, xp: d.ds.xp }
       ].sort((a, b) => b.lv - a.lv);
 
-      const top = subjects[0], low = subjects[2];
+      const top = subjects[0], low = subjects[subjects.length - 1];
       const gap = top.lv - low.lv;
-      const balanceText = gap <= 5
-        ? `3科目のレベル差が ${gap} 以内と非常に美しいトライアングル型！心・技・体のバランスが理想的です。`
-        : `現在は「${top.name}（Lv.${top.lv}）」が牽引中。「${low.name}（Lv.${low.lv}）」のデイリー初回ボーナス（+100 XP/日）を拾うだけで総合レベルが一気に伸びます。`;
+      const balanceText = gap <= 6
+        ? `4軸のレベル差が ${gap} 以内と非常に美しいダイヤモンド型！筋トレ・読書・映像・DSのバランスが理想的です。`
+        : `現在は「${top.name}（Lv.${top.lv}）」が牽引中。凹んでいる「${low.name}（Lv.${low.lv}）」を1タップ着火（+100 XP/日）で底上げすると4角形レーダーが一気に広がります。`;
 
       const bench = d.workout.big3['ex-bench'];
       const readingBook = state.books.find(b => b.status === 'reading');
       const watchingMedia = state.mediaItems.find(m => m.status === 'watching');
+      const activeDsItem = (state.dsItems || []).find(i => i.status === 'active');
 
       const missions = [];
+      if (activeDsItem) {
+        missions.push({
+          subject: 'DS',
+          title: `進行中の『${activeDsItem.title}』で1実験・1セル進め、学びメモを残してAI査定を受けよう`,
+          bonusHint: '初回 +100 + AI実力査定'
+        });
+      } else {
+        missions.push({
+          subject: 'DS',
+          title: `DSタブで「🐍 Python/実装」または「🏆 Kaggle 1セル」を1タップ着火しよう`,
+          bonusHint: 'デイリー初回 +100 XP'
+        });
+      }
       if (bench.maxWeight > 0 && !bench.isMax) {
         missions.push({
           subject: '筋トレ',
@@ -4443,24 +5177,19 @@
           title: `視聴中の『${watchingMedia.title}』を今日+1話タップ記録（完走まで残り${remE}話）`,
           bonusHint: `デイリー初回 +100 XP / 完走 +160 XP`
         });
-      } else {
-        missions.push({
-          subject: 'アニメ・ドラマ',
-          title: `気になるアニメ・ドラマを1作品登録して1話記録しよう`,
-          bonusHint: '初回 +100 + 新規 +40 XP'
-        });
       }
 
       const topReadCat = d.reading.categories[0];
       const topMediaCat = d.media.categories[0];
 
       return {
-        source: 'スマート自動査定（統計＋継続基準）',
+        source: 'スマート自動査定（4軸・統計＋成果基準）',
         rankTitle: d.overall.rankTitle,
-        overallComment: `総合 Lv.${d.overall.level}（${d.overall.xp.toLocaleString()} XP）到達中！次の総合 Lv.${Math.min(MAX_LEVEL, d.overall.level + 1)} まであと ${d.overall.remainingXP.toLocaleString()} XP です。各科目1日1回の記録（+100 XP/日）をコツコツ積むのが最速ルートです。`,
-        workoutEval: `Lv.${d.workout.level}（${d.workout.xp.toLocaleString()} XP・実施${d.workout.workoutDays}日）。BIG3合計 ${d.workout.big3.total.maxWeight}kg（Lv.${d.workout.big3.total.level}・${d.workout.big3.total.statTier.short}）、ベンチ ${bench.maxWeight}kg（Lv.${bench.level}・${bench.statTier.short}）。`,
+        overallComment: `総合 Lv.${d.overall.level}（${d.overall.xp.toLocaleString()} XP）到達中！次の総合 Lv.${Math.min(MAX_LEVEL, d.overall.level + 1)} まであと ${d.overall.remainingXP.toLocaleString()} XP です。4軸それぞれのデイリー着火（+100 XP/日）とDS実践アウトプットが最速成長ルートです。`,
+        workoutEval: `Lv.${d.workout.level}（${d.workout.xp.toLocaleString()} XP・実施${d.workout.workoutDays}日・体重${d.workout.bodyWeightKg}kg基準）。BIG3合計 ${d.workout.big3.total.maxWeight}kg（Lv.${d.workout.big3.total.level}・${d.workout.big3.total.statTier.short}）、ベンチ ${bench.maxWeight}kg（Lv.${bench.level}）。`,
         readingEval: `Lv.${d.reading.level}（${d.reading.xp.toLocaleString()} XP・${d.reading.readingDays}日・${d.reading.statTier.label}）。累計 ${d.reading.totalPages.toLocaleString()}ページ・読了 ${d.reading.finishedBooks}冊。${topReadCat ? `得意カテゴリーは「${topReadCat.genre}（Lv.${topReadCat.level}）」です。` : 'まずは1冊目の登録からスタート！'}`,
         mediaEval: `Lv.${d.media.level}（${d.media.xp.toLocaleString()} XP・${d.media.mediaDays}日・${d.media.statTier.label}）。累計 ${d.media.totalEpisodes}話・完走 ${d.media.completedItems}本。${topMediaCat ? `最も見ているジャンルは「${topMediaCat.genre}（Lv.${topMediaCat.level}）」です。` : 'お気に入り作品を登録して視聴ログを残しましょう。'}`,
+        dsEval: `Lv.${d.ds.level}（${d.ds.sourceLabel}・${d.ds.tier}）。実践 ${d.ds.dsDays}日・成果アウトプット ${d.ds.outputCount}件・達成案件 ${d.ds.completedItems}件。${d.ds.source === 'ai' ? d.ds.summary : 'Gemini AI査定を実行すると実践メモやコンペ・資格の質から実力レベルを精密査定できます。'}`,
         balanceComment: balanceText,
         nextMissions: missions
       };
@@ -4478,7 +5207,7 @@
       }
 
       const missionsHtml = (report.nextMissions || []).map(m => {
-        const bCls = m.subject === '筋トレ' ? 'badge-cyan' : m.subject === '読書' ? 'badge-emerald' : 'badge-rose';
+        const bCls = m.subject === '筋トレ' ? 'badge-cyan' : m.subject === '読書' ? 'badge-emerald' : (m.subject === 'DS' || m.subject === 'データサイエンス') ? 'badge-violet' : 'badge-rose';
         return `<div class="mission-item">
           <div style="display:flex;align-items:flex-start;gap:8px;">
             <span class="badge ${bCls}">${escapeHtml(m.subject)}</span>
@@ -4492,9 +5221,13 @@
       box.innerHTML = `
         <div style="font-size:14px;font-weight:700;line-height:1.65;margin-bottom:8px;">${escapeHtml(report.overallComment)}</div>
         <div style="font-size:12.5px;color:var(--text-secondary);padding:9px 12px;border-radius:8px;background:var(--bg-elevated);border:1px solid var(--border);">
-          ⚖️ <strong>バランス診断：</strong>${escapeHtml(report.balanceComment)}
+          ⚖️ <strong>4軸バランス診断：</strong>${escapeHtml(report.balanceComment)}
         </div>
         <div class="ai-eval-grid">
+          <div class="ai-eval-box" style="border-left:3px solid var(--violet);">
+            <div style="font-weight:800;color:var(--violet);margin-bottom:4px;">🧪 データサイエンス査定</div>
+            <div>${escapeHtml(report.dsEval || '')}</div>
+          </div>
           <div class="ai-eval-box" style="border-left:3px solid var(--cyan);">
             <div style="font-weight:800;color:var(--cyan);margin-bottom:4px;">🏋️ 筋トレ査定</div>
             <div>${escapeHtml(report.workoutEval)}</div>
@@ -4509,11 +5242,11 @@
           </div>
         </div>
         <div style="margin-top:14px;">
-          <div style="font-size:12.5px;font-weight:800;color:var(--gold);margin-bottom:7px;">🎯 効率よくXPを稼ぐ次のおすすめミッション</div>
+          <div style="font-size:12.5px;font-weight:800;color:var(--gold);margin-bottom:7px;">🎯 効率よく成長＆XPを稼ぐ次のおすすめミッション</div>
           <div style="display:flex;flex-direction:column;gap:7px;">${missionsHtml}</div>
         </div>
         ${!hasKey ? `<div style="margin-top:10px;font-size:11.5px;color:var(--text-muted);">
-          ※「AI・データ設定」タブで無料のGemini APIキーを登録すると、Gemini AIがあなたの具体的な種目・本・作品名を読み込んだ個別パーソナル査定を生成します。
+          ※「AI・データ設定」タブで無料のGemini APIキーを登録すると、Gemini AIがあなたの具体的な種目・本・作品名・DS実践ログやコンペ実績を読み込んだ個別査定を生成します。
         </div>` : ''}
       `;
     }
@@ -4532,7 +5265,7 @@
         return;
       }
 
-      if (btn) { btn.disabled = true; btn.textContent = '🤖 AI査定中...'; }
+      if (btn) { btn.disabled = true; btn.textContent = '🤖 4科目AI査定中...'; }
       try {
         const summaryPayload = {
           overall: { level: d.overall.level, xp: d.overall.xp, remainingXP: d.overall.remainingXP },
@@ -4558,20 +5291,28 @@
             totalItems: d.media.totalItems, completedItems: d.media.completedItems,
             genres: d.media.categories.slice(0, 5).map(c => `${c.genre}(Lv.${c.level}, ${c.eps}話)`),
             watchingNow: state.mediaItems.filter(m => m.status === 'watching').map(m => `${m.title}(${m.currentEpisode}/${m.totalEpisodes}話)`).slice(0, 3)
+          },
+          ds: {
+            level: d.ds.level, source: d.ds.source, tier: d.ds.tier, axes: d.ds.axes,
+            dsDays: d.ds.dsDays, outputCount: d.ds.outputCount, completedItems: d.ds.completedItems,
+            items: (state.dsItems || []).slice(0, 6).map(i => `${i.title}(${i.status}, ${i.outcome || ''})`),
+            recentNotes: (state.dsLogs || []).slice(-6).map(l => `${l.date}[${l.category}/${l.action}] ${l.note || ''}`)
           }
         };
 
-        const prompt = `あなたは統計データに精通したRPG風のパーソナル習慣コーチAIです。以下のユーザーの筋トレ・読書・アニメ/ドラマの3科目レベルデータ（各MAX 100・デイリー初回記録ボーナス+100XP/日重視＋統計校正XP制：筋トレは体重${d.workout.bodyWeightKg}kg基準のStrength Level統計、読書は文化庁 令和5年度国語に関する世論調査、アニメ・ドラマはDTI全国調査に基づく）を分析し、世間の統計水準と継続日数を踏まえてモチベーションが上がる的確で具体的な査定レポートをJSONで返してください。
+        const prompt = `あなたは統計データとデータサイエンス実務に精通したRPG風のパーソナル習慣コーチAIです。以下のユーザーの4科目（筋トレ・読書・アニメ/ドラマ・データサイエンス）のレベルデータを分析し、世間の統計水準とDSの実践アウトプットを踏まえてモチベーションが上がる的確で具体的な査定レポートをJSONで返してください。
 データ: ${JSON.stringify(summaryPayload)}
 
 必ず以下のキーを持つJSONオブジェクトのみを出力してください（日本語、各コメントは簡潔に2〜3文）:
 {
-  "overallComment": "総合レベルと統計的な希少性・継続の強みの総評",
-  "balanceComment": "3科目のバランス診断",
+  "overallComment": "総合レベルと4軸全体の強みの総評",
+  "balanceComment": "4角形レーダー（筋トレ・読書・映像・DS）のバランス診断",
+  "dsEval": "DSの実践ログ・コンペ/資格/ポートフォリオの質と5軸スコアに基づく具体的評価",
   "workoutEval": "Strength Level統計基準やBIG3重量・種目レベルの具体的評価",
   "readingEval": "文化庁統計（成人の62.6%が月0冊等）を踏まえたページ数・冊数・カテゴリー傾向の具体的評価",
   "mediaEval": "視聴話数・完走・ジャンル傾向の具体的評価",
   "nextMissions": [
+    { "subject": "DS", "title": "具体的な次の一歩", "bonusHint": "例: 初回 +100 + AI実力査定" },
     { "subject": "筋トレ", "title": "具体的な次の一歩", "bonusHint": "例: 初回 +100 + PR +160 XP" },
     { "subject": "読書", "title": "具体的な次の一歩", "bonusHint": "例: 初回 +100 + 読了 +150 XP" },
     { "subject": "アニメ・ドラマ", "title": "具体的な次の一歩", "bonusHint": "例: 初回 +100 + 完走 +160 XP" }
@@ -4585,19 +5326,165 @@
           rankTitle: d.overall.rankTitle,
           overallComment: String(aiRes.overallComment),
           balanceComment: String(aiRes.balanceComment || ''),
+          dsEval: String(aiRes.dsEval || buildLocalAiAssessment(d).dsEval),
           workoutEval: String(aiRes.workoutEval || ''),
           readingEval: String(aiRes.readingEval || ''),
           mediaEval: String(aiRes.mediaEval || ''),
-          nextMissions: Array.isArray(aiRes.nextMissions) ? aiRes.nextMissions.slice(0, 3) : buildLocalAiAssessment(d).nextMissions
+          nextMissions: Array.isArray(aiRes.nextMissions) ? aiRes.nextMissions.slice(0, 4) : buildLocalAiAssessment(d).nextMissions
         };
         renderAiAssessmentReport(cachedAiEvalReport);
-        showToast('🤖 Gemini AIによる3科目レベル査定が完了しました！', 'pr', 4000);
+        showToast('🤖 Gemini AIによる4科目レベル査定が完了しました！', 'pr', 4000);
       } catch (err) {
         cachedAiEvalReport = buildLocalAiAssessment(d);
         renderAiAssessmentReport(cachedAiEvalReport);
         showToast(`AI接続に失敗したためスマート査定を表示しました（${err.message}）`, 'error', 4500);
       } finally {
-        if (btn) { btn.disabled = false; btn.textContent = '🤖 AIに3科目レベルを査定してもらう'; }
+        if (btn) { btn.disabled = false; btn.textContent = '🤖 AIに4科目レベルを査定してもらう'; }
+      }
+    }
+
+    /* -------- 🧪 データサイエンス専用：Gemini AI 5軸ルーブリック実力査定 -------- */
+    async function runDsAiAssessment(userTriggered = true) {
+      const hasKey = Boolean(state.aiConfig?.geminiApiKey?.trim());
+      const btn = document.getElementById('btn-run-ds-ai-eval');
+      const dBefore = computeAllLevels();
+
+      if (!hasKey) {
+        renderDsTab(dBefore);
+        renderLevelsTab(dBefore);
+        if (userTriggered) {
+          showToast('現在は成果ベース仮推定を表示中です。設定タブでGemini APIキーを登録すると、学びメモや成果物の中身をAIが直接読んでLv.1〜100を査定します！', 'violet', 5200);
+        }
+        return false;
+      }
+
+      if (btn) { btn.disabled = true; btn.textContent = '🤖 DS実力をAI査定中...'; }
+      try {
+        const prevEval = state.dsAiEval ? {
+          level: state.dsAiEval.level,
+          axes: state.dsAiEval.axes,
+          evaluatedAt: state.dsAiEval.evaluatedAt,
+          summary: state.dsAiEval.summary
+        } : null;
+
+        const recentLogs = [...(state.dsLogs || [])]
+          .sort((a, b) => b.date.localeCompare(a.date) || (b.createdAt || 0) - (a.createdAt || 0))
+          .slice(0, 45)
+          .map(l => ({
+            date: l.date,
+            category: getDsCategoryMeta(l.category).label,
+            action: getDsActionMeta(l.action).label,
+            project: l.dsItemId ? (getDsItemById(l.dsItemId)?.title || '') : '',
+            note: l.note || ''
+          }));
+
+        const itemsPayload = (state.dsItems || []).map(it => ({
+          title: it.title,
+          kind: getDsItemKindMeta(it.kind).label,
+          category: getDsCategoryMeta(it.category).label,
+          status: it.status,
+          progress: it.progress,
+          outcome: it.outcome || ''
+        }));
+
+        const dsPayload = {
+          previousEval: prevEval,
+          stats: {
+            activeDays: dBefore.ds.dsDays,
+            totalLogs: dBefore.ds.totalLogs,
+            outputCount: dBefore.ds.outputCount,
+            completedItems: dBefore.ds.completedItems,
+            categoryCounts: dBefore.ds.catCounts
+          },
+          projectsAndCerts: itemsPayload,
+          recentPracticeLogs: recentLogs
+        };
+
+        const prompt = `あなたは現役のリードデータサイエンティスト兼Kaggle Grandmaster級メンターAIです。
+以下のユーザーのデータサイエンス実践記録・コンペ/資格/ポートフォリオ実績を読み込み、「勉強時間」ではなく**実際にできるようになったこと・アウトプットの質と難易度・検証設計や数理理解の深さ**から実力レベル（Lv.1〜100）を厳正かつ前向きに査定してください。
+
+【採点ルーブリック（5軸 × 各0〜20点の整数、合計がそのままLv.1〜100）】
+1. engineering（実装・エンジニアリング力 0〜20）: Python/SQL実装、前処理、再現性、パイプライン化
+2. eda（EDA・特徴量設計力 0〜20）: データ理解、仮説検証、可視化、ドメイン特徴量設計
+3. stats（統計・数理基礎 0〜20）: 確率、仮説検定、統計検定、評価指標、実験計画・因果推論
+4. modeling（モデリング・ML/AI力 0〜20）: CV設計、リーク防止、GBDT/DL/LLMの選定・改善
+5. output（実践・アウトプット力 0〜20）: Kaggle Submit/メダル、資格合格、GitHub/記事/ポートフォリオ公開
+
+【厳守ルール】
+- 勉強時間の長さでは加点しない。「何を作り、何を発見し、何を改善したか」の証拠を評価する。
+- 記録が少ない初期段階は現実的に Lv.5〜25 程度から始め、Kaggle Submit・CV改善・資格合格・実データ分析などの明確な証拠に応じて上げる（実務ジュニア=Lv.40〜55、自走DS=Lv.55〜70、Expert/シニア=Lv.70〜85、Master/リード=Lv.85〜100）。
+- previousEval がある場合は急激にランダム上下させず、前回からの新規実績・学びの増加分を踏まえて連続性のある査定をし、deltaReason に変化の根拠を書く。
+
+ユーザーデータ: ${JSON.stringify(dsPayload)}
+
+必ず以下のJSONオブジェクトのみを出力してください（日本語）:
+{
+  "axes": { "engineering": 0, "eda": 0, "stats": 0, "modeling": 0, "output": 0 },
+  "tier": "現在の実力称号（例: 🐍 実装＆モデリング実践者）",
+  "summary": "現在の実力と強み・伸び方の総評（2〜3文）",
+  "deltaReason": "前回査定からの変化根拠（初回なら初回査定の根拠を1〜2文）",
+  "strengths": ["強み1（具体的な記録を引用）", "強み2"],
+  "gaps": ["今の課題・伸びしろ1", "伸びしろ2"],
+  "nextMissions": ["次Lvへ上がるための具体的な実践課題1", "実践課題2", "実践課題3"]
+}`;
+
+        const aiRes = await callGeminiJson(prompt);
+        if (!aiRes || !aiRes.axes) throw new Error('AI査定の応答形式が不正でした');
+
+        const clamp20 = (v) => Math.max(0, Math.min(20, Math.round(Number(v) || 0)));
+        const axes = {
+          engineering: clamp20(aiRes.axes.engineering),
+          eda:         clamp20(aiRes.axes.eda),
+          stats:       clamp20(aiRes.axes.stats),
+          modeling:    clamp20(aiRes.axes.modeling),
+          output:      clamp20(aiRes.axes.output)
+        };
+        const newLevel = Math.max(1, Math.min(MAX_LEVEL, axes.engineering + axes.eda + axes.stats + axes.modeling + axes.output));
+        const prevLv = prevEval ? Number(prevEval.level) : dBefore.ds.level;
+        const deltaLevel = newLevel - prevLv;
+        const nowIso = new Date().toISOString();
+
+        const evalRecord = {
+          level: newLevel,
+          axes,
+          tier: String(aiRes.tier || getDsTierLabel(newLevel)),
+          summary: String(aiRes.summary || ''),
+          deltaReason: String(aiRes.deltaReason || ''),
+          deltaLevel,
+          strengths: Array.isArray(aiRes.strengths) ? aiRes.strengths.map(String).slice(0, 4) : [],
+          gaps: Array.isArray(aiRes.gaps) ? aiRes.gaps.map(String).slice(0, 4) : [],
+          nextMissions: Array.isArray(aiRes.nextMissions) ? aiRes.nextMissions.map(String).slice(0, 4) : [],
+          evaluatedAt: nowIso,
+          model: state.aiConfig.geminiModel || 'gemini-2.5-flash',
+          logCountAtEval: (state.dsLogs || []).length,
+          completedItemsAtEval: (state.dsItems || []).filter(i => i.status === 'completed').length
+        };
+
+        state.dsAiEval = evalRecord;
+        if (!Array.isArray(state.dsEvalHistory)) state.dsEvalHistory = [];
+        state.dsEvalHistory.unshift({
+          id: uid(),
+          evaluatedAt: nowIso,
+          level: newLevel,
+          deltaLevel,
+          axes,
+          tier: evalRecord.tier,
+          deltaReason: evalRecord.deltaReason || evalRecord.summary
+        });
+        if (state.dsEvalHistory.length > 20) state.dsEvalHistory = state.dsEvalHistory.slice(0, 20);
+
+        cachedAiEvalReport = null;
+        saveState();
+        renderAll();
+
+        const diffText = prevEval ? (deltaLevel > 0 ? `（前回比 +${deltaLevel} 🆙）` : deltaLevel < 0 ? `（前回比 ${deltaLevel}）` : '（前回維持）') : '（初回査定）';
+        showToast(`🤖 DS実力AI査定完了！ Lv.${newLevel} ${diffText}`, deltaLevel > 0 ? 'pr' : 'violet', 5000);
+        return true;
+      } catch (err) {
+        showToast(`DS AI査定エラー: ${err.message}`, 'error', 5000);
+        return false;
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = '🤖 AIにDS成長度を査定してもらう'; }
       }
     }
 
@@ -4966,6 +5853,7 @@ JSON配列のみを出力してください。`;
           if (f === 'workout') c.classList.add('active-cyan');
           else if (f === 'reading') c.classList.add('active-emerald');
           else if (f === 'media') c.classList.add('active-rose');
+          else if (f === 'ds') c.classList.add('active-violet');
           else if (f === 'multi') c.classList.add('active-gold');
           else c.classList.add('active');
         }
@@ -4991,7 +5879,7 @@ JSON配列のみを出力してください。`;
         if (!map[dateStr]) {
           map[dateStr] = {
             date: dateStr,
-            workouts: [], readings: [], medias: [],
+            workouts: [], readings: [], medias: [], dsLogs: [],
             hasPR: false, totalVolume: 0,
             totalPages: 0, totalReadMinutes: 0,
             totalEpisodes: 0, totalMediaMinutes: 0,
@@ -5024,6 +5912,12 @@ JSON配列のみを出力してください。`;
         entry.medias.push(m);
         entry.totalEpisodes += Number(m.episodesWatched) || 0;
         entry.totalMediaMinutes += Number(m.minutes) || 0;
+      });
+
+      (state.dsLogs || []).forEach(l => {
+        if (getMonthKey(l.date) !== monthKey) return;
+        const entry = ensure(l.date);
+        entry.dsLogs.push(l);
       });
 
       Object.keys(state.dayMemos).forEach(dateStr => {
@@ -5193,13 +6087,15 @@ JSON配列のみを出力してください。`;
       const todaySets = todayWorkouts.reduce((a, w) => a + (w.sets ? w.sets.length : 0), 0);
       const todayReadPages = state.readingLogs.filter(r => r.date === today).reduce((a, r) => a + (Number(r.pages) || 0), 0);
       const todayMediaEps = state.mediaLogs.filter(m => m.date === today).reduce((a, m) => a + (Number(m.episodesWatched) || 0), 0);
+      const todayDsLogs = (state.dsLogs || []).filter(l => l.date === today);
 
       const workoutOk = todaySets >= 1;
       const readingOk = todayReadPages >= 5;
       const mediaOk = todayMediaEps >= 1;
-      const clearedCount = (workoutOk ? 1 : 0) + (readingOk ? 1 : 0) + (mediaOk ? 1 : 0);
+      const dsOk = todayDsLogs.length >= 1;
+      const clearedCount = (workoutOk ? 1 : 0) + (readingOk ? 1 : 0) + (mediaOk ? 1 : 0) + (dsOk ? 1 : 0);
       const isCleared = clearedCount >= 1;
-      const isPerfect = clearedCount === 3;
+      const isPerfect = clearedCount === 4;
       const todayIsRest = isRestDay(today);
 
       card.classList.toggle('cleared', isCleared && !isPerfect);
@@ -5213,9 +6109,9 @@ JSON配列のみを出力してください。`;
       const streaks = computeStreaks();
 
       const statusText = isPerfect
-        ? '🏆 3科目パーフェクト達成！（全デイリーボーナス +300 XP獲得済）'
+        ? '🏆 4科目パーフェクト達成！（全デイリーボーナス +400 XP獲得済）'
         : isCleared
-          ? `✓ 今日のノルマ達成！（${clearedCount}/3科目クリア・あと${3 - clearedCount}科目で追加ボーナス）`
+          ? `✓ 今日のノルマ達成！（${clearedCount}/4科目クリア・あと${4 - clearedCount}科目で追加ボーナス）`
           : todayIsRest
             ? `🛌 本日は戦略的オフ（ストリーク ${streaks.current}日 を保護中🛡）`
             : '🎯 今日の超低ハードルノルマ：どれか1つだけでCLEAR！';
@@ -5238,6 +6134,22 @@ JSON配列のみを出力してください。`;
         </div>
 
         <div class="norma-checks">
+          <div class="norma-check-item ${dsOk ? 'done' : ''}">
+            <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+              <span class="norma-check-mark">${dsOk ? '✓' : ''}</span>
+              <div style="min-width:0;">
+                <div style="font-weight:800;color:${dsOk ? 'var(--emerald)' : 'var(--violet)'};">🧪 DS 1着火以上</div>
+                <div style="font-size:11px;color:var(--text-secondary);" class="tabular">
+                  今日 ${todayDsLogs.length}件（Python / Kaggle / 統計）
+                </div>
+              </div>
+            </div>
+            <div style="display:flex;gap:4px;flex-shrink:0;">
+              <button type="button" class="quick-tap-btn violet" onclick="quickTapDs('python', 'code', 'Python/実装に触れた（15分着火）')" title="Python 15分着火">🐍コード</button>
+              <button type="button" class="quick-tap-btn violet" onclick="quickTapDs('kaggle', 'kaggle_cell', 'Kaggle 1セル実行 / EDA・実験')" title="Kaggle 1セル着火">🏆1セル</button>
+            </div>
+          </div>
+
           <div class="norma-check-item ${readingOk ? 'done' : ''}">
             <div style="display:flex;align-items:center;gap:8px;min-width:0;">
               <span class="norma-check-mark">${readingOk ? '✓' : ''}</span>
@@ -5322,11 +6234,12 @@ JSON配列のみを出力してください。`;
     function setHeatmapFilter(mode) {
       ui.heatmapFilter = mode;
       document.querySelectorAll('#grass-filter-chips .chip').forEach(btn => {
-        btn.classList.remove('active', 'active-cyan', 'active-emerald', 'active-rose');
+        btn.classList.remove('active', 'active-cyan', 'active-emerald', 'active-rose', 'active-violet');
         if (btn.dataset.grass === mode) {
           if (mode === 'workout') btn.classList.add('active-cyan');
           else if (mode === 'reading') btn.classList.add('active-emerald');
           else if (mode === 'media') btn.classList.add('active-rose');
+          else if (mode === 'ds') btn.classList.add('active-violet');
           else btn.classList.add('active');
         }
       });
@@ -5353,7 +6266,7 @@ JSON配列のみを出力してください。`;
       // 過去112日分の日別集計マップ
       const actMap = {};
       const ensure = (d) => {
-        if (!actMap[d]) actMap[d] = { wCount: 0, wSets: 0, rPages: 0, mEps: 0 };
+        if (!actMap[d]) actMap[d] = { wCount: 0, wSets: 0, rPages: 0, mEps: 0, dsCount: 0, dsOutputs: 0 };
         return actMap[d];
       };
       state.workouts.forEach(w => {
@@ -5371,6 +6284,13 @@ JSON配列のみを出力してください。`;
       state.mediaLogs.forEach(m => {
         if (m.date >= startStr && m.date <= todayStr) {
           ensure(m.date).mEps += (Number(m.episodesWatched) || 0);
+        }
+      });
+      (state.dsLogs || []).forEach(l => {
+        if (l.date >= startStr && l.date <= todayStr) {
+          const a = ensure(l.date);
+          a.dsCount += 1;
+          if (getDsActionMeta(l.action).isOutput) a.dsOutputs += 1;
         }
       });
 
@@ -5397,11 +6317,18 @@ JSON配列のみを出力してください。`;
           if (a.mEps >= 2) return 2;
           return 1;
         }
-        const subCnt = (a.wCount > 0 ? 1 : 0) + (a.rPages > 0 ? 1 : 0) + (a.mEps > 0 ? 1 : 0);
+        if (mode === 'ds') {
+          if (a.dsCount <= 0) return 0;
+          if (a.dsOutputs >= 2 || a.dsCount >= 3) return 4;
+          if (a.dsOutputs >= 1) return 3;
+          if (a.dsCount >= 2) return 2;
+          return 1;
+        }
+        const subCnt = (a.wCount > 0 ? 1 : 0) + (a.rPages > 0 ? 1 : 0) + (a.mEps > 0 ? 1 : 0) + (a.dsCount > 0 ? 1 : 0);
         if (subCnt === 0) return 0;
-        if (subCnt === 3) return 4;
+        if (subCnt >= 3) return 4;
         if (subCnt === 2) return 3;
-        const solid = a.wSets >= 4 || a.rPages >= 25 || a.mEps >= 2;
+        const solid = a.wSets >= 4 || a.rPages >= 25 || a.mEps >= 2 || a.dsOutputs >= 1;
         return solid ? 2 : 1;
       };
 
@@ -5436,6 +6363,7 @@ JSON配列のみを出力してください。`;
           if (a && a.wCount > 0) parts.push(`筋トレ${a.wCount}種目(${a.wSets}set)`);
           if (a && a.rPages > 0) parts.push(`読書${a.rPages}p`);
           if (a && a.mEps > 0) parts.push(`映像${a.mEps}話`);
+          if (a && a.dsCount > 0) parts.push(`DS ${a.dsCount}件`);
           const tip = isFuture ? `${dStr}` : `${formatJapaneseDate(dStr)}: ${parts.length ? parts.join(' / ') : isRest ? '🛌 戦略的オフ（休養日・ストリーク保護）' : '記録なし（タップで追加）'}`;
           colCells += `<button type="button" class="grass-cell ${isRest ? 'lv-rest' : `lv-${lv}`} ${isFuture ? 'future' : ''} ${dStr === todayStr ? 'is-today' : ''}" title="${escapeHtml(tip)}" aria-label="${escapeHtml(tip)}" ${isFuture ? 'disabled' : `onclick="openDayModal('${dStr}', 'summary')"`}></button>`;
         }
@@ -5457,7 +6385,7 @@ JSON配列のみを出力してください。`;
       `;
 
       const rate = elapsedDays > 0 ? Math.round((activeDays / elapsedDays) * 100) : 0;
-      const modeName = mode === 'all' ? '総合' : mode === 'workout' ? '筋トレ' : mode === 'reading' ? '読書' : '映像';
+      const modeName = mode === 'all' ? '総合' : mode === 'workout' ? '筋トレ' : mode === 'reading' ? '読書' : mode === 'ds' ? 'DS' : '映像';
       footer.innerHTML = `
         <div class="tabular">
           過去${elapsedDays}日間の${modeName}記録：<strong>${activeDays}日</strong>（継続率 <strong>${rate}%</strong>）
@@ -5472,7 +6400,7 @@ JSON配列のみを出力してください。`;
           <span class="grass-legend-sq lv-2"></span>
           <span class="grass-legend-sq lv-3"></span>
           <span class="grass-legend-sq lv-4"></span>
-          <span>${mode === 'all' ? '3科目制覇' : '多'}</span>
+          <span>${mode === 'all' ? '3科目以上' : '多'}</span>
         </div>
       `;
     }
@@ -5493,9 +6421,12 @@ JSON配列のみを出力してください。`;
       const totalReadMin = days.reduce((a, d) => a + d.totalReadMinutes, 0);
       const totalEps = days.reduce((a, d) => a + d.totalEpisodes, 0);
       const totalMediaMin = days.reduce((a, d) => a + d.totalMediaMinutes, 0);
+      const dsDaysMonth = days.filter(d => (d.dsLogs || []).length > 0).length;
+      const dsLogsMonth = days.reduce((a, d) => a + (d.dsLogs || []).length, 0);
+      const dsCompletedMonth = (state.dsItems || []).filter(i => i.status === 'completed' && i.completedDate && getMonthKey(i.completedDate) === mKey).length;
 
       const multiDays = days.filter(d => {
-        const cnt = (d.workouts.length > 0 ? 1 : 0) + (d.readings.length > 0 ? 1 : 0) + (d.medias.length > 0 ? 1 : 0);
+        const cnt = (d.workouts.length > 0 ? 1 : 0) + (d.readings.length > 0 ? 1 : 0) + (d.medias.length > 0 ? 1 : 0) + ((d.dsLogs || []).length > 0 ? 1 : 0);
         return cnt >= 2;
       }).length;
 
@@ -5511,6 +6442,11 @@ JSON配列のみを出力してください。`;
 
       document.getElementById('kpi-media-eps').innerHTML = `${totalEps.toLocaleString()}<span class="kpi-unit">話</span>`;
       document.getElementById('kpi-media-sub').textContent = `完走 ${completedMedia}本 / ${totalMediaMin}分`;
+
+      const kpiDsDays = document.getElementById('kpi-ds-days');
+      const kpiDsSub = document.getElementById('kpi-ds-sub');
+      if (kpiDsDays) kpiDsDays.innerHTML = `${dsDaysMonth}<span class="kpi-unit">日</span>`;
+      if (kpiDsSub) kpiDsSub.textContent = `実践 ${dsLogsMonth}件 / 達成 ${dsCompletedMonth}件`;
 
       document.getElementById('kpi-streak-days').innerHTML = `${streaks.current}<span class="kpi-unit">日${streaks.isProtectedToday ? ' 🛡' : ''}</span>`;
       document.getElementById('kpi-streak-sub').textContent = `最長 ${streaks.best}日 / 複数達成 ${multiDays}日${streaks.restUsedInCurrent > 0 ? ` / 休養保護 ${streaks.restUsedInCurrent}日` : ''}`;
@@ -5538,7 +6474,8 @@ JSON配列のみを出力してください。`;
         const hasW = info && info.workouts.length > 0;
         const hasR = info && info.readings.length > 0;
         const hasM = info && info.medias.length > 0;
-        const activeCount = (hasW ? 1 : 0) + (hasR ? 1 : 0) + (hasM ? 1 : 0);
+        const hasD = info && (info.dsLogs || []).length > 0;
+        const activeCount = (hasW ? 1 : 0) + (hasR ? 1 : 0) + (hasM ? 1 : 0) + (hasD ? 1 : 0);
         const restDay = activeCount === 0 && isRestDay(dateStr);
 
         let cls = 'cal-cell';
@@ -5546,6 +6483,7 @@ JSON配列のみを出力してください。`;
         else if (hasW) cls += ' status-workout';
         else if (hasR) cls += ' status-reading';
         else if (hasM) cls += ' status-media';
+        else if (hasD) cls += ' status-ds';
         else if (restDay) cls += ' status-rest';
         if (dateStr === today) cls += ' is-today';
 
@@ -5553,6 +6491,7 @@ JSON配列のみを出力してください。`;
           ${hasW ? '<span class="cal-mini-dot" style="background:var(--cyan);"></span>' : ''}
           ${hasR ? '<span class="cal-mini-dot" style="background:var(--emerald);"></span>' : ''}
           ${hasM ? '<span class="cal-mini-dot" style="background:var(--rose);"></span>' : ''}
+          ${hasD ? '<span class="cal-mini-dot" style="background:var(--violet);"></span>' : ''}
         </div>` : (restDay ? `<span style="font-size:9px;line-height:1;">🛌</span>` : '');
         const prMark = info && info.hasPR ? `<span class="cal-pr-dot" title="PR更新">🏆</span>` : '';
 
@@ -5577,7 +6516,7 @@ JSON配列のみを出力してください。`;
         for (let day = 1; day <= daysInMonth; day++) {
           const dateStr = `${mKey}-${String(day).padStart(2, '0')}`;
           rows.push(dayMap[dateStr] || {
-            date: dateStr, workouts: [], readings: [], medias: [],
+            date: dateStr, workouts: [], readings: [], medias: [], dsLogs: [],
             hasPR: false, totalVolume: 0, totalPages: 0, totalReadMinutes: 0,
             totalEpisodes: 0, totalMediaMinutes: 0, memo: ''
           });
@@ -5586,7 +6525,7 @@ JSON配列のみを出力してください。`;
         rows = Object.values(dayMap);
         if (getMonthKey(today) === mKey && !dayMap[today] && ui.homeFilter === 'all') {
           rows.push({
-            date: today, workouts: [], readings: [], medias: [],
+            date: today, workouts: [], readings: [], medias: [], dsLogs: [],
             hasPR: false, totalVolume: 0, totalPages: 0, totalReadMinutes: 0,
             totalEpisodes: 0, totalMediaMinutes: 0, memo: ''
           });
@@ -5597,10 +6536,12 @@ JSON配列のみを出力してください。`;
         const hasW = r.workouts.length > 0;
         const hasR = r.readings.length > 0;
         const hasM = r.medias.length > 0;
-        const cnt = (hasW ? 1 : 0) + (hasR ? 1 : 0) + (hasM ? 1 : 0);
+        const hasD = (r.dsLogs || []).length > 0;
+        const cnt = (hasW ? 1 : 0) + (hasR ? 1 : 0) + (hasM ? 1 : 0) + (hasD ? 1 : 0);
         if (ui.homeFilter === 'workout') return hasW;
         if (ui.homeFilter === 'reading') return hasR;
         if (ui.homeFilter === 'media') return hasM;
+        if (ui.homeFilter === 'ds') return hasD;
         if (ui.homeFilter === 'multi') return cnt >= 2;
         return true;
       });
@@ -5609,7 +6550,7 @@ JSON配列のみを出力してください。`;
 
       const tbody = document.getElementById('daily-table-body');
       if (rows.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="6"><div class="empty-state">条件に一致する記録はありません。「＋ 今日の記録をサクッと追加」から登録できます。</div></td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="7"><div class="empty-state">条件に一致する記録はありません。「＋ 今日の記録をサクッと追加」から登録できます。</div></td></tr>`;
         return;
       }
 
@@ -5617,8 +6558,10 @@ JSON配列のみを出力してください。`;
         const hasW = row.workouts.length > 0;
         const hasR = row.readings.length > 0;
         const hasM = row.medias.length > 0;
-        const cnt = (hasW ? 1 : 0) + (hasR ? 1 : 0) + (hasM ? 1 : 0);
-        const stripCls = cnt >= 2 ? 'multi' : hasW ? 'workout' : hasR ? 'reading' : hasM ? 'media' : '';
+        const dls = row.dsLogs || [];
+        const hasD = dls.length > 0;
+        const cnt = (hasW ? 1 : 0) + (hasR ? 1 : 0) + (hasM ? 1 : 0) + (hasD ? 1 : 0);
+        const stripCls = cnt >= 2 ? 'multi' : hasW ? 'workout' : hasR ? 'reading' : hasM ? 'media' : hasD ? 'ds' : '';
         const dowIdx = getDowIndex(row.date);
         const dowCls = dowIdx === 0 ? 'dow-sun' : dowIdx === 6 ? 'dow-sat' : '';
         const isTodayBadge = row.date === today ? `<span class="badge badge-gold" style="font-size:10px;padding:1px 6px;">今日</span>` : '';
@@ -5677,6 +6620,26 @@ JSON配列のみを出力してください。`;
           </div>`;
         }
 
+        let dsHtml = `<span class="cell-empty">—</span>`;
+        if (hasD) {
+          const cats = [...new Set(dls.map(l => getDsCategoryMeta(l.category)))];
+          const items = dls.map(l => {
+            const act = getDsActionMeta(l.action);
+            const proj = l.dsItemId ? getDsItemById(l.dsItemId) : null;
+            return `<div style="font-size:12.5px;line-height:1.45;">
+              <strong>${escapeHtml(act.label)}</strong>${proj ? ` <span style="color:var(--violet);">(${escapeHtml(proj.title)})</span>` : ''}
+              ${l.note ? `<div style="font-size:11.5px;color:var(--text-secondary);">${escapeHtml(l.note.slice(0, 60))}${l.note.length > 60 ? '…' : ''}</div>` : ''}
+            </div>`;
+          }).join('');
+          dsHtml = `<div class="cell-stack">
+            <div class="cell-meta-row">
+              ${cats.map(c => `<span class="badge badge-violet">${c.icon} ${c.short}</span>`).join('')}
+              <span class="badge badge-neutral tabular">${dls.length}件</span>
+            </div>
+            ${items}
+          </div>`;
+        }
+
         const memoHtml = row.memo ? `<div class="cell-memo">${escapeHtml(row.memo)}</div>` : `<span class="cell-empty">—</span>`;
 
         return `<tr>
@@ -5692,6 +6655,7 @@ JSON配列のみを出力してください。`;
           <td>${workoutHtml}</td>
           <td>${readingHtml}</td>
           <td>${mediaHtml}</td>
+          <td>${dsHtml}</td>
           <td>${memoHtml}</td>
           <td style="text-align:center;"><button class="btn btn-sm" onclick="openDayModal('${row.date}', 'summary')">編集</button></td>
         </tr>`;
@@ -7161,7 +8125,475 @@ JSON配列のみを出力してください。`;
     }
 
     /* =========================================================================
-       日別詳細・クイック追加モーダル（筋トレ・読書・映像すべて対応）
+       タブ5：データサイエンス（AI 5軸実力査定・1タップ着火・実践ログ・案件棚）
+       ========================================================================= */
+    function populateDsSelects() {
+      const items = Array.isArray(state.dsItems) ? state.dsItems : [];
+      const order = { active: 0, plan: 1, completed: 2 };
+      const sorted = [...items].sort((a, b) => (order[a.status] ?? 9) - (order[b.status] ?? 9));
+      const opts = `<option value="">なし（単発の実践・学び）</option>` + sorted.map(it => {
+        const k = getDsItemKindMeta(it.kind);
+        const stLabel = it.status === 'completed' ? '【達成】' : (it.status === 'plan' ? '【計画】' : '');
+        return `<option value="${escapeHtml(it.id)}">${escapeHtml(`${k.icon} ${stLabel}${it.title}`)}</option>`;
+      }).join('');
+
+      ['ds-item-select', 'dm-ds-item'].forEach(selId => {
+        const el = document.getElementById(selId);
+        if (!el) return;
+        const prev = el.value;
+        el.innerHTML = opts;
+        if (prev && items.some(i => i.id === prev)) el.value = prev;
+      });
+    }
+
+    function setDsShelfFilter(status) {
+      ui.dsShelfFilter = status;
+      document.querySelectorAll('#ds-shelf-filter [data-ds-status]').forEach(btn => {
+        btn.classList.toggle('active-violet', btn.dataset.dsStatus === status);
+      });
+      renderDsTab();
+    }
+
+    function setDsLogFilter(cat) {
+      ui.dsLogFilter = cat;
+      document.querySelectorAll('#ds-log-filter [data-ds-cat]').forEach(btn => {
+        btn.classList.toggle('active-violet', btn.dataset.dsCat === cat);
+      });
+      renderDsTab();
+    }
+
+    function renderDsTab(preData) {
+      const data = preData || computeAllLevels();
+      const ds = data.ds;
+      const dateInput = document.getElementById('ds-date');
+      if (dateInput && !dateInput.value) dateInput.value = getTodayStr();
+
+      populateDsSelects();
+
+      // 1タップ直後の追記バー表示制御
+      const quickBar = document.getElementById('ds-quick-memo-bar');
+      if (quickBar) {
+        const targetExists = ui.lastQuickDsLogId && (state.dsLogs || []).some(l => l.id === ui.lastQuickDsLogId);
+        if (!targetExists) ui.lastQuickDsLogId = null;
+        quickBar.style.display = targetExists ? 'block' : 'none';
+      }
+
+      // 1. AI 5軸実力査定ヒーローカード
+      const panel = document.getElementById('ds-ai-level-panel');
+      if (panel) {
+        const deltaBadge = (ds.source === 'ai' && ds.deltaLevel !== 0)
+          ? `<span class="badge ${ds.deltaLevel > 0 ? 'badge-emerald' : 'badge-neutral'} tabular">${ds.deltaLevel > 0 ? `+${ds.deltaLevel}` : ds.deltaLevel} Lv</span>`
+          : '';
+        const evalTimeText = ds.evaluatedAt ? formatSyncTimestamp(ds.evaluatedAt) : '';
+        const reevalBadge = ds.needsReeval
+          ? `<span class="badge badge-gold">新着ログ +${ds.newLogsSinceEval}件 — 再査定おすすめ</span>`
+          : '';
+        const hasKey = Boolean(state.aiConfig?.geminiApiKey?.trim());
+
+        panel.innerHTML = `
+          <div style="display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:14px;">
+            <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+              <div style="min-width:104px;padding:10px 14px;border-radius:14px;background:var(--violet-bg);border:1px solid var(--violet-border);text-align:center;">
+                <div style="font-size:11px;font-weight:700;color:var(--violet);">DS 実力レベル</div>
+                <div class="tabular" style="font-size:32px;font-weight:900;line-height:1.1;color:var(--violet);">Lv.${ds.level}<span style="font-size:13px;font-weight:700;color:var(--text-secondary);">/100</span></div>
+              </div>
+              <div>
+                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:4px;">
+                  <span class="badge badge-violet" style="font-size:12px;">${escapeHtml(ds.tier)}</span>
+                  <span class="badge ${ds.source === 'ai' ? 'badge-gold' : 'badge-neutral'}">${escapeHtml(ds.sourceLabel)}</span>
+                  ${deltaBadge}
+                  ${reevalBadge}
+                </div>
+                <div style="font-size:13px;color:var(--text-primary);line-height:1.6;max-width:640px;">${escapeHtml(ds.summary || '実践ログと成果メモを貯めて、AIに5軸で実力査定してもらおう。')}</div>
+                ${ds.deltaReason ? `<div style="font-size:12px;color:var(--violet);margin-top:4px;">📈 変化根拠：${escapeHtml(ds.deltaReason)}</div>` : ''}
+                ${evalTimeText ? `<div style="font-size:11px;color:var(--text-muted);margin-top:3px;">最終AI査定：${escapeHtml(evalTimeText)}</div>` : ''}
+              </div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+              <div style="padding:8px 12px;border-radius:10px;background:var(--bg-elevated);border:1px solid var(--border);font-size:11.5px;color:var(--text-secondary);" class="tabular">
+                実践 <strong style="color:var(--text-primary);">${ds.dsDays}日</strong> ・ 成果/提出 <strong style="color:var(--violet);">${ds.outputCount}件</strong> ・ 達成 <strong style="color:var(--gold);">${ds.completedItems}件</strong> ・ 総合寄与 <strong style="color:var(--violet);">+${ds.xp.toLocaleString()} XP</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="ds-axis-grid">
+            ${DS_AXES.map(ax => {
+              const sc = ds.axes[ax.key] || 0;
+              const pct = Math.min(100, Math.round((sc / 20) * 100));
+              return `<div class="ds-axis-card">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:4px;">
+                  <span style="font-size:11.5px;font-weight:700;">${ax.icon} ${escapeHtml(ax.short)}</span>
+                  <span class="tabular" style="font-size:13px;font-weight:800;color:var(--violet);">${sc}<span style="font-size:10px;color:var(--text-muted);">/20</span></span>
+                </div>
+                <div class="xp-bar-track" style="height:6px;margin:5px 0;"><div class="xp-bar-fill violet" style="width:${pct}%"></div></div>
+                <div style="font-size:10.5px;color:var(--text-muted);line-height:1.35;">${escapeHtml(ax.desc)}</div>
+              </div>`;
+            }).join('')}
+          </div>
+
+          ${(ds.strengths.length > 0 || ds.gaps.length > 0 || ds.nextMissions.length > 0) ? `
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:12px;">
+              ${ds.strengths.length > 0 ? `<div style="padding:10px 12px;border-radius:10px;background:var(--emerald-bg);border:1px solid var(--emerald-border);">
+                <div style="font-size:11.5px;font-weight:800;color:var(--emerald);margin-bottom:4px;">✅ 確認できた強み</div>
+                <ul style="margin:0;padding-left:16px;font-size:12px;line-height:1.6;">${ds.strengths.map(s => `<li>${escapeHtml(s)}</li>`).join('')}</ul>
+              </div>` : ''}
+              ${ds.gaps.length > 0 ? `<div style="padding:10px 12px;border-radius:10px;background:var(--bg-elevated);border:1px solid var(--border);">
+                <div style="font-size:11.5px;font-weight:800;color:var(--gold);margin-bottom:4px;">🔍 伸びしろ・ギャップ</div>
+                <ul style="margin:0;padding-left:16px;font-size:12px;line-height:1.6;">${ds.gaps.map(g => `<li>${escapeHtml(g)}</li>`).join('')}</ul>
+              </div>` : ''}
+              ${ds.nextMissions.length > 0 ? `<div style="padding:10px 12px;border-radius:10px;background:var(--violet-bg);border:1px solid var(--violet-border);">
+                <div style="font-size:11.5px;font-weight:800;color:var(--violet);margin-bottom:4px;">🎯 次のレベルアップ・ミッション</div>
+                <ul style="margin:0;padding-left:16px;font-size:12px;line-height:1.6;">${ds.nextMissions.map(m => `<li>${escapeHtml(m)}</li>`).join('')}</ul>
+              </div>` : ''}
+            </div>
+          ` : `
+            <div style="margin-top:10px;padding:9px 12px;border-radius:10px;background:var(--bg-elevated);border:1px dashed var(--violet-border);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:var(--text-secondary);">
+              <span>💡 勉強時間ではなく<strong>「何を実装・検証・提出したか」</strong>で実力を測ります。${hasKey ? '右上の「AIにDS成長度を査定してもらう」で5軸査定を実行できます。' : '設定タブでGemini APIキーを登録すると、実践メモ・Kaggle実績からAIが5軸で査定します。'}</span>
+              ${hasKey ? `<button type="button" class="btn btn-sm btn-violet-soft" onclick="runDsAiAssessment(true)">今すぐAI査定</button>` : `<button type="button" class="btn btn-sm btn-ghost" onclick="switchTab('settings')">⚙️ APIキー設定へ</button>`}
+            </div>
+          `}
+        `;
+      }
+
+      // 2. コンペ・資格・ポートフォリオ棚
+      const itemsGrid = document.getElementById('ds-items-grid');
+      if (itemsGrid) {
+        const items = Array.isArray(state.dsItems) ? state.dsItems : [];
+        const filtered = ui.dsShelfFilter === 'all' ? items : items.filter(i => i.status === ui.dsShelfFilter);
+        const stOrder = { active: 0, plan: 1, completed: 2 };
+        filtered.sort((a, b) => (stOrder[a.status] ?? 9) - (stOrder[b.status] ?? 9));
+
+        const logCountByItem = {};
+        (state.dsLogs || []).forEach(l => { if (l.dsItemId) logCountByItem[l.dsItemId] = (logCountByItem[l.dsItemId] || 0) + 1; });
+
+        if (filtered.length === 0) {
+          itemsGrid.innerHTML = `<div class="empty-state" style="padding:20px 12px;">
+            対象プロジェクト・資格がありません。「＋ コンペ・資格・案件を追加」からKaggleコンペや統計検定、個人開発を登録しよう。
+          </div>`;
+        } else {
+          itemsGrid.innerHTML = filtered.map(it => {
+            const kMeta = getDsItemKindMeta(it.kind);
+            const cMeta = getDsCategoryMeta(it.category);
+            const spineCls = it.status === 'completed' ? 'ds-done' : (it.status === 'plan' ? 'ds-plan' : 'ds-active');
+            const stBadge = it.status === 'completed'
+              ? '<span class="badge badge-gold">🏆 達成・完了</span>'
+              : (it.status === 'plan' ? '<span class="badge badge-neutral">計画中</span>' : '<span class="badge badge-violet">進行中</span>');
+            const pct = Math.max(0, Math.min(100, Number(it.progress) || 0));
+            const linkedLogs = logCountByItem[it.id] || 0;
+            return `<div class="book-card">
+              <div class="book-spine ${spineCls}"></div>
+              <div>
+                <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:5px;">
+                  <div style="font-weight:800;font-size:14px;line-height:1.35;">${kMeta.icon} ${escapeHtml(it.title)}</div>
+                  ${stBadge}
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px;">
+                  <span class="badge badge-neutral">${escapeHtml(kMeta.label)}</span>
+                  <span class="badge badge-violet">${cMeta.icon} ${escapeHtml(cMeta.short)}</span>
+                  <span class="badge badge-neutral tabular">実践ログ ${linkedLogs}件</span>
+                  ${it.completedDate ? `<span class="badge badge-gold tabular">達成 ${escapeHtml(it.completedDate)}</span>` : ''}
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+                  <div class="progress-bar" style="flex:1;"><div class="progress-fill ${it.status === 'completed' ? 'finished' : 'ds'}" style="width:${pct}%"></div></div>
+                  <span class="tabular" style="font-size:11.5px;font-weight:700;color:var(--text-secondary);min-width:34px;text-align:right;">${pct}%</span>
+                </div>
+                ${it.outcome ? `<div style="font-size:12px;color:var(--text-secondary);line-height:1.5;background:var(--bg-surface);padding:7px 9px;border-radius:8px;border:1px solid var(--border);">${escapeHtml(it.outcome)}</div>` : ''}
+              </div>
+              <div style="display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;padding-top:4px;border-top:1px solid var(--border);">
+                <button type="button" class="btn btn-sm ${it.status === 'completed' ? '' : 'btn-violet-soft'}" onclick="toggleDsItemStatus('${it.id}')">
+                  ${it.status === 'completed' ? '進行中に戻す' : '🏆 達成にする'}
+                </button>
+                <button type="button" class="btn btn-sm btn-ghost" onclick="openDsItemModal('${it.id}')">編集</button>
+                <button type="button" class="btn btn-sm btn-danger-soft" onclick="deleteDsItem('${it.id}')">削除</button>
+              </div>
+            </div>`;
+          }).join('');
+        }
+      }
+
+      // 3. DS実践・アウトプット履歴
+      const histEl = document.getElementById('ds-history-list');
+      if (histEl) {
+        const logs = Array.isArray(state.dsLogs) ? state.dsLogs : [];
+        const filteredLogs = (ui.dsLogFilter === 'all' ? logs : logs.filter(l => l.category === ui.dsLogFilter))
+          .slice()
+          .sort((a, b) => (b.date || '').localeCompare(a.date || '') || (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0))
+          .slice(0, 40);
+
+        if (filteredLogs.length === 0) {
+          histEl.innerHTML = `<div class="empty-state" style="padding:20px 12px;">
+            まだ実践ログがありません。上の1タップ着火または実践フォームから今日の学び・アウトプットを記録しよう。
+          </div>`;
+        } else {
+          histEl.innerHTML = filteredLogs.map(l => {
+            const cMeta = getDsCategoryMeta(l.category);
+            const aMeta = getDsActionMeta(l.action);
+            const linked = l.dsItemId ? getDsItemById(l.dsItemId) : null;
+            return `<div class="history-item">
+              <div class="history-top">
+                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
+                  <span class="tabular" style="font-weight:800;font-size:12.5px;">${formatJapaneseDate(l.date)}</span>
+                  <span class="badge badge-violet">${cMeta.icon} ${escapeHtml(cMeta.short)}</span>
+                  <span class="badge ${aMeta.isOutput ? 'badge-gold' : 'badge-neutral'}">${escapeHtml(aMeta.label)}</span>
+                  ${l.minutes > 0 ? `<span class="badge badge-neutral tabular">参考 ${l.minutes}分</span>` : ''}
+                </div>
+                <button type="button" class="btn btn-sm btn-danger-soft" style="min-height:28px;padding:2px 8px;" onclick="deleteDsLog('${l.id}')">削除</button>
+              </div>
+              ${linked ? `<div style="font-size:12px;font-weight:700;color:var(--violet);">🗂️ ${escapeHtml(linked.title)}</div>` : ''}
+              ${l.note ? `<div style="font-size:12.5px;color:var(--text-secondary);line-height:1.55;white-space:pre-wrap;">${escapeHtml(l.note)}</div>` : '<div style="font-size:11.5px;color:var(--text-muted);">（メモなし）</div>'}
+            </div>`;
+          }).join('');
+        }
+      }
+
+      // 4. AI実力査定の成長ヒストリー
+      const evalList = document.getElementById('ds-eval-history-list');
+      if (evalList) {
+        const hist = Array.isArray(state.dsEvalHistory) ? state.dsEvalHistory : [];
+        if (hist.length === 0) {
+          evalList.innerHTML = `<div class="empty-state" style="padding:20px 12px;">
+            まだAI実力査定の履歴がありません。「🤖 AIにDS成長度を査定してもらう」を押すと、5軸スコアと根拠がここに蓄積されます。
+          </div>`;
+        } else {
+          evalList.innerHTML = hist.slice(0, 15).map(h => {
+            const ax = h.axes || {};
+            const deltaHtml = (Number.isFinite(Number(h.deltaLevel)) && Number(h.deltaLevel) !== 0)
+              ? `<span class="badge ${h.deltaLevel > 0 ? 'badge-emerald' : 'badge-neutral'} tabular">${h.deltaLevel > 0 ? `+${h.deltaLevel}` : h.deltaLevel} Lv</span>`
+              : '';
+            return `<div class="quote-item" style="border-left-color:var(--violet);">
+              <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;margin-bottom:5px;">
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                  <strong class="tabular" style="color:var(--violet);font-size:15px;">Lv.${h.level}</strong>
+                  ${deltaHtml}
+                  <span class="badge badge-violet">${escapeHtml(h.tier || getDsTierLabel(h.level))}</span>
+                </div>
+                <span class="tabular" style="font-size:11px;color:var(--text-muted);">${escapeHtml(formatSyncTimestamp(h.evaluatedAt))}</span>
+              </div>
+              <div class="tabular" style="display:flex;flex-wrap:wrap;gap:6px;font-size:11px;color:var(--text-secondary);margin-bottom:6px;">
+                <span>🐍実装 ${ax.engineering ?? 0}/20</span>
+                <span>🔍EDA ${ax.eda ?? 0}/20</span>
+                <span>📐統計 ${ax.stats ?? 0}/20</span>
+                <span>🤖ML ${ax.modeling ?? 0}/20</span>
+                <span>🏆実践 ${ax.output ?? 0}/20</span>
+              </div>
+              ${h.summary ? `<div style="font-size:12px;color:var(--text-primary);line-height:1.5;">${escapeHtml(h.summary)}</div>` : ''}
+              ${h.deltaReason ? `<div style="font-size:11.5px;color:var(--violet);margin-top:3px;">${escapeHtml(h.deltaReason)}</div>` : ''}
+            </div>`;
+          }).join('');
+        }
+      }
+    }
+
+    function quickTapDs(category = 'python', action = 'code', defaultNote = '') {
+      const today = getTodayStr();
+      const lvBefore = captureLevelSnapshot();
+      const hadTodayDs = (state.dsLogs || []).some(l => l.date === today);
+      const cMeta = getDsCategoryMeta(category);
+      const aMeta = getDsActionMeta(action);
+
+      const newLog = {
+        id: uid('ds'),
+        date: today,
+        category: DS_CATEGORIES[category] ? category : 'python',
+        action: DS_ACTIONS[action] ? action : 'code',
+        dsItemId: '',
+        minutes: 0,
+        note: (defaultNote || `${cMeta.short}：${aMeta.label}`).trim(),
+        createdAt: Date.now()
+      };
+      if (!Array.isArray(state.dsLogs)) state.dsLogs = [];
+      state.dsLogs.push(newLog);
+      ui.lastQuickDsLogId = newLog.id;
+
+      cachedAiEvalReport = null;
+      saveState();
+      renderAll();
+
+      const memoInput = document.getElementById('ds-quick-memo-input');
+      if (memoInput && ui.activeTab === 'ds') {
+        memoInput.value = '';
+      }
+
+      const bonusMsg = hadTodayDs ? '' : '（デイリー着火 +100 XP！）';
+      showToast(`🧪 ${cMeta.icon} ${cMeta.short}を記録しました${bonusMsg}`, 'violet', 5000, () => {
+        state.dsLogs = (state.dsLogs || []).filter(l => l.id !== newLog.id);
+        if (ui.lastQuickDsLogId === newLog.id) ui.lastQuickDsLogId = null;
+        cachedAiEvalReport = null;
+        saveState();
+        renderAll();
+        showToast('DSの1タップ記録を取り消しました', 'info');
+      });
+      notifyXpAndLevelChanges(lvBefore, 'ds');
+    }
+
+    function appendQuickDsMemo() {
+      const input = document.getElementById('ds-quick-memo-input');
+      const text = (input?.value || '').trim();
+      if (!text) return showToast('今日やった具体的な内容を入力してください', 'error');
+      const log = (state.dsLogs || []).find(l => l.id === ui.lastQuickDsLogId);
+      if (!log) {
+        ui.lastQuickDsLogId = null;
+        renderDsTab();
+        return showToast('対象の1タップ記録が見つかりませんでした', 'error');
+      }
+      const lvBefore = captureLevelSnapshot();
+      log.note = text;
+      input.value = '';
+      ui.lastQuickDsLogId = null;
+      cachedAiEvalReport = null;
+      saveState();
+      renderAll();
+      showToast('✨ 実践メモを追記しました（AI査定の一次証拠になります）', 'violet');
+      notifyXpAndLevelChanges(lvBefore, 'ds');
+    }
+
+    function saveDsLog() {
+      const dateStr = document.getElementById('ds-date').value || getTodayStr();
+      const category = document.getElementById('ds-category').value || 'python';
+      const action = document.getElementById('ds-action').value || 'code';
+      const dsItemId = document.getElementById('ds-item-select').value || '';
+      const rawMin = parseInt(document.getElementById('ds-minutes').value, 10);
+      const minutes = (!isNaN(rawMin) && rawMin > 0) ? rawMin : 0;
+      const note = document.getElementById('ds-note').value.trim();
+
+      const lvBefore = captureLevelSnapshot();
+      if (!Array.isArray(state.dsLogs)) state.dsLogs = [];
+      state.dsLogs.push({
+        id: uid('ds'),
+        date: dateStr,
+        category,
+        action,
+        dsItemId,
+        minutes,
+        note,
+        createdAt: Date.now()
+      });
+
+      document.getElementById('ds-minutes').value = '';
+      document.getElementById('ds-note').value = '';
+      cachedAiEvalReport = null;
+      saveState();
+      renderAll();
+
+      const cMeta = getDsCategoryMeta(category);
+      showToast(`🧪 ${formatJapaneseDate(dateStr)}のDS実践（${cMeta.short}）を保存しました`, 'violet');
+      notifyXpAndLevelChanges(lvBefore, 'ds');
+    }
+
+    function deleteDsLog(id) {
+      state.dsLogs = (state.dsLogs || []).filter(l => l.id !== id);
+      if (ui.lastQuickDsLogId === id) ui.lastQuickDsLogId = null;
+      cachedAiEvalReport = null;
+      saveState();
+      renderAll();
+      if (document.getElementById('day-modal').classList.contains('open')) renderDayModalSummary();
+      showToast('DS実践ログを削除しました', 'info');
+    }
+
+    function openDsItemModal(editId = null) {
+      const item = editId ? getDsItemById(editId) : null;
+      document.getElementById('ds-item-modal-title').textContent = item ? '🧪 DS案件・コンペ・資格を編集' : '🧪 DS案件・コンペ・資格を登録';
+      document.getElementById('dsi-edit-id').value = item ? item.id : '';
+      document.getElementById('dsi-title').value = item ? (item.title || '') : '';
+      document.getElementById('dsi-kind').value = item ? (item.kind || 'project') : 'kaggle';
+      document.getElementById('dsi-category').value = item ? (item.category || 'python') : 'kaggle';
+      document.getElementById('dsi-status').value = item ? (item.status || 'active') : 'active';
+      document.getElementById('dsi-progress').value = item ? (Number(item.progress) || 0) : 0;
+      document.getElementById('dsi-outcome').value = item ? (item.outcome || '') : '';
+      openModal('ds-item-modal');
+    }
+
+    function saveDsItem() {
+      const editId = document.getElementById('dsi-edit-id').value;
+      const title = document.getElementById('dsi-title').value.trim();
+      if (!title) return showToast('タイトルを入力してください', 'error');
+
+      const kind = document.getElementById('dsi-kind').value || 'project';
+      const category = document.getElementById('dsi-category').value || 'python';
+      const status = document.getElementById('dsi-status').value || 'active';
+      let progress = parseInt(document.getElementById('dsi-progress').value, 10);
+      progress = isNaN(progress) ? 0 : Math.max(0, Math.min(100, progress));
+      if (status === 'completed' && progress < 100) progress = 100;
+      const outcome = document.getElementById('dsi-outcome').value.trim();
+
+      const lvBefore = captureLevelSnapshot();
+      if (!Array.isArray(state.dsItems)) state.dsItems = [];
+
+      if (editId) {
+        const existing = getDsItemById(editId);
+        if (existing) {
+          const becameDone = existing.status !== 'completed' && status === 'completed';
+          existing.title = title;
+          existing.kind = kind;
+          existing.category = category;
+          existing.status = status;
+          existing.progress = progress;
+          existing.outcome = outcome;
+          if (becameDone) existing.completedDate = getTodayStr();
+          else if (status !== 'completed') existing.completedDate = '';
+        }
+      } else {
+        state.dsItems.push({
+          id: uid('dsi'),
+          title,
+          kind,
+          category,
+          status,
+          progress,
+          outcome,
+          completedDate: status === 'completed' ? getTodayStr() : '',
+          createdAt: Date.now()
+        });
+      }
+
+      cachedAiEvalReport = null;
+      saveState();
+      renderAll();
+      closeModal('ds-item-modal');
+      showToast(editId ? `『${title}』を更新しました` : `🧪 『${title}』をDS棚に登録しました`, 'violet');
+      notifyXpAndLevelChanges(lvBefore, 'ds');
+    }
+
+    function toggleDsItemStatus(id) {
+      const item = getDsItemById(id);
+      if (!item) return;
+      const lvBefore = captureLevelSnapshot();
+      if (item.status === 'completed') {
+        item.status = 'active';
+        item.completedDate = '';
+        if (item.progress >= 100) item.progress = 80;
+        showToast(`『${item.title}』を進行中に戻しました`, 'info');
+      } else {
+        item.status = 'completed';
+        item.progress = 100;
+        item.completedDate = getTodayStr();
+        showToast(`🏆 『${item.title}』を達成しました！（+160 XP・AI査定対象）`, 'pr', 4500);
+      }
+      cachedAiEvalReport = null;
+      saveState();
+      renderAll();
+      notifyXpAndLevelChanges(lvBefore, 'ds');
+    }
+
+    function deleteDsItem(id) {
+      const item = getDsItemById(id);
+      if (!item) return;
+      openConfirmModal(
+        'DSプロジェクト・資格を削除',
+        `『${item.title}』を削除しますか？（紐づいていた実践ログ自体は残ります）`,
+        () => {
+          state.dsItems = (state.dsItems || []).filter(i => i.id !== id);
+          (state.dsLogs || []).forEach(l => { if (l.dsItemId === id) l.dsItemId = ''; });
+          cachedAiEvalReport = null;
+          saveState();
+          renderAll();
+          showToast(`『${item.title}』を削除しました`, 'info');
+        }
+      );
+    }
+
+    /* =========================================================================
+       日別詳細・クイック追加モーダル（筋トレ・読書・映像・DS 4科目対応）
        ========================================================================= */
     function openDayModal(dateStr, mode = 'summary') {
       ui.dayModalDate = dateStr;
@@ -7170,6 +8602,7 @@ JSON配列のみを出力してください。`;
       populateWorkoutExerciseSelects();
       populateReadingSelects();
       populateMediaSelects();
+      populateDsSelects();
 
       document.getElementById('day-modal-memo').value = state.dayMemos[dateStr] || '';
       renderDayModalSummary();
@@ -7187,14 +8620,17 @@ JSON配列のみを出力してください。`;
       document.getElementById('dm-m-eps').value = '';
       document.getElementById('dm-m-minutes').value = '';
       document.getElementById('dm-m-note').value = '';
+      const dmDsNote = document.getElementById('dm-ds-note');
+      if (dmDsNote) dmDsNote.value = '';
 
       switchDayModalTab(mode === 'quick' ? 'workout' : 'summary');
       openModal('day-modal');
     }
 
     function switchDayModalTab(tab) {
-      ['summary', 'workout', 'reading', 'media'].forEach(k => {
-        document.getElementById(`dtab-${k}`).style.display = k === tab ? 'block' : 'none';
+      ['summary', 'workout', 'reading', 'media', 'ds'].forEach(k => {
+        const pane = document.getElementById(`dtab-${k}`);
+        if (pane) pane.style.display = k === tab ? 'block' : 'none';
       });
       document.querySelectorAll('#day-modal .modal-tab-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.dtab === tab);
@@ -7264,6 +8700,29 @@ JSON配列のみを出力してください。`;
               ${m.note ? `<div style="font-size:12px;color:var(--text-secondary);">${escapeHtml(m.note)}</div>` : ''}
             </div>`;
           }).join('');
+
+      const dsContainer = document.getElementById('day-modal-ds');
+      if (dsContainer) {
+        const dsList = (state.dsLogs || []).filter(l => l.date === dateStr);
+        dsContainer.innerHTML = dsList.length === 0
+          ? `<div style="font-size:12px;color:var(--text-muted);padding:8px 10px;background:var(--bg-elevated);border-radius:8px;">DS実践記録はありません</div>`
+          : dsList.map(l => {
+              const cMeta = getDsCategoryMeta(l.category);
+              const aMeta = getDsActionMeta(l.action);
+              const linked = l.dsItemId ? getDsItemById(l.dsItemId) : null;
+              return `<div class="history-item" style="padding:9px 11px;">
+                <div class="history-top">
+                  <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+                    <span class="badge badge-violet">${cMeta.icon} ${escapeHtml(cMeta.short)}</span>
+                    <span class="badge ${aMeta.isOutput ? 'badge-gold' : 'badge-neutral'}">${escapeHtml(aMeta.label)}</span>
+                    ${linked ? `<strong style="font-size:12px;">${escapeHtml(linked.title)}</strong>` : ''}
+                  </div>
+                  <button class="btn btn-sm btn-danger-soft" style="min-height:26px;padding:1px 7px;" onclick="deleteDsLog('${l.id}')">削除</button>
+                </div>
+                ${l.note ? `<div style="font-size:12px;color:var(--text-secondary);">${escapeHtml(l.note)}</div>` : ''}
+              </div>`;
+            }).join('');
+      }
     }
 
     function saveDayModalMemo() {
@@ -7371,6 +8830,38 @@ JSON配列のみを出力してください。`;
       }
     }
 
+    function saveDayModalDs() {
+      const dateStr = ui.dayModalDate;
+      const category = document.getElementById('dm-ds-cat').value || 'python';
+      const action = document.getElementById('dm-ds-action').value || 'code';
+      const dsItemId = document.getElementById('dm-ds-item').value || '';
+      const note = document.getElementById('dm-ds-note').value.trim();
+
+      const lvBefore = captureLevelSnapshot();
+      if (!Array.isArray(state.dsLogs)) state.dsLogs = [];
+      state.dsLogs.push({
+        id: uid('ds'),
+        date: dateStr,
+        category,
+        action,
+        dsItemId,
+        minutes: 0,
+        note,
+        createdAt: Date.now()
+      });
+
+      document.getElementById('dm-ds-note').value = '';
+      cachedAiEvalReport = null;
+      saveState();
+      renderAll();
+      renderDayModalSummary();
+      switchDayModalTab('summary');
+
+      const cMeta = getDsCategoryMeta(category);
+      showToast(`🧪 ${formatJapaneseDate(dateStr)}にDS実践（${cMeta.short}）を追加しました`, 'violet');
+      notifyXpAndLevelChanges(lvBefore, 'ds');
+    }
+
     /* =========================================================================
        タブ5：AI・データ・設定（パーソナル基準・GAS同期・バックアップ）
        ========================================================================= */
@@ -7385,8 +8876,9 @@ JSON配列のみを出力してください。`;
     function renderSettingsTab() {
       const rawSize = (new Blob([JSON.stringify(state)]).size / 1024).toFixed(1);
       const restCount = Array.isArray(state.restDays) ? state.restDays.length : 0;
+      const dsCount = (state.dsLogs || []).length;
       document.getElementById('storage-stats-text').textContent =
-        `筋トレ ${state.workouts.length} / 読書 ${state.readingLogs.length} / 映像 ${state.mediaLogs.length} / 休養 ${restCount} / 約 ${rawSize} KB`;
+        `筋トレ ${state.workouts.length} / 読書 ${state.readingLogs.length} / 映像 ${state.mediaLogs.length} / DS ${dsCount} / 休養 ${restCount} / 約 ${rawSize} KB`;
 
       // Gemini AI設定
       const keyInput = document.getElementById('setting-gemini-key');
@@ -7503,12 +8995,13 @@ JSON配列のみを出力してください。`;
     }
 
     function buildDailySummaryRows() {
-      const rows = [['日付', '曜日', '休養日', '筋トレ部位', '筋トレ要約', '総ボリューム(kg)', 'PR更新', '読書タイトル', '当日ページ数', '読書時間(分)', 'アニメ・ドラマ', '当日話数', '視聴時間(分)', 'ひとことメモ']];
+      const rows = [['日付', '曜日', '休養日', '筋トレ部位', '筋トレ要約', '総ボリューム(kg)', 'PR更新', '読書タイトル', '当日ページ数', '読書時間(分)', 'アニメ・ドラマ', '当日話数', '視聴時間(分)', 'DS領域', 'DS実践要約', 'ひとことメモ']];
       const { prBySessionId } = computeWorkoutAnalytics();
       const dates = Array.from(new Set([
         ...state.workouts.map(w => w.date),
         ...state.readingLogs.map(r => r.date),
         ...state.mediaLogs.map(m => m.date),
+        ...(state.dsLogs || []).map(l => l.date),
         ...Object.keys(state.dayMemos || {}),
         ...(Array.isArray(state.restDays) ? state.restDays : [])
       ])).filter(Boolean).sort((a, b) => b.localeCompare(a));
@@ -7517,6 +9010,7 @@ JSON配列のみを出力してください。`;
         const ws = state.workouts.filter(w => w.date === d);
         const rs = state.readingLogs.filter(r => r.date === d);
         const ms = state.mediaLogs.filter(m => m.date === d);
+        const dls = (state.dsLogs || []).filter(l => l.date === d);
         rows.push([
           d, DOW_LABELS[getDowIndex(d)],
           isRestDay(d) ? '戦略的オフ' : '',
@@ -7530,6 +9024,8 @@ JSON配列のみを出力してください。`;
           [...new Set(ms.map(m => getMediaById(m.mediaId)?.title || '不明'))].join(' / '),
           ms.reduce((a, m) => a + (Number(m.episodesWatched) || 0), 0) || '',
           ms.reduce((a, m) => a + (Number(m.minutes) || 0), 0) || '',
+          [...new Set(dls.map(l => getDsCategoryMeta(l.category).short))].join(' / '),
+          dls.map(l => `${getDsActionMeta(l.action).label}${l.note ? `: ${l.note.slice(0, 40)}` : ''}`).join(' / '),
           state.dayMemos[d] || ''
         ]);
       });
@@ -7567,16 +9063,33 @@ JSON配列のみを出力してください。`;
       return rows;
     }
 
+    function buildDsLogRows() {
+      const rows = [['日付', '曜日', 'スキル領域', 'アクション', 'プロジェクト・資格', '参考時間(分)', '学び・成果メモ']];
+      [...(state.dsLogs || [])].sort((a, b) => b.date.localeCompare(a.date) || (b.createdAt || 0) - (a.createdAt || 0)).forEach(l => {
+        const item = l.dsItemId ? getDsItemById(l.dsItemId) : null;
+        rows.push([
+          l.date, DOW_LABELS[getDowIndex(l.date)],
+          getDsCategoryMeta(l.category).label,
+          getDsActionMeta(l.action).label,
+          item ? item.title : '',
+          l.minutes || '',
+          l.note || ''
+        ]);
+      });
+      return rows;
+    }
+
     function buildLevelSummaryRows() {
       const lv = computeAllLevels();
       const streaks = computeStreaks();
       const weekly = computeWeeklyProgress();
       return [
-        ['項目', 'レベル / 値', '累計XP / 基準', '補足'],
+        ['項目', 'レベル / 値', '累計XP / 査定ソース', '補足'],
         ['総合レベル', `Lv.${lv.overall.level} / ${MAX_LEVEL}`, `${lv.overall.xp} XP`, lv.overall.rankTitle],
         ['筋トレ', `Lv.${lv.workout.level} / ${MAX_LEVEL}`, `${lv.workout.xp} XP`, `実施${lv.workout.workoutDays}日 / 体重${lv.workout.bodyWeightKg}kg基準`],
         ['読書', `Lv.${lv.reading.level} / ${MAX_LEVEL}`, `${lv.reading.xp} XP`, `累計${lv.reading.totalPages}p / 読了${lv.reading.finishedBooks}冊 (${lv.reading.statTier.short})`],
         ['アニメ・ドラマ', `Lv.${lv.media.level} / ${MAX_LEVEL}`, `${lv.media.xp} XP`, `累計${lv.media.totalEpisodes}話 / 完走${lv.media.completedItems}本 (${lv.media.statTier.short})`],
+        ['データサイエンス', `Lv.${lv.ds.level} / ${MAX_LEVEL}`, `${lv.ds.sourceLabel} (総合寄与 +${lv.ds.xp} XP)`, `${lv.ds.tier} / 実践${lv.ds.dsDays}日・成果物${lv.ds.outputCount}件・達成案件${lv.ds.completedItems}件`],
         ['ベンチプレス', `Lv.${lv.workout.big3['ex-bench'].level}`, `${lv.workout.big3['ex-bench'].maxWeight} kg`, lv.workout.big3['ex-bench'].statTier.label],
         ['スクワット', `Lv.${lv.workout.big3['ex-squat'].level}`, `${lv.workout.big3['ex-squat'].maxWeight} kg`, lv.workout.big3['ex-squat'].statTier.label],
         ['デッドリフト', `Lv.${lv.workout.big3['ex-deadlift'].level}`, `${lv.workout.big3['ex-deadlift'].maxWeight} kg`, lv.workout.big3['ex-deadlift'].statTier.label],
@@ -7668,7 +9181,8 @@ JSON配列のみを出力してください。`;
             daily: buildDailySummaryRows(),
             workout: buildWorkoutDetailRows(),
             reading: buildReadingLogRows(),
-            media: buildMediaLogRows()
+            media: buildMediaLogRows(),
+            ds: buildDsLogRows()
           }
         };
 
@@ -7746,7 +9260,7 @@ JSON配列のみを出力してください。`;
         const updatedLabel = data.updatedAt ? `（更新: ${formatSyncTimestamp(data.updatedAt)}）` : '';
         openConfirmModal(
           '☁️ スプレッドシートから復元',
-          `クラウドのデータ${updatedLabel}（筋トレ ${parsed.workouts.length}件・書籍 ${parsed.books.length}冊・映像 ${(parsed.mediaItems || []).length}本・休養日 ${remoteRestDays.length}日）でローカルを上書きしますか？（APIキーとGAS接続設定は維持されます）`,
+          `クラウドのデータ${updatedLabel}（筋トレ ${parsed.workouts.length}件・書籍 ${parsed.books.length}冊・映像 ${(parsed.mediaItems || []).length}本・DS ${(parsed.dsLogs || []).length}件・休養日 ${remoteRestDays.length}日）でローカルを上書きしますか？（APIキーとGAS接続設定は維持されます）`,
           () => {
             const keepKey = state.aiConfig?.geminiApiKey || '';
             const keepGas = {
@@ -7769,6 +9283,10 @@ JSON配列のみを出力してください。`;
               dayMemos: parsed.dayMemos && typeof parsed.dayMemos === 'object' ? parsed.dayMemos : {},
               mediaItems: Array.isArray(parsed.mediaItems) ? parsed.mediaItems : [],
               mediaLogs: Array.isArray(parsed.mediaLogs) ? parsed.mediaLogs : [],
+              dsItems: Array.isArray(parsed.dsItems) ? parsed.dsItems : [],
+              dsLogs: Array.isArray(parsed.dsLogs) ? parsed.dsLogs : [],
+              dsAiEval: parsed.dsAiEval && typeof parsed.dsAiEval === 'object' ? parsed.dsAiEval : null,
+              dsEvalHistory: Array.isArray(parsed.dsEvalHistory) ? parsed.dsEvalHistory : [],
               restDays: remoteRestDays,
               weeklyGoalDays: Number(parsed.weeklyGoalDays) >= 1 && Number(parsed.weeklyGoalDays) <= 7 ? Number(parsed.weeklyGoalDays) : 5,
               bodyWeightKg: Number(parsed.bodyWeightKg) >= 35 && Number(parsed.bodyWeightKg) <= 180 ? Number(parsed.bodyWeightKg) : 70,
@@ -7790,7 +9308,7 @@ JSON配列のみを出力してください。`;
 
     function getGasTemplateCode() {
       const tokenVal = (state.gasConfig?.secretToken || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
-      return `// 筋トレ＆読書・映像ログ｜Googleスプレッドシート自動同期 GASスクリプト
+      return `// 筋トレ＆読書・映像・DSログ｜Googleスプレッドシート自動同期 GASスクリプト
 // 手順: 1) スプレッドシートの「拡張機能 → Apps Script」に貼り付け保存
 //       2)「デプロイ → 新しいデプロイ → ウェブアプリ（アクセス権: 全員）」で発行されたURLをアプリへ登録
 const SECRET_TOKEN = '${tokenVal}'; // 空文字なら認証なし（合言葉を設定する場合はアプリ側と同じ文字を入力）
@@ -7852,6 +9370,7 @@ function doPost(e) {
     writeTableSheet(ss, '筋トレログ', sheets.workout);
     writeTableSheet(ss, '読書ログ', sheets.reading);
     writeTableSheet(ss, '映像ログ', sheets.media);
+    writeTableSheet(ss, 'DSログ', sheets.ds);
 
     return jsonResponse({ ok: true, updatedAt: updatedAt });
   } catch (err) {
@@ -7984,7 +9503,7 @@ function doGet(e) {
           if (!parsed || !Array.isArray(parsed.workouts) || !Array.isArray(parsed.books)) throw new Error('形式不正');
           openConfirmModal(
             'JSONデータの読み込み',
-            `選択ファイル（筋トレ ${parsed.workouts.length}件・書籍 ${parsed.books.length}冊・映像 ${(parsed.mediaItems || []).length}本）で上書きしますか？（現在のAPIキーとGAS接続設定は維持されます）`,
+            `選択ファイル（筋トレ ${parsed.workouts.length}件・書籍 ${parsed.books.length}冊・映像 ${(parsed.mediaItems || []).length}本・DS ${(parsed.dsLogs || []).length}件）で上書きしますか？（現在のAPIキーとGAS接続設定は維持されます）`,
             () => {
               const keepKey = state.aiConfig?.geminiApiKey || '';
               const keepGas = { ...(state.gasConfig || { webAppUrl: '', secretToken: '', autoSync: false, lastSyncAt: '', lastSyncStatus: '' }) };
@@ -8001,6 +9520,10 @@ function doGet(e) {
                 dayMemos: parsed.dayMemos && typeof parsed.dayMemos === 'object' ? parsed.dayMemos : {},
                 mediaItems: Array.isArray(parsed.mediaItems) ? parsed.mediaItems : [],
                 mediaLogs: Array.isArray(parsed.mediaLogs) ? parsed.mediaLogs : [],
+                dsItems: Array.isArray(parsed.dsItems) ? parsed.dsItems : [],
+                dsLogs: Array.isArray(parsed.dsLogs) ? parsed.dsLogs : [],
+                dsAiEval: parsed.dsAiEval && typeof parsed.dsAiEval === 'object' ? parsed.dsAiEval : null,
+                dsEvalHistory: Array.isArray(parsed.dsEvalHistory) ? parsed.dsEvalHistory : [],
                 restDays: Array.isArray(parsed.restDays)
                   ? parsed.restDays
                   : (parsed.restDays && typeof parsed.restDays === 'object' ? Object.keys(parsed.restDays).filter(k => parsed.restDays[k]) : []),
@@ -8039,6 +9562,9 @@ function doGet(e) {
       } else if (kind === 'media') {
         filename = `media-logs-${today}.csv`;
         rows = buildMediaLogRows();
+      } else if (kind === 'ds') {
+        filename = `ds-logs-${today}.csv`;
+        rows = buildDsLogRows();
       }
 
       const lines = rows.map(row => row.map(csvEscape).join(','));
@@ -8077,10 +9603,12 @@ function doGet(e) {
     }
 
     function confirmClearAll() {
-      openConfirmModal('全データの消去', '筋トレ・本棚・読書・アニメ・ドラマ・休養日・メモをすべて空にしますか？', () => {
+      openConfirmModal('全データの消去', '筋トレ・本棚・読書・アニメ・ドラマ・DS・休養日・メモをすべて空にしますか？', () => {
         storageWriteProtected = false;
         state.workouts = []; state.books = []; state.readingLogs = [];
-        state.mediaItems = []; state.mediaLogs = []; state.dayMemos = {}; state.restDays = []; state.customExercises = [];
+        state.mediaItems = []; state.mediaLogs = [];
+        state.dsItems = []; state.dsLogs = []; state.dsAiEval = null; state.dsEvalHistory = [];
+        state.dayMemos = {}; state.restDays = []; state.customExercises = [];
         cachedAiEvalReport = null;
         saveState(); renderAll();
         showToast('すべてのデータを消去しました', 'info');
