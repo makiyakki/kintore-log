@@ -212,18 +212,30 @@
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
     }
 
-    /* スマホ上部ヘッダー */
+    /* スマホ上部ヘッダー（1行コンパクト表示） */
     .mobile-header {
       position: sticky; top: 0; z-index: 35;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: calc(10px + env(safe-area-inset-top, 0px)) 14px 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      padding: calc(9px + env(safe-area-inset-top, 0px)) 10px 9px;
       background: rgba(17, 25, 43, 0.90);
       backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
     [data-theme="light"] .mobile-header { background: rgba(255, 255, 255, 0.92); }
     @media (min-width: 900px) { .mobile-header { display: none; } }
-    .mobile-header-actions { display: flex; align-items: center; gap: 7px; }
+    .mobile-header-brand {
+      display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1 1 auto;
+    }
+    .mobile-header-title {
+      font-weight: 800; font-size: 13px; letter-spacing: -0.02em;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .mobile-header-actions {
+      display: flex; align-items: center; gap: 5px; flex-shrink: 0;
+    }
+    .mobile-header-actions .badge { padding: 2px 6px; font-size: 10.5px; }
+    .mobile-header-actions .btn-icon { min-width: 32px; min-height: 32px; }
+    .mobile-header-actions .btn-sm { min-height: 32px; padding: 4px 8px; font-size: 11.5px; }
 
     .main-wrap {
       flex: 1; min-width: 0; display: flex; flex-direction: column;
@@ -1193,6 +1205,117 @@
       flex-shrink: 0;
     }
     .toast-undo-btn:hover { background: rgba(251, 191, 36, 0.28); }
+
+    /* =========================================
+       戦略的オフ（休養日）＆週間目標ゲージ＆GAS連携
+       ========================================= */
+    .badge-indigo {
+      background: rgba(129, 140, 248, 0.16);
+      color: #a5b4fc;
+      border: 1px solid rgba(129, 140, 248, 0.42);
+    }
+    [data-theme="light"] .badge-indigo {
+      background: rgba(79, 70, 229, 0.10);
+      color: #4338ca;
+      border-color: rgba(79, 70, 229, 0.30);
+    }
+    .btn-indigo-soft {
+      background: rgba(129, 140, 248, 0.14);
+      border-color: rgba(129, 140, 248, 0.38);
+      color: #a5b4fc;
+    }
+    [data-theme="light"] .btn-indigo-soft {
+      background: rgba(79, 70, 229, 0.09);
+      border-color: rgba(79, 70, 229, 0.30);
+      color: #4338ca;
+    }
+    .btn-indigo-soft:hover { background: rgba(129, 140, 248, 0.24); }
+
+    .norma-card.rest-day {
+      background: linear-gradient(135deg, rgba(129, 140, 248, 0.20), rgba(56, 189, 248, 0.07) 55%, var(--bg-surface));
+      border-color: rgba(129, 140, 248, 0.72);
+      box-shadow: 0 6px 24px rgba(99, 102, 241, 0.16);
+    }
+    .norma-card.rest-day .norma-status-pill {
+      background: #6366f1;
+      border-color: #818cf8;
+      color: #ffffff;
+    }
+
+    .cal-cell.status-rest {
+      background: rgba(129, 140, 248, 0.16);
+      border-color: rgba(129, 140, 248, 0.45);
+      color: #a5b4fc;
+    }
+    [data-theme="light"] .cal-cell.status-rest { color: #4338ca; }
+
+    .grass-cell.lv-rest {
+      background: rgba(129, 140, 248, 0.45);
+      border-color: rgba(129, 140, 248, 0.75);
+    }
+
+    .weekly-gauge-box {
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .weekly-day-pills {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+    }
+    .weekly-day-pill {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 5px 2px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-muted);
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s ease, border-color 0.14s ease;
+    }
+    .weekly-day-pill:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+    .weekly-day-pill.done {
+      background: var(--emerald-bg);
+      border-color: var(--emerald-border);
+      color: var(--emerald);
+    }
+    .weekly-day-pill.rest {
+      background: rgba(129, 140, 248, 0.16);
+      border-color: rgba(129, 140, 248, 0.45);
+      color: #a5b4fc;
+    }
+    [data-theme="light"] .weekly-day-pill.rest { color: #4338ca; }
+    .weekly-day-pill.today {
+      box-shadow: inset 0 0 0 1.5px var(--gold);
+    }
+    .weekly-day-pill.future { opacity: 0.45; }
+
+    .gas-code-pre {
+      margin: 0;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-base);
+      border: 1px solid var(--border-strong);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      line-height: 1.55;
+      color: var(--text-primary);
+      overflow: auto;
+      max-height: 360px;
+      white-space: pre;
+      tab-size: 2;
+    }
   </style>
 </head>
 <body>
@@ -1272,19 +1395,19 @@
     <div class="main-wrap">
       <!-- スマホ上部ヘッダー -->
       <header class="mobile-header">
-        <div style="display:flex;align-items:center;gap:8px;">
-          <div class="brand-icon" style="width:30px;height:30px;border-radius:8px;">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+        <div class="mobile-header-brand">
+          <div class="brand-icon" style="width:28px;height:28px;border-radius:7px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
               <path d="M3 8h2v8H3V8zm16 0h2v8h-2V8zM6 6h2v12H6V6zm10 0h2v12h-2V6zM8 11h8v2H8v-2z" fill="var(--cyan)"/>
             </svg>
           </div>
-          <span style="font-weight:800;font-size:14.5px;">筋トレ＆読書・映像</span>
+          <span class="mobile-header-title">筋トレ＆読書・映像</span>
         </div>
         <div class="mobile-header-actions">
           <span class="badge badge-gold tabular" id="mobile-overall-lv" style="cursor:pointer;" onclick="switchTab('levels')">⭐ Lv.1</span>
           <span class="badge badge-neutral tabular" id="mobile-streak-badge">🔥 0日</span>
           <button class="btn btn-icon btn-sm" id="mobile-theme-btn" onclick="toggleTheme()" aria-label="テーマ切替">☀️</button>
-          <button class="btn btn-sm btn-gold" onclick="openDayModal(getTodayStr(), 'quick')">＋ 追加</button>
+          <button class="btn btn-sm btn-gold" onclick="openDayModal(getTodayStr(), 'quick')">＋追加</button>
         </div>
       </header>
 
@@ -1917,6 +2040,71 @@
               </div>
             </div>
 
+            <!-- ⚖️ パーソナル基準設定（体重・週間目標） -->
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">⚖️ パーソナル基準設定（体重・週間目標）</h2>
+                <span class="badge badge-cyan tabular" id="setting-bw-badge">体重 70kg 基準</span>
+              </div>
+              <p style="margin:0 0 12px;font-size:12.5px;color:var(--text-secondary);line-height:1.6;">
+                体重を設定すると、BIG3・個別種目の重量レベルおよびStrength Level統計基準があなたの体格に合わせて自動スケーリングされます。
+              </p>
+              <div class="form-grid" style="margin-bottom:12px;">
+                <div class="field">
+                  <label class="field-label" for="setting-body-weight">現在の体重 (kg)</label>
+                  <input type="number" id="setting-body-weight" class="input tabular" min="35" max="180" step="0.5" value="70" placeholder="例: 65">
+                </div>
+                <div class="field">
+                  <label class="field-label" for="setting-weekly-goal">週間目標日数（日/週）</label>
+                  <select id="setting-weekly-goal" class="select">
+                    <option value="3">週 3日（ゆるく継続）</option>
+                    <option value="4">週 4日（バランス型）</option>
+                    <option value="5" selected>週 5日（おすすめ・週2日オフ可）</option>
+                    <option value="6">週 6日（ストイック）</option>
+                    <option value="7">週 7日（毎日チャレンジ）</option>
+                  </select>
+                </div>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+                <button type="button" class="btn btn-cyan" onclick="savePersonalGoals()">基準設定を保存</button>
+                <span style="font-size:11.5px;color:var(--text-muted);" id="setting-bw-preview">ベンチ中級目安: 85kg</span>
+              </div>
+            </div>
+
+            <!-- ☁️ Googleスプレッドシート自動同期（GAS連携） -->
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">☁️ Googleスプレッドシート自動同期（GAS）</h2>
+                <span class="badge badge-neutral" id="gas-status-badge">未連携</span>
+              </div>
+              <p style="margin:0 0 12px;font-size:12.5px;color:var(--text-secondary);line-height:1.6;">
+                Google Apps Script (GAS) のWebアプリURLを登録すると、記録を自動でスプレッドシートへ同期できます。スマホ⇄PC間のデータ共有や、Geminiからの直接分析にも使えます。
+              </p>
+              <div class="section-stack" style="gap:10px;">
+                <div class="field">
+                  <label class="field-label" for="setting-gas-url">GAS Webアプリ URL</label>
+                  <input type="text" id="setting-gas-url" class="input" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off">
+                </div>
+                <div class="field">
+                  <label class="field-label" for="setting-gas-token">合言葉トークン（任意・セキュリティ用）</label>
+                  <input type="password" id="setting-gas-token" class="input" placeholder="GAS側と一致させる合言葉（空欄可）" autocomplete="off">
+                </div>
+                <div class="setting-row" style="padding:6px 0;">
+                  <div>
+                    <div style="font-weight:700;font-size:13px;">記録時に自動でスプレッドシートへ同期</div>
+                    <div style="font-size:11.5px;color:var(--text-secondary);" id="gas-last-sync-text">未同期</div>
+                  </div>
+                  <button class="switch-btn" id="setting-gas-autosync" role="switch" aria-checked="false" onclick="toggleGasAutoSync()" aria-label="GAS自動同期切替"></button>
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                  <button type="button" class="btn btn-emerald" onclick="saveGasConfig()">GAS設定を保存</button>
+                  <button type="button" class="btn btn-cyan-soft btn-sm" id="btn-gas-push" onclick="syncPushToGas(false)">📤 今すぐ同期 (Push)</button>
+                  <button type="button" class="btn btn-sm" id="btn-gas-pull" onclick="syncPullFromGas()">📥 復元 (Pull)</button>
+                  <button type="button" class="btn btn-gold-soft btn-sm" onclick="openGasCodeModal()">📋 コピペ用GASコード</button>
+                </div>
+              </div>
+            </div>
+
             <!-- 外観＆動作設定 -->
             <div class="card">
               <div class="card-header">
@@ -2054,6 +2242,7 @@
 
       <!-- まとめ・日別メモ -->
       <div id="dtab-summary">
+        <div id="day-modal-rest-bar" style="margin-bottom:12px;"></div>
         <div style="margin-bottom:12px;">
           <div class="field-label" style="margin-bottom:6px;">この日の筋トレ記録</div>
           <div id="day-modal-workouts" class="history-list"></div>
@@ -2346,6 +2535,31 @@
     </div>
   </div>
 
+  <!-- ==================== モーダル：GAS連携コード表示 ==================== -->
+  <div class="modal-backdrop" id="gas-code-modal" role="dialog" aria-modal="true" aria-labelledby="gas-code-modal-title">
+    <div class="modal-dialog" style="max-width:680px;">
+      <div class="modal-header">
+        <h2 class="modal-title" id="gas-code-modal-title">☁️ Googleスプレッドシート連携用 GASコード</h2>
+        <button class="btn btn-icon btn-ghost" onclick="closeModal('gas-code-modal')" aria-label="閉じる">✕</button>
+      </div>
+      <div class="section-stack" style="gap:10px;">
+        <div style="font-size:12px;color:var(--text-secondary);line-height:1.65;">
+          <strong>セットアップ手順（約2分）：</strong><br>
+          1. Googleスプレッドシートを新規作成 → 上部メニュー「拡張機能」→「Apps Script」を開く<br>
+          2. 下のコードを全選択コピーして貼り付け保存（任意で <code>SECRET_TOKEN</code> を設定）<br>
+          3. 右上「デプロイ」→「新しいデプロイ」→ 種類「ウェブアプリ」→ アクセスできるユーザー「全員」でデプロイ<br>
+          4. 発行されたURLをこのアプリの「GAS Webアプリ URL」に貼り付けて保存！<br>
+          ※ <code>RAW_STATE</code> シートに完全バックアップを保存しつつ、<code>日別サマリー</code>・<code>筋トレログ</code>・<code>読書ログ</code>・<code>映像ログ</code>シートにも自動整形して書き出します。
+        </div>
+        <pre class="gas-code-pre" id="gas-code-preview"></pre>
+        <div style="display:flex;justify-content:flex-end;gap:8px;">
+          <button type="button" class="btn" onclick="closeModal('gas-code-modal')">閉じる</button>
+          <button type="button" class="btn btn-gold" onclick="copyGasScript()">📋 GASコードをコピー</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== モーダル：読了・視聴完了お祝い提案 ==================== -->
   <div class="modal-backdrop" id="finish-item-modal" role="dialog" aria-modal="true">
     <div class="modal-dialog" style="max-width:440px;text-align:center;">
@@ -2561,31 +2775,115 @@
       return { prBySessionId, boardByExId };
     }
 
+    function isRestDay(dateStr) {
+      return Array.isArray(state.restDays) && state.restDays.includes(dateStr);
+    }
+
+    function toggleRestDay(dateStr = getTodayStr()) {
+      if (!Array.isArray(state.restDays)) state.restDays = [];
+      const idx = state.restDays.indexOf(dateStr);
+      let added = false;
+      if (idx >= 0) {
+        state.restDays.splice(idx, 1);
+      } else {
+        state.restDays.push(dateStr);
+        state.restDays.sort();
+        added = true;
+      }
+      saveState();
+      renderAll();
+      if (document.getElementById('day-modal') && document.getElementById('day-modal').classList.contains('open')) {
+        renderDayModalSummary();
+      }
+      const label = dateStr === getTodayStr() ? '今日' : formatJapaneseDate(dateStr);
+      if (added) {
+        showToast(`🛌 ${label}を戦略的オフ（休養日）に設定しました。ストリークは保護されます！`, 'info', 4500);
+      } else {
+        showToast(`${label}の戦略的オフ（休養日）を解除しました`, 'info');
+      }
+    }
+
     function computeStreaks() {
       const activeDatesSet = new Set();
       state.workouts.forEach(w => activeDatesSet.add(w.date));
       state.readingLogs.forEach(r => activeDatesSet.add(r.date));
       state.mediaLogs.forEach(m => activeDatesSet.add(m.date));
+      const restDatesSet = new Set(Array.isArray(state.restDays) ? state.restDays : []);
+      const coveredDatesSet = new Set([...activeDatesSet, ...restDatesSet]);
 
-      if (activeDatesSet.size === 0) return { current: 0, best: 0 };
+      if (activeDatesSet.size === 0) {
+        const today = getTodayStr();
+        return { current: 0, best: 0, restUsedInCurrent: 0, isProtectedToday: restDatesSet.has(today) };
+      }
 
       const today = getTodayStr();
       const yesterday = addDaysStr(today, -1);
-      let current = 0;
-      let cursor = activeDatesSet.has(today) ? today : (activeDatesSet.has(yesterday) ? yesterday : null);
-      while (cursor && activeDatesSet.has(cursor)) {
-        current++;
+      let cursor = coveredDatesSet.has(today) ? today : (coveredDatesSet.has(yesterday) ? yesterday : null);
+      let currentActive = 0;
+      let restUsedInCurrent = 0;
+      while (cursor && coveredDatesSet.has(cursor)) {
+        if (activeDatesSet.has(cursor)) currentActive++;
+        else if (restDatesSet.has(cursor)) restUsedInCurrent++;
         cursor = addDaysStr(cursor, -1);
       }
+      const current = currentActive;
 
-      const sortedDates = Array.from(activeDatesSet).sort();
-      let best = 0, run = 0, prev = null;
-      for (const d of sortedDates) {
-        run = (prev && addDaysStr(prev, 1) === d) ? run + 1 : 1;
-        if (run > best) best = run;
+      const sortedCovered = Array.from(coveredDatesSet).sort();
+      let best = 0, runActive = 0, prev = null;
+      for (const d of sortedCovered) {
+        const contiguous = prev && addDaysStr(prev, 1) === d;
+        if (!contiguous) runActive = 0;
+        if (activeDatesSet.has(d)) runActive += 1;
+        if (runActive > best) best = runActive;
         prev = d;
       }
-      return { current, best };
+
+      return {
+        current,
+        best,
+        restUsedInCurrent: current > 0 ? restUsedInCurrent : 0,
+        isProtectedToday: restDatesSet.has(today) && !activeDatesSet.has(today)
+      };
+    }
+
+    function computeWeeklyProgress() {
+      const todayStr = getTodayStr();
+      const [ty, tm, td] = todayStr.split('-').map(Number);
+      const todayDate = new Date(ty, tm - 1, td);
+      // 月曜始まり（Mon=0 .. Sun=6）
+      const offsetFromMon = (todayDate.getDay() + 6) % 7;
+      const monday = new Date(ty, tm - 1, td - offsetFromMon);
+
+      const activeSet = new Set();
+      state.workouts.forEach(w => activeSet.add(w.date));
+      state.readingLogs.forEach(r => activeSet.add(r.date));
+      state.mediaLogs.forEach(m => activeSet.add(m.date));
+      const restSet = new Set(Array.isArray(state.restDays) ? state.restDays : []);
+
+      const dowNames = ['月', '火', '水', '木', '金', '土', '日'];
+      const days = [];
+      let doneDays = 0;
+      let restDays = 0;
+      for (let i = 0; i < 7; i++) {
+        const dt = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + i);
+        const dStr = formatDateLocal(dt);
+        const isActive = activeSet.has(dStr);
+        const isRest = !isActive && restSet.has(dStr);
+        if (isActive) doneDays++;
+        if (isRest) restDays++;
+        days.push({
+          date: dStr,
+          dow: dowNames[i],
+          dayNum: dt.getDate(),
+          isToday: dStr === todayStr,
+          isFuture: dStr > todayStr,
+          isActive,
+          isRest
+        });
+      }
+      const goal = Math.min(7, Math.max(1, Number(state.weeklyGoalDays) || 5));
+      const pct = Math.min(100, Math.round((doneDays / goal) * 100));
+      return { days, doneDays, restDays, goal, pct, achieved: doneDays >= goal };
     }
 
     /* =========================================================================
@@ -2662,7 +2960,11 @@
         mediaItems,
         mediaLogs,
         dayMemos,
-        aiConfig: { geminiApiKey: '', geminiModel: 'gemini-2.5-flash' }
+        restDays: [],
+        weeklyGoalDays: 5,
+        bodyWeightKg: 70,
+        aiConfig: { geminiApiKey: '', geminiModel: 'gemini-2.5-flash' },
+        gasConfig: { webAppUrl: '', secretToken: '', autoSync: false, lastSyncAt: null, lastSyncStatus: '' }
       };
     }
 
@@ -2719,6 +3021,8 @@
         if (!parsed || typeof parsed !== 'object') throw new Error('invalid');
         // 既存データ構造（version / theme / timerSound / customExercises / workouts / books / readingLogs / dayMemos 等）を
         // 1つも削除・改変せずそのまま維持し、新機能用の配列・設定のみ未定義時に安全補完する
+        const bwNum = Number(parsed.bodyWeightKg);
+        const wgNum = Number(parsed.weeklyGoalDays);
         return {
           ...parsed,
           version: parsed.version ?? 1,
@@ -2731,9 +3035,19 @@
           dayMemos: parsed.dayMemos && typeof parsed.dayMemos === 'object' ? parsed.dayMemos : {},
           mediaItems: Array.isArray(parsed.mediaItems) ? parsed.mediaItems : [],
           mediaLogs: Array.isArray(parsed.mediaLogs) ? parsed.mediaLogs : [],
+          restDays: Array.isArray(parsed.restDays) ? parsed.restDays : [],
+          weeklyGoalDays: Number.isFinite(wgNum) && wgNum >= 1 && wgNum <= 7 ? Math.round(wgNum) : 5,
+          bodyWeightKg: Number.isFinite(bwNum) && bwNum >= 35 && bwNum <= 180 ? Math.round(bwNum * 10) / 10 : 70,
           aiConfig: {
             geminiApiKey: parsed.aiConfig?.geminiApiKey || '',
             geminiModel: parsed.aiConfig?.geminiModel || 'gemini-2.5-flash'
+          },
+          gasConfig: {
+            webAppUrl: parsed.gasConfig?.webAppUrl || '',
+            secretToken: parsed.gasConfig?.secretToken || '',
+            autoSync: Boolean(parsed.gasConfig?.autoSync),
+            lastSyncAt: parsed.gasConfig?.lastSyncAt || null,
+            lastSyncStatus: parsed.gasConfig?.lastSyncStatus || ''
           }
         };
       } catch (e) {
@@ -2750,12 +3064,18 @@
           dayMemos: {},
           mediaItems: [],
           mediaLogs: [],
-          aiConfig: { geminiApiKey: '', geminiModel: 'gemini-2.5-flash' }
+          restDays: [],
+          weeklyGoalDays: 5,
+          bodyWeightKg: 70,
+          aiConfig: { geminiApiKey: '', geminiModel: 'gemini-2.5-flash' },
+          gasConfig: { webAppUrl: '', secretToken: '', autoSync: false, lastSyncAt: null, lastSyncStatus: '' }
         };
       }
     }
 
-    function saveState() {
+    let gasAutoSyncTimer = null;
+
+    function saveState(skipGasSync = false) {
       if (storageWriteProtected) {
         showToast('既存データの保護モード中のため自動上書きを停止しています。JSONインポートまたは初期化をご確認下さい。', 'error', 5000);
         return;
@@ -2764,6 +3084,9 @@
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (e) {
         showToast('ブラウザの保存容量上限に達しました。JSONバックアップをおすすめします。', 'error');
+      }
+      if (!skipGasSync && state.gasConfig?.autoSync && state.gasConfig?.webAppUrl?.trim()) {
+        scheduleGasAutoSync();
       }
     }
 
@@ -2871,9 +3194,10 @@
       if (sideOv) sideOv.textContent = `Lv.${lvData.overall.level}`;
       const mobOv = document.getElementById('mobile-overall-lv');
       if (mobOv) mobOv.textContent = `⭐ Lv.${lvData.overall.level}`;
-      document.getElementById('sidebar-streak-val').textContent = `🔥 ${streaks.current}日`;
+      const streakLabel = `🔥 ${streaks.current}日${streaks.isProtectedToday ? ' 🛡' : ''}`;
+      document.getElementById('sidebar-streak-val').textContent = streakLabel;
       document.getElementById('sidebar-best-streak').textContent = `最長 ${streaks.best}日`;
-      document.getElementById('mobile-streak-badge').textContent = `🔥 ${streaks.current}日`;
+      document.getElementById('mobile-streak-badge').textContent = streakLabel;
 
       renderHomeLevelBanner(lvData);
       renderHome();
@@ -2937,8 +3261,59 @@
       'big3-total':  { beginner: 184, novice: 253, intermediate: 348, advanced: 434, elite: 537 }
     };
 
-    function getStrengthStatTier(exId, kg) {
+    function getBodyWeightKg() {
+      const bw = Number(state?.bodyWeightKg);
+      return Number.isFinite(bw) && bw >= 35 && bw <= 180 ? Math.round(bw * 2) / 2 : 70;
+    }
+
+    // Strength Level 体重階級テーブル(50〜100kg)に整合するアロメトリックスケーリング係数（体重70kgで厳密に1.000）
+    function getBodyWeightScaleFactor(bw = getBodyWeightKg()) {
+      const safeBw = Number.isFinite(Number(bw)) && Number(bw) >= 35 && Number(bw) <= 180 ? Number(bw) : 70;
+      if (safeBw === 70) return 1;
+      return Math.pow(safeBw / 70, 0.82);
+    }
+
+    function scaleWeightThreshold(baseKg, bw = getBodyWeightKg()) {
+      const w = Number(baseKg) || 0;
+      if (w <= 0) return 0;
+      const factor = getBodyWeightScaleFactor(bw);
+      if (factor === 1) return w;
+      const scaled = w * factor;
+      return w < 30 ? Math.max(0.5, Math.round(scaled * 2) / 2) : Math.max(1, Math.round(scaled));
+    }
+
+    function getScaledWeightCurve(exId, bw = getBodyWeightKg()) {
+      const base = EXERCISE_WEIGHT_CURVES[exId];
+      if (!base) return null;
+      if (getBodyWeightScaleFactor(bw) === 1) return base;
+      return base.map(([kg, lv]) => [scaleWeightThreshold(kg, bw), lv]);
+    }
+
+    function getScaledStrengthBenchmarks(exId, bw = getBodyWeightKg()) {
       const bm = STRENGTH_STAT_BENCHMARKS[exId];
+      if (!bm) return null;
+      if (getBodyWeightScaleFactor(bw) === 1) return bm;
+      return {
+        beginner: scaleWeightThreshold(bm.beginner, bw),
+        novice: scaleWeightThreshold(bm.novice, bw),
+        intermediate: scaleWeightThreshold(bm.intermediate, bw),
+        advanced: scaleWeightThreshold(bm.advanced, bw),
+        elite: scaleWeightThreshold(bm.elite, bw)
+      };
+    }
+
+    function getScaledBig3Milestones(exId, bw = getBodyWeightKg()) {
+      const list = BIG3_MILESTONES[exId] || [];
+      const factor = getBodyWeightScaleFactor(bw);
+      if (factor === 1) return list;
+      return list.map(ms => ({
+        kg: Math.max(10, Math.round((ms.kg * factor) / 2.5) * 2.5),
+        xp: ms.xp
+      }));
+    }
+
+    function getStrengthStatTier(exId, kg, bw = getBodyWeightKg()) {
+      const bm = getScaledStrengthBenchmarks(exId, bw);
       const w = Number(kg) || 0;
       if (!bm || w <= 0) return { label: '未記録', short: '未記録', badgeClass: 'badge-neutral' };
       if (w >= bm.elite) return { label: 'エリート（トレーニー上位5%）', short: 'エリート 上位5%', badgeClass: 'badge-gold' };
@@ -3107,7 +3482,8 @@
       const firstExXP = uniqueExercisesCount * 80;
       const prBonusXP = weightPRCount * 160 + rmPRCount * 100;
 
-      // BIG3 重量マイルストーンボーナス＆個別重量レベル
+      // BIG3 重量マイルストーンボーナス＆個別重量レベル（体重スケーリング対応）
+      const bodyWeightKg = getBodyWeightKg();
       let big3MilestoneXP = 0;
       const big3MilestoneHits = [];
       const big3Ids = ['ex-bench', 'ex-squat', 'ex-deadlift'];
@@ -3122,7 +3498,7 @@
         big3TotalWeight += maxWeight;
         big3Total1RM += max1RM;
 
-        const milestones = BIG3_MILESTONES[exId] || [];
+        const milestones = getScaledBig3Milestones(exId, bodyWeightKg);
         let achievedCount = 0;
         milestones.forEach(ms => {
           if (maxWeight >= ms.kg) {
@@ -3132,8 +3508,8 @@
           }
         });
         const nextMs = milestones.find(ms => maxWeight < ms.kg) || null;
-        const wLv = calcWeightLevel(maxWeight, EXERCISE_WEIGHT_CURVES[exId]);
-        const statTier = getStrengthStatTier(exId, Math.max(maxWeight, max1RM));
+        const wLv = calcWeightLevel(maxWeight, getScaledWeightCurve(exId, bodyWeightKg));
+        const statTier = getStrengthStatTier(exId, Math.max(maxWeight, max1RM), bodyWeightKg);
         big3[exId] = {
           id: exId,
           name: getExerciseById(exId).name,
@@ -3153,8 +3529,8 @@
         name: 'BIG3 合計重量',
         maxWeight: big3TotalMaxWeight,
         max1RM: big3TotalMax1RM,
-        ...calcWeightLevel(big3TotalMaxWeight, EXERCISE_WEIGHT_CURVES['big3-total']),
-        statTier: getStrengthStatTier('big3-total', Math.max(big3TotalMaxWeight, big3TotalMax1RM))
+        ...calcWeightLevel(big3TotalMaxWeight, getScaledWeightCurve('big3-total', bodyWeightKg)),
+        statTier: getStrengthStatTier('big3-total', Math.max(big3TotalMaxWeight, big3TotalMax1RM), bodyWeightKg)
       };
 
       const workoutTotalXP = volumeXP + dayXP + sessionXP + firstExXP + prBonusXP + big3MilestoneXP;
@@ -3164,7 +3540,7 @@
       const individualExercises = Object.keys(exerciseStats).map(exId => {
         const ex = getExerciseById(exId);
         const es = exerciseStats[exId];
-        const curve = EXERCISE_WEIGHT_CURVES[exId];
+        const curve = getScaledWeightCurve(exId, bodyWeightKg);
         if (curve && es.maxWeight > 0) {
           const wLv = calcWeightLevel(es.maxWeight, curve);
           return {
@@ -3390,6 +3766,7 @@
         },
         workout: {
           ...workoutLevelInfo,
+          bodyWeightKg,
           totalVolume: Math.round(totalVolume),
           workoutDays,
           sessions: state.workouts.length,
@@ -3548,7 +3925,11 @@
 
       el.innerHTML = `
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
-          <div style="font-weight:800;font-size:14px;">筋トレ総合 <span style="color:var(--cyan);font-size:18px;" class="tabular">Lv.${w.level}</span> <span style="font-size:11.5px;color:var(--text-muted);" class="tabular">/ ${MAX_LEVEL}（${w.xp.toLocaleString()} XP ・ 実施 ${w.workoutDays}日）</span></div>
+          <div style="font-weight:800;font-size:14px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
+            <span>筋トレ総合 <span style="color:var(--cyan);font-size:18px;" class="tabular">Lv.${w.level}</span></span>
+            <button type="button" class="badge badge-cyan tabular" style="cursor:pointer;" onclick="switchTab('settings')" title="設定タブで体重を変更">⚖️ 体重${w.bodyWeightKg}kg基準</button>
+            <span style="font-size:11.5px;color:var(--text-muted);" class="tabular">/ ${MAX_LEVEL}（${w.xp.toLocaleString()} XP ・ 実施 ${w.workoutDays}日）</span>
+          </div>
           <span style="font-size:11.5px;color:var(--text-secondary);" class="tabular">${w.isMax ? 'MAX到達' : `次Lvまであと ${w.remainingXP.toLocaleString()} XP`}</span>
         </div>
         <div class="xp-bar-track" style="margin-bottom:12px;"><div class="xp-bar-fill cyan" style="width:${w.progressPct}%;"></div></div>
@@ -3752,11 +4133,17 @@
 
       // 🏋️ 筋トレ詳細（BIG3 + 個別種目 + XP内訳）
       const w = d.workout;
+      const bw = w.bodyWeightKg;
       const big3Cards = [w.big3['ex-bench'], w.big3['ex-squat'], w.big3['ex-deadlift'], w.big3.total].map(item => {
-        const refText = item.id === 'ex-bench' ? '統計目安(70kg男性): 60kg=Lv.30 / 85kg(中央値)=Lv.50 / 100kg=Lv.60 / 160kg=Lv.100'
-          : item.id === 'ex-squat' ? '統計目安(70kg男性): 86kg=Lv.30 / 116kg(中央値)=Lv.50 / 149kg(上級)=Lv.70 / 215kg=Lv.100'
-          : item.id === 'ex-deadlift' ? '統計目安(70kg男性): 103kg=Lv.30 / 137kg(中央値)=Lv.50 / 175kg(上級)=Lv.70 / 250kg=Lv.100'
-          : '統計目安(70kg男性): 253kg=Lv.30 / 348kg(中央値)=Lv.50 / 434kg(上級)=Lv.70 / 625kg=Lv.100';
+        const scCurve = getScaledWeightCurve(item.id, bw);
+        const w30 = Math.round(weightForLevel(30, scCurve));
+        const w50 = Math.round(weightForLevel(50, scCurve));
+        const wHiLv = item.id === 'ex-bench' ? 60 : 70;
+        const wHi = Math.round(weightForLevel(wHiLv, scCurve));
+        const w100 = Math.round(weightForLevel(100, scCurve));
+        const refText = item.id === 'ex-bench'
+          ? `統計目安(体重${bw}kg): ${w30}kg=Lv.30 / ${w50}kg(中央値)=Lv.50 / ${wHi}kg=Lv.60 / ${w100}kg=Lv.100`
+          : `統計目安(体重${bw}kg): ${w30}kg=Lv.30 / ${w50}kg(中央値)=Lv.50 / ${wHi}kg(上級)=Lv.70 / ${w100}kg=Lv.100`;
         return `<div class="big3-card ${item.id === 'big3-total' ? 'total-card' : ''}">
           <div style="display:flex;justify-content:space-between;align-items:center;">
             <strong style="font-size:13.5px;">${escapeHtml(item.name)}</strong>
@@ -3787,7 +4174,10 @@
           <span class="badge badge-gold tabular">🏆 PR更新ボーナス: +${w.breakdown.prBonusXP.toLocaleString()} (重量${w.weightPRCount}回 / 1RM${w.rmPRCount}回)</span>
           <span class="badge badge-gold tabular">💪 BIG3節目ボーナス: +${w.breakdown.big3MilestoneXP.toLocaleString()}</span>
         </div>
-        <div style="font-size:12.5px;font-weight:700;color:var(--text-secondary);margin-bottom:8px;">BIG3 重量別レベル＆BIG3合計（Strength Level 体重70kg男性統計基準）</div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+          <div style="font-size:12.5px;font-weight:700;color:var(--text-secondary);">BIG3 重量別レベル＆BIG3合計（Strength Level 体重${bw}kg基準）</div>
+          <button type="button" class="btn btn-sm btn-cyan-soft" onclick="switchTab('settings')">⚖️ 体重を変更 (${bw}kg)</button>
+        </div>
         <div class="big3-grid" style="margin-bottom:16px;">${big3Cards}</div>
         <div style="font-size:12.5px;font-weight:700;color:var(--text-secondary);margin-bottom:8px;">個別種目レベル一覧（記録済み全種目）</div>
         ${w.individualExercises.length === 0
@@ -3921,6 +4311,10 @@
         90: '4〜5年継続（筋トレ上級 上位20%）',
         100: 'MAX到達（5年以上継続・エリート上位5% / 殿堂級）'
       };
+      const bmBench = getScaledStrengthBenchmarks('ex-bench', bw);
+      const bmSquat = getScaledStrengthBenchmarks('ex-squat', bw);
+      const bmDeadlift = getScaledStrengthBenchmarks('ex-deadlift', bw);
+      const bmTotal = getScaledStrengthBenchmarks('big3-total', bw);
       document.getElementById('levels-xp-guide').innerHTML = `
         <div style="margin-bottom:12px;padding:11px 13px;border-radius:10px;background:var(--gold-bg);border:1px solid var(--gold-border);font-size:12px;line-height:1.6;">
           <strong style="color:var(--gold);">🔥 「大量にやった1日」より「毎日開いた日」が圧倒的に報われる設計</strong><br>
@@ -3935,7 +4329,7 @@
               ・総ボリューム 1,000kg ごとに <strong>+1 XP</strong> ／ 種目記録：<strong>+5 XP</strong><br>
               ・🌟 新種目の初記録：<strong>+80 XP</strong><br>
               ・🏆 最大重量 PR更新：<strong>+160 XP</strong> ／ 推定1RM更新：<strong>+100 XP</strong><br>
-              ・💪 BIG3重量節目（Strength Level 70kg階級基準）：<strong>+150〜+2,000 XP</strong>
+              ・💪 BIG3重量節目（Strength Level 体重${bw}kg基準）：<strong>+150〜+2,000 XP</strong>
             </div>
           </div>
           <div class="level-item-card">
@@ -3961,7 +4355,7 @@
         </div>
         <div style="margin-top:12px;padding:11px 13px;border-radius:10px;background:var(--bg-elevated);border:1px solid var(--border);font-size:11.5px;color:var(--text-secondary);line-height:1.65;">
           <strong style="color:var(--text-primary);">📊 参照した実測・公的統計データ（3科目バランス校正）</strong><br>
-          ・<strong>筋トレ</strong>：Strength Level（2015–2026 世界数千万リフト統計・体重70kg男性基準：ベンチ 初級64 / 中級85 / 上級110 / エリート136kg、スクワット 中級116kg、デッドリフト 中級137kg、BIG3合計 中級348kg）、SmartWorkout実測データ、笹川スポーツ財団・厚生労働省推奨頻度（週2〜3回）<br>
+          ・<strong>筋トレ</strong>：Strength Level（2015–2026 世界数千万リフト統計・現在設定の体重${bw}kg基準：ベンチ 初級${bmBench.novice} / 中級${bmBench.intermediate} / 上級${bmBench.advanced} / エリート${bmBench.elite}kg、スクワット 中級${bmSquat.intermediate}kg、デッドリフト 中級${bmDeadlift.intermediate}kg、BIG3合計 中級${bmTotal.intermediate}kg）、SmartWorkout実測データ、笹川スポーツ財団・厚生労働省推奨頻度（週2〜3回）<br>
           ・<strong>読書</strong>：文化庁 令和5年度「国語に関する世論調査」（月0冊 62.6% / 月1〜2冊 27.6%［上位37.4%］ / 月3〜4冊 6.0%［上位9.3%］ / 月5〜6冊 1.5%［上位3.3%］ / 月7冊以上 1.8%［上位1.8%］）、国内書籍平均250〜300p/冊<br>
           ・<strong>アニメ・ドラマ</strong>：DTI エンタミート全国2,000人視聴調査（未視聴 48.3% / 1〜2本 28.0% / 3〜4本 11.3%［上位23.7%］ / 10本以上 6.4%［上位6.4%］）
         </div>
@@ -4143,6 +4537,7 @@
         const summaryPayload = {
           overall: { level: d.overall.level, xp: d.overall.xp, remainingXP: d.overall.remainingXP },
           workout: {
+            bodyWeightKg: d.workout.bodyWeightKg,
             level: d.workout.level, xp: d.workout.xp, workoutDays: d.workout.workoutDays, sessions: d.workout.sessions, totalVolumeKg: d.workout.totalVolume,
             big3: {
               benchKg: d.workout.big3['ex-bench'].maxWeight, benchLv: d.workout.big3['ex-bench'].level, benchStat: d.workout.big3['ex-bench'].statTier.label,
@@ -4166,7 +4561,7 @@
           }
         };
 
-        const prompt = `あなたは統計データに精通したRPG風のパーソナル習慣コーチAIです。以下のユーザーの筋トレ・読書・アニメ/ドラマの3科目レベルデータ（各MAX 100・デイリー初回記録ボーナス+100XP/日重視＋統計校正XP制：筋トレはStrength Level 70kg男性統計、読書は文化庁 令和5年度国語に関する世論調査、アニメ・ドラマはDTI全国調査に基づく）を分析し、世間の統計水準と継続日数を踏まえてモチベーションが上がる的確で具体的な査定レポートをJSONで返してください。
+        const prompt = `あなたは統計データに精通したRPG風のパーソナル習慣コーチAIです。以下のユーザーの筋トレ・読書・アニメ/ドラマの3科目レベルデータ（各MAX 100・デイリー初回記録ボーナス+100XP/日重視＋統計校正XP制：筋トレは体重${d.workout.bodyWeightKg}kg基準のStrength Level統計、読書は文化庁 令和5年度国語に関する世論調査、アニメ・ドラマはDTI全国調査に基づく）を分析し、世間の統計水準と継続日数を踏まえてモチベーションが上がる的確で具体的な査定レポートをJSONで返してください。
 データ: ${JSON.stringify(summaryPayload)}
 
 必ず以下のキーを持つJSONオブジェクトのみを出力してください（日本語、各コメントは簡潔に2〜3文）:
@@ -4660,16 +5055,19 @@ JSON配列のみを出力してください。`;
       }
 
       const estMinutes = Math.max(1, Math.round(addPages * 1.2));
+      const newReachedPage = book.totalPages > 0 ? Math.min(book.totalPages, book.currentPages + addPages) : (book.currentPages + addPages);
       const newLog = {
         id: uid('r'),
         date: today,
         bookId: book.id,
         pages: addPages,
+        reachedPage: newReachedPage,
         minutes: estMinutes,
-        note: ''
+        note: '',
+        createdAt: Date.now()
       };
       state.readingLogs.push(newLog);
-      book.currentPages = book.totalPages > 0 ? Math.min(book.totalPages, book.currentPages + addPages) : (book.currentPages + addPages);
+      book.currentPages = newReachedPage;
       let autoFinished = false;
       if (book.totalPages > 0 && book.currentPages >= book.totalPages) {
         if (book.status !== 'finished') autoFinished = true;
@@ -4731,16 +5129,19 @@ JSON配列のみを出力してください。`;
       }
 
       const estMinutes = addEps * (Number(item.episodeMinutes) || (item.mediaType === 'drama' ? 50 : 24));
+      const newReachedEp = item.totalEpisodes > 0 ? Math.min(item.totalEpisodes, item.currentEpisode + addEps) : (item.currentEpisode + addEps);
       const newLog = {
         id: uid('ml'),
         date: today,
         mediaId: item.id,
         episodesWatched: addEps,
+        reachedEpisode: newReachedEp,
         minutes: estMinutes,
-        note: ''
+        note: '',
+        createdAt: Date.now()
       };
       state.mediaLogs.push(newLog);
-      item.currentEpisode = item.totalEpisodes > 0 ? Math.min(item.totalEpisodes, item.currentEpisode + addEps) : (item.currentEpisode + addEps);
+      item.currentEpisode = newReachedEp;
       let autoCompleted = false;
       if (item.totalEpisodes > 0 && item.currentEpisode >= item.totalEpisodes) {
         if (item.status !== 'completed') autoCompleted = true;
@@ -4799,28 +5200,41 @@ JSON配列のみを出力してください。`;
       const clearedCount = (workoutOk ? 1 : 0) + (readingOk ? 1 : 0) + (mediaOk ? 1 : 0);
       const isCleared = clearedCount >= 1;
       const isPerfect = clearedCount === 3;
+      const todayIsRest = isRestDay(today);
 
       card.classList.toggle('cleared', isCleared && !isPerfect);
       card.classList.toggle('perfect', isPerfect);
+      card.classList.toggle('rest-day', !isCleared && todayIsRest);
 
       const activeBook = state.books.find(b => b.status === 'reading') || state.books.find(b => b.status === 'tsundoku') || null;
       const activeMedia = state.mediaItems.find(m => m.status === 'watching') || state.mediaItems.find(m => m.status === 'plan') || null;
       const latestWorkoutPart = getRecentWorkoutCloneTargets()[0] || null;
+      const weekly = computeWeeklyProgress();
+      const streaks = computeStreaks();
 
       const statusText = isPerfect
         ? '🏆 3科目パーフェクト達成！（全デイリーボーナス +300 XP獲得済）'
         : isCleared
           ? `✓ 今日のノルマ達成！（${clearedCount}/3科目クリア・あと${3 - clearedCount}科目で追加ボーナス）`
-          : '🎯 今日の超低ハードルノルマ：どれか1つだけでCLEAR！';
+          : todayIsRest
+            ? `🛌 本日は戦略的オフ（ストリーク ${streaks.current}日 を保護中🛡）`
+            : '🎯 今日の超低ハードルノルマ：どれか1つだけでCLEAR！';
+
+      const restBtnHtml = `<button type="button" class="btn btn-sm ${todayIsRest ? 'btn-indigo-soft' : 'btn-ghost'}" style="min-height:30px;padding:3px 10px;font-size:11.5px;border:1px solid ${todayIsRest ? 'rgba(129,140,248,0.5)' : 'var(--border)'};" onclick="toggleRestDay('${today}')">
+        ${todayIsRest ? '🛡 休養日を解除' : '🛌 今日は戦略的オフ'}
+      </button>`;
 
       card.innerHTML = `
         <div class="norma-top">
           <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
             <span class="norma-status-pill">${statusText}</span>
           </div>
-          <span style="font-size:11.5px;color:var(--text-secondary);" class="tabular">
-            🔥 科目ごと初回記録 <strong>+100 XP/日</strong>
-          </span>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+            ${restBtnHtml}
+            <span style="font-size:11.5px;color:var(--text-secondary);" class="tabular">
+              🔥 科目ごと初回 <strong>+100 XP/日</strong>
+            </span>
+          </div>
         </div>
 
         <div class="norma-checks">
@@ -4874,6 +5288,32 @@ JSON配列のみを出力してください。`;
                 ? `<button type="button" class="quick-tap-btn rose" onclick="quickTapMedia('${activeMedia.id}', 1)">+1話</button>`
                 : `<button type="button" class="quick-tap-btn rose" onclick="switchTab('media')">作品登録</button>`}
             </div>
+          </div>
+        </div>
+
+        <div class="weekly-gauge-box">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;font-size:12px;">
+            <div style="display:flex;align-items:center;gap:6px;">
+              <strong>📅 今週の目標</strong>
+              <span class="badge ${weekly.achieved ? 'badge-gold' : 'badge-emerald'} tabular">
+                ${weekly.achieved ? '🏆 達成！ ' : ''}今週 ${weekly.doneDays} / ${weekly.goal}日クリア
+              </span>
+              ${weekly.restDays > 0 ? `<span class="badge badge-indigo tabular">🛌 休養 ${weekly.restDays}日</span>` : ''}
+            </div>
+            <button type="button" class="btn btn-sm btn-ghost" style="min-height:24px;padding:0 6px;font-size:11px;" onclick="switchTab('settings')">目標変更</button>
+          </div>
+          <div class="xp-bar-track" style="height:7px;">
+            <div class="xp-bar-fill ${weekly.achieved ? 'gold' : 'emerald'}" style="width:${weekly.pct}%;"></div>
+          </div>
+          <div class="weekly-day-pills">
+            ${weekly.days.map(d => {
+              const cls = `weekly-day-pill ${d.isActive ? 'done' : d.isRest ? 'rest' : ''} ${d.isToday ? 'today' : ''} ${d.isFuture ? 'future' : ''}`;
+              const icon = d.isActive ? '✓' : d.isRest ? '🛌' : '・';
+              return `<button type="button" class="${cls}" onclick="openDayModal('${d.date}', 'summary')" title="${formatJapaneseDate(d.date, true)}">
+                <span>${d.dow}</span>
+                <span style="font-size:12px;line-height:1.1;">${icon}</span>
+              </button>`;
+            }).join('')}
           </div>
         </div>
       `;
@@ -4987,6 +5427,7 @@ JSON配列のみを出力してください。`;
           const isFuture = dStr > todayStr;
           const a = actMap[dStr];
           const lv = isFuture ? 0 : calcIntensity(a);
+          const isRest = !isFuture && lv === 0 && isRestDay(dStr);
           if (!isFuture) {
             elapsedDays++;
             if (lv > 0) activeDays++;
@@ -4995,8 +5436,8 @@ JSON配列のみを出力してください。`;
           if (a && a.wCount > 0) parts.push(`筋トレ${a.wCount}種目(${a.wSets}set)`);
           if (a && a.rPages > 0) parts.push(`読書${a.rPages}p`);
           if (a && a.mEps > 0) parts.push(`映像${a.mEps}話`);
-          const tip = isFuture ? `${dStr}` : `${formatJapaneseDate(dStr)}: ${parts.length ? parts.join(' / ') : '記録なし（タップで追加）'}`;
-          colCells += `<button type="button" class="grass-cell lv-${lv} ${isFuture ? 'future' : ''} ${dStr === todayStr ? 'is-today' : ''}" title="${escapeHtml(tip)}" aria-label="${escapeHtml(tip)}" ${isFuture ? 'disabled' : `onclick="openDayModal('${dStr}', 'summary')"`}></button>`;
+          const tip = isFuture ? `${dStr}` : `${formatJapaneseDate(dStr)}: ${parts.length ? parts.join(' / ') : isRest ? '🛌 戦略的オフ（休養日・ストリーク保護）' : '記録なし（タップで追加）'}`;
+          colCells += `<button type="button" class="grass-cell ${isRest ? 'lv-rest' : `lv-${lv}`} ${isFuture ? 'future' : ''} ${dStr === todayStr ? 'is-today' : ''}" title="${escapeHtml(tip)}" aria-label="${escapeHtml(tip)}" ${isFuture ? 'disabled' : `onclick="openDayModal('${dStr}', 'summary')"`}></button>`;
         }
         monthLabels.push(`<div class="grass-month-slot">${weekMonthLabel}</div>`);
         weekColsHtml += `<div class="grass-week-col">${colCells}</div>`;
@@ -5023,6 +5464,8 @@ JSON配列のみを出力してください。`;
           <span style="color:var(--text-muted);margin-left:6px;">※マスをタップでその日を編集</span>
         </div>
         <div class="grass-legend ${modeCls}">
+          <span>休養</span>
+          <span class="grass-legend-sq" style="background:rgba(129,140,248,0.45);border-color:rgba(129,140,248,0.75);margin-right:6px;"></span>
           <span>少</span>
           <span class="grass-legend-sq" style="background:var(--bg-subtle);"></span>
           <span class="grass-legend-sq lv-1"></span>
@@ -5069,8 +5512,8 @@ JSON配列のみを出力してください。`;
       document.getElementById('kpi-media-eps').innerHTML = `${totalEps.toLocaleString()}<span class="kpi-unit">話</span>`;
       document.getElementById('kpi-media-sub').textContent = `完走 ${completedMedia}本 / ${totalMediaMin}分`;
 
-      document.getElementById('kpi-streak-days').innerHTML = `${streaks.current}<span class="kpi-unit">日</span>`;
-      document.getElementById('kpi-streak-sub').textContent = `最長 ${streaks.best}日 / 複数達成 ${multiDays}日`;
+      document.getElementById('kpi-streak-days').innerHTML = `${streaks.current}<span class="kpi-unit">日${streaks.isProtectedToday ? ' 🛡' : ''}</span>`;
+      document.getElementById('kpi-streak-sub').textContent = `最長 ${streaks.best}日 / 複数達成 ${multiDays}日${streaks.restUsedInCurrent > 0 ? ` / 休養保護 ${streaks.restUsedInCurrent}日` : ''}`;
 
       renderMiniCalendar(mKey, dayMap);
       renderGrassHeatmap();
@@ -5096,22 +5539,24 @@ JSON配列のみを出力してください。`;
         const hasR = info && info.readings.length > 0;
         const hasM = info && info.medias.length > 0;
         const activeCount = (hasW ? 1 : 0) + (hasR ? 1 : 0) + (hasM ? 1 : 0);
+        const restDay = activeCount === 0 && isRestDay(dateStr);
 
         let cls = 'cal-cell';
         if (activeCount >= 2) cls += ' status-multi';
         else if (hasW) cls += ' status-workout';
         else if (hasR) cls += ' status-reading';
         else if (hasM) cls += ' status-media';
+        else if (restDay) cls += ' status-rest';
         if (dateStr === today) cls += ' is-today';
 
         const dots = activeCount > 0 ? `<div class="cal-mini-bar">
           ${hasW ? '<span class="cal-mini-dot" style="background:var(--cyan);"></span>' : ''}
           ${hasR ? '<span class="cal-mini-dot" style="background:var(--emerald);"></span>' : ''}
           ${hasM ? '<span class="cal-mini-dot" style="background:var(--rose);"></span>' : ''}
-        </div>` : '';
+        </div>` : (restDay ? `<span style="font-size:9px;line-height:1;">🛌</span>` : '');
         const prMark = info && info.hasPR ? `<span class="cal-pr-dot" title="PR更新">🏆</span>` : '';
 
-        html += `<button type="button" class="${cls}" onclick="openDayModal('${dateStr}', 'summary')" title="${formatJapaneseDate(dateStr, true)}">
+        html += `<button type="button" class="${cls}" onclick="openDayModal('${dateStr}', 'summary')" title="${formatJapaneseDate(dateStr, true)}${restDay ? '（戦略的オフ）' : ''}">
           ${prMark}
           <span class="tabular">${day}</span>
           ${dots}
@@ -6677,14 +7122,14 @@ JSON配列のみを出力してください。`;
         const b = getBookById(id);
         if (!b) return;
         document.getElementById('finish-item-title').textContent = '読了おめでとうございます！';
-        document.getElementById('finish-item-msg').textContent = `『${b.title}』（全${b.totalPages}ページ）を読み切りました！ステータスを「読了」にしますか？（読了ボーナス +300 XP）`;
+        document.getElementById('finish-item-msg').textContent = `『${b.title}』（全${b.totalPages}ページ）を読み切りました！ステータスを「読了」にしますか？（読了ボーナス +150 XP）`;
         document.getElementById('finish-item-confirm-btn').textContent = '「読了」にする';
         setFinishModalRating(b.rating || 5);
       } else {
         const m = getMediaById(id);
         if (!m) return;
         document.getElementById('finish-item-title').textContent = '全話完走おめでとうございます！';
-        document.getElementById('finish-item-msg').textContent = `『${m.title}』（全${m.totalEpisodes}話）を最後まで見終わりました！ステータスを「視聴済み」にしますか？（完走ボーナス +350 XP）`;
+        document.getElementById('finish-item-msg').textContent = `『${m.title}』（全${m.totalEpisodes}話）を最後まで見終わりました！ステータスを「視聴済み」にしますか？（完走ボーナス +160 XP）`;
         document.getElementById('finish-item-confirm-btn').textContent = '「視聴済み」にする';
         setFinishModalRating(m.rating || 5);
       }
@@ -6759,6 +7204,18 @@ JSON配列のみを出力してください。`;
     function renderDayModalSummary() {
       const dateStr = ui.dayModalDate;
       const { prBySessionId } = computeWorkoutAnalytics();
+
+      const restBar = document.getElementById('day-modal-rest-bar');
+      if (restBar) {
+        const restOn = isRestDay(dateStr);
+        restBar.innerHTML = `<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;border-radius:10px;background:${restOn ? 'rgba(129,140,248,0.16)' : 'var(--bg-elevated)'};border:1px solid ${restOn ? 'rgba(129,140,248,0.48)' : 'var(--border)'};">
+          <div style="font-size:12px;">
+            <strong>${restOn ? '🛌 戦略的オフ（休養日）に設定中' : '🛌 体調不良・休養の日ですか？'}</strong>
+            <div style="font-size:11px;color:var(--text-secondary);">休養日に設定すると連続ストリークを途切れさせずに保護できます</div>
+          </div>
+          <button type="button" class="btn btn-sm ${restOn ? 'btn-indigo-soft' : ''}" onclick="toggleRestDay('${dateStr}')">${restOn ? '休養日を解除' : '休養日にする'}</button>
+        </div>`;
+      }
 
       const wList = state.workouts.filter(w => w.date === dateStr);
       document.getElementById('day-modal-workouts').innerHTML = wList.length === 0
@@ -6915,13 +7372,23 @@ JSON配列のみを出力してください。`;
     }
 
     /* =========================================================================
-       タブ5：AI・データ・設定
+       タブ5：AI・データ・設定（パーソナル基準・GAS同期・バックアップ）
        ========================================================================= */
+    function formatSyncTimestamp(isoStr) {
+      if (!isoStr) return '';
+      const d = new Date(isoStr);
+      if (Number.isNaN(d.getTime())) return '';
+      const pad = n => String(n).padStart(2, '0');
+      return `${d.getFullYear()}/${pad(d.getMonth() + 1)}/${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
     function renderSettingsTab() {
       const rawSize = (new Blob([JSON.stringify(state)]).size / 1024).toFixed(1);
+      const restCount = Array.isArray(state.restDays) ? state.restDays.length : 0;
       document.getElementById('storage-stats-text').textContent =
-        `筋トレ ${state.workouts.length} / 読書 ${state.readingLogs.length} / 映像 ${state.mediaLogs.length} / 約 ${rawSize} KB`;
+        `筋トレ ${state.workouts.length} / 読書 ${state.readingLogs.length} / 映像 ${state.mediaLogs.length} / 休養 ${restCount} / 約 ${rawSize} KB`;
 
+      // Gemini AI設定
       const keyInput = document.getElementById('setting-gemini-key');
       const modelSel = document.getElementById('setting-gemini-model');
       if (document.activeElement !== keyInput) keyInput.value = state.aiConfig?.geminiApiKey || '';
@@ -6936,10 +7403,510 @@ JSON配列のみを出力してください。`;
         aiBadge.textContent = '無料APIモード';
       }
 
+      // パーソナル基準設定（体重・週間目標）
+      const bw = getBodyWeightKg();
+      const bwInput = document.getElementById('setting-body-weight');
+      const wgSel = document.getElementById('setting-weekly-goal');
+      const bwBadge = document.getElementById('setting-bw-badge');
+      const bwPreview = document.getElementById('setting-bw-preview');
+      if (bwInput && document.activeElement !== bwInput) bwInput.value = bw;
+      if (wgSel && document.activeElement !== wgSel) wgSel.value = String(state.weeklyGoalDays || 5);
+      if (bwBadge) bwBadge.textContent = `体重 ${bw}kg 基準`;
+      if (bwPreview) {
+        const bmB = getScaledStrengthBenchmarks('ex-bench', bw);
+        const bmS = getScaledStrengthBenchmarks('ex-squat', bw);
+        const bmD = getScaledStrengthBenchmarks('ex-deadlift', bw);
+        bwPreview.textContent = `中級目安: ベンチ ${bmB.intermediate}kg / スクワット ${bmS.intermediate}kg / デッド ${bmD.intermediate}kg`;
+      }
+
+      // GAS Googleスプレッドシート自動同期
+      const gas = state.gasConfig || { webAppUrl: '', secretToken: '', autoSync: false, lastSyncAt: '', lastSyncStatus: '' };
+      const gasUrlEl = document.getElementById('setting-gas-url');
+      const gasTokenEl = document.getElementById('setting-gas-token');
+      const gasAutoSw = document.getElementById('setting-gas-autosync');
+      const gasBadge = document.getElementById('gas-status-badge');
+      const gasLastEl = document.getElementById('gas-last-sync-text');
+
+      if (gasUrlEl && document.activeElement !== gasUrlEl) gasUrlEl.value = gas.webAppUrl || '';
+      if (gasTokenEl && document.activeElement !== gasTokenEl) gasTokenEl.value = gas.secretToken || '';
+      if (gasAutoSw) gasAutoSw.setAttribute('aria-checked', String(Boolean(gas.autoSync)));
+
+      const hasGasUrl = Boolean((gas.webAppUrl || '').trim());
+      if (gasBadge) {
+        if (hasGasUrl && gas.autoSync) {
+          gasBadge.className = 'badge badge-emerald';
+          gasBadge.textContent = '☁️ 自動同期 ON';
+        } else if (hasGasUrl) {
+          gasBadge.className = 'badge badge-cyan';
+          gasBadge.textContent = '☁️ 手動同期';
+        } else {
+          gasBadge.className = 'badge badge-neutral';
+          gasBadge.textContent = '未連携';
+        }
+      }
+      if (gasLastEl) {
+        if (gas.lastSyncAt) {
+          const ts = formatSyncTimestamp(gas.lastSyncAt);
+          gasLastEl.textContent = gas.lastSyncStatus === 'ok'
+            ? `最終同期: ${ts}（成功）`
+            : `最終同期: ${ts}（${gas.lastSyncStatus || '確認中'}）`;
+        } else if (gas.lastSyncStatus) {
+          gasLastEl.textContent = `状態: ${gas.lastSyncStatus}`;
+        } else {
+          gasLastEl.textContent = '未同期（URLを設定して「今すぐ同期」を押すと反映されます）';
+        }
+      }
+
       const ceEl = document.getElementById('custom-exercises-list');
       ceEl.innerHTML = state.customExercises.length === 0
         ? `<span style="font-size:12px;color:var(--text-muted);">カスタム種目はまだありません</span>`
         : state.customExercises.map(e => `<span class="badge badge-cyan" style="padding:4px 9px;">${escapeHtml(e.name)} (${escapeHtml(e.part)}) <button type="button" style="background:none;border:none;color:inherit;cursor:pointer;font-weight:800;margin-left:3px;" onclick="deleteCustomExercise('${e.id}')">×</button></span>`).join('');
+    }
+
+    function savePersonalGoals() {
+      const bwRaw = Number(document.getElementById('setting-body-weight')?.value);
+      const wgRaw = Number(document.getElementById('setting-weekly-goal')?.value);
+      if (!Number.isFinite(bwRaw) || bwRaw < 35 || bwRaw > 180) {
+        return showToast('体重は 35〜180 kg の範囲で入力してください', 'error');
+      }
+      const bw = Math.round(bwRaw * 2) / 2;
+      const wg = Math.min(7, Math.max(1, Math.round(wgRaw || 5)));
+      state.bodyWeightKg = bw;
+      state.weeklyGoalDays = wg;
+      cachedAiEvalReport = null;
+      saveState();
+      renderAll();
+      showToast(`⚖️ 体重 ${bw}kg 基準・週間目標 週${wg}日に更新しました`, 'success', 3800);
+    }
+
+    /* =========================================================================
+       ☁️ Googleスプレッドシート自動同期（GAS Webアプリ連携）
+       ========================================================================= */
+    let gasSyncTimer = null;
+    let gasSyncInFlight = false;
+
+    function buildSafeExportState() {
+      return {
+        ...state,
+        aiConfig: {
+          geminiApiKey: '',
+          geminiModel: state.aiConfig?.geminiModel || 'gemini-2.5-flash'
+        },
+        gasConfig: {
+          webAppUrl: state.gasConfig?.webAppUrl || '',
+          secretToken: '',
+          autoSync: Boolean(state.gasConfig?.autoSync),
+          lastSyncAt: state.gasConfig?.lastSyncAt || '',
+          lastSyncStatus: state.gasConfig?.lastSyncStatus || ''
+        }
+      };
+    }
+
+    function buildDailySummaryRows() {
+      const rows = [['日付', '曜日', '休養日', '筋トレ部位', '筋トレ要約', '総ボリューム(kg)', 'PR更新', '読書タイトル', '当日ページ数', '読書時間(分)', 'アニメ・ドラマ', '当日話数', '視聴時間(分)', 'ひとことメモ']];
+      const { prBySessionId } = computeWorkoutAnalytics();
+      const dates = Array.from(new Set([
+        ...state.workouts.map(w => w.date),
+        ...state.readingLogs.map(r => r.date),
+        ...state.mediaLogs.map(m => m.date),
+        ...Object.keys(state.dayMemos || {}),
+        ...(Array.isArray(state.restDays) ? state.restDays : [])
+      ])).filter(Boolean).sort((a, b) => b.localeCompare(a));
+
+      dates.forEach(d => {
+        const ws = state.workouts.filter(w => w.date === d);
+        const rs = state.readingLogs.filter(r => r.date === d);
+        const ms = state.mediaLogs.filter(m => m.date === d);
+        rows.push([
+          d, DOW_LABELS[getDowIndex(d)],
+          isRestDay(d) ? '戦略的オフ' : '',
+          [...new Set(ws.map(w => getExerciseById(w.exerciseId).part))].join(' / '),
+          ws.map(w => `${getExerciseById(w.exerciseId).name}(${w.sets.length}set)`).join(' / '),
+          Math.round(ws.reduce((a, w) => a + (prBySessionId[w.id]?.volume || 0), 0)) || '',
+          ws.some(w => prBySessionId[w.id]?.isPR) ? 'PR更新' : '',
+          [...new Set(rs.map(r => getBookById(r.bookId)?.title || '不明'))].join(' / '),
+          rs.reduce((a, r) => a + (Number(r.pages) || 0), 0) || '',
+          rs.reduce((a, r) => a + (Number(r.minutes) || 0), 0) || '',
+          [...new Set(ms.map(m => getMediaById(m.mediaId)?.title || '不明'))].join(' / '),
+          ms.reduce((a, m) => a + (Number(m.episodesWatched) || 0), 0) || '',
+          ms.reduce((a, m) => a + (Number(m.minutes) || 0), 0) || '',
+          state.dayMemos[d] || ''
+        ]);
+      });
+      return rows;
+    }
+
+    function buildWorkoutDetailRows() {
+      const rows = [['日付', '曜日', '部位', '種目', 'セット番号', '重量(kg)', '回数(reps)', 'ボリューム(kg)', '推定1RM(kg)', 'PR更新', 'メモ']];
+      const { prBySessionId } = computeWorkoutAnalytics();
+      [...state.workouts].sort((a, b) => b.date.localeCompare(a.date)).forEach(w => {
+        const ex = getExerciseById(w.exerciseId);
+        const isPR = prBySessionId[w.id]?.isPR ? 'PR' : '';
+        w.sets.forEach((s, i) => {
+          rows.push([w.date, DOW_LABELS[getDowIndex(w.date)], ex.part, ex.name, i + 1, s.weight, s.reps, Math.round(s.weight * s.reps * 10) / 10, calcEpley1RM(s.weight, s.reps), isPR, s.memo || '']);
+        });
+      });
+      return rows;
+    }
+
+    function buildReadingLogRows() {
+      const rows = [['日付', '曜日', 'タイトル', '著者', 'ジャンル', '当日ページ数', '到達ページ数', '読書時間(分)', 'メモ']];
+      [...state.readingLogs].sort((a, b) => b.date.localeCompare(a.date)).forEach(r => {
+        const b = getBookById(r.bookId);
+        rows.push([r.date, DOW_LABELS[getDowIndex(r.date)], b ? b.title : '不明', b ? b.author : '', b ? b.genre : '', r.pages, r.reachedPage || '', r.minutes || 0, r.note || '']);
+      });
+      return rows;
+    }
+
+    function buildMediaLogRows() {
+      const rows = [['日付', '曜日', '種別', '作品名', 'ジャンル', 'サービス', '当日話数', '到達話数', '視聴時間(分)', '感想メモ']];
+      [...state.mediaLogs].sort((a, b) => b.date.localeCompare(a.date)).forEach(m => {
+        const item = getMediaById(m.mediaId);
+        rows.push([m.date, DOW_LABELS[getDowIndex(m.date)], item ? (item.mediaType === 'drama' ? 'ドラマ' : 'アニメ') : '', item ? item.title : '不明', item ? item.genre : '', item ? item.platform : '', m.episodesWatched, m.reachedEpisode || '', m.minutes || 0, m.note || '']);
+      });
+      return rows;
+    }
+
+    function buildLevelSummaryRows() {
+      const lv = computeAllLevels();
+      const streaks = computeStreaks();
+      const weekly = computeWeeklyProgress();
+      return [
+        ['項目', 'レベル / 値', '累計XP / 基準', '補足'],
+        ['総合レベル', `Lv.${lv.overall.level} / ${MAX_LEVEL}`, `${lv.overall.xp} XP`, lv.overall.rankTitle],
+        ['筋トレ', `Lv.${lv.workout.level} / ${MAX_LEVEL}`, `${lv.workout.xp} XP`, `実施${lv.workout.workoutDays}日 / 体重${lv.workout.bodyWeightKg}kg基準`],
+        ['読書', `Lv.${lv.reading.level} / ${MAX_LEVEL}`, `${lv.reading.xp} XP`, `累計${lv.reading.totalPages}p / 読了${lv.reading.finishedBooks}冊 (${lv.reading.statTier.short})`],
+        ['アニメ・ドラマ', `Lv.${lv.media.level} / ${MAX_LEVEL}`, `${lv.media.xp} XP`, `累計${lv.media.totalEpisodes}話 / 完走${lv.media.completedItems}本 (${lv.media.statTier.short})`],
+        ['ベンチプレス', `Lv.${lv.workout.big3['ex-bench'].level}`, `${lv.workout.big3['ex-bench'].maxWeight} kg`, lv.workout.big3['ex-bench'].statTier.label],
+        ['スクワット', `Lv.${lv.workout.big3['ex-squat'].level}`, `${lv.workout.big3['ex-squat'].maxWeight} kg`, lv.workout.big3['ex-squat'].statTier.label],
+        ['デッドリフト', `Lv.${lv.workout.big3['ex-deadlift'].level}`, `${lv.workout.big3['ex-deadlift'].maxWeight} kg`, lv.workout.big3['ex-deadlift'].statTier.label],
+        ['BIG3 合計', `Lv.${lv.workout.big3.total.level}`, `${lv.workout.big3.total.maxWeight} kg`, lv.workout.big3.total.statTier.label],
+        ['連続ストリーク', `${streaks.current}日`, `最長 ${streaks.best}日`, streaks.restUsedInCurrent > 0 ? `休養保護 ${streaks.restUsedInCurrent}日含む` : '通常継続'],
+        ['今週の進捗', `${weekly.doneDays} / ${weekly.goal}日`, `${weekly.pct}%`, weekly.restDays > 0 ? `今週の戦略的オフ ${weekly.restDays}日` : '']
+      ];
+    }
+
+    function saveGasConfig() {
+      const url = (document.getElementById('setting-gas-url')?.value || '').trim();
+      const token = (document.getElementById('setting-gas-token')?.value || '').trim();
+      if (url && !/^https:\/\/script\.google\.com\//.test(url)) {
+        return showToast('GAS WebアプリURLは https://script.google.com/ で始まるURLを入力してください', 'error', 4500);
+      }
+      state.gasConfig = {
+        ...(state.gasConfig || {}),
+        webAppUrl: url,
+        secretToken: token,
+        autoSync: url ? Boolean(state.gasConfig?.autoSync) : false
+      };
+      saveState(true);
+      renderSettingsTab();
+      showToast(url ? '☁️ GAS連携設定を保存しました（「今すぐ同期」でテストできます）' : 'GAS連携URLを解除しました', 'success');
+    }
+
+    function toggleGasAutoSync() {
+      const inputUrl = (document.getElementById('setting-gas-url')?.value || '').trim();
+      const activeUrl = inputUrl || (state.gasConfig?.webAppUrl || '').trim();
+      if (!activeUrl) {
+        return showToast('先にGAS WebアプリURLを入力して保存してください', 'error');
+      }
+      if (inputUrl && !/^https:\/\/script\.google\.com\//.test(inputUrl)) {
+        return showToast('有効なGAS WebアプリURLを入力してください', 'error');
+      }
+      state.gasConfig = {
+        ...(state.gasConfig || {}),
+        webAppUrl: activeUrl,
+        secretToken: (document.getElementById('setting-gas-token')?.value || state.gasConfig?.secretToken || '').trim(),
+        autoSync: !state.gasConfig?.autoSync
+      };
+      saveState(true);
+      renderSettingsTab();
+      showToast(state.gasConfig.autoSync ? '☁️ 記録時のスプレッドシート自動同期をONにしました' : '自動同期をOFFにしました（手動同期は利用できます）', 'info');
+    }
+
+    function scheduleGasAutoSync() {
+      if (!state.gasConfig?.autoSync || !(state.gasConfig?.webAppUrl || '').trim()) return;
+      if (gasSyncTimer) clearTimeout(gasSyncTimer);
+      gasSyncTimer = setTimeout(() => {
+        gasSyncTimer = null;
+        syncPushToGas(true);
+      }, 2500);
+    }
+
+    async function syncPushToGas(silent = false) {
+      const inputUrl = (document.getElementById('setting-gas-url')?.value || '').trim();
+      const inputToken = (document.getElementById('setting-gas-token')?.value || '').trim();
+      const url = (silent ? state.gasConfig?.webAppUrl : (inputUrl || state.gasConfig?.webAppUrl || '')).trim();
+      const token = (silent ? state.gasConfig?.secretToken : (inputToken || state.gasConfig?.secretToken || '')).trim();
+
+      if (!url) {
+        if (!silent) showToast('GAS WebアプリURLを入力してください', 'error');
+        return false;
+      }
+      if (!/^https:\/\//.test(url)) {
+        if (!silent) showToast('有効なHTTPS URLを入力してください', 'error');
+        return false;
+      }
+      if (gasSyncInFlight) return false;
+      gasSyncInFlight = true;
+
+      if (!silent) {
+        state.gasConfig = { ...(state.gasConfig || {}), webAppUrl: url, secretToken: token };
+      }
+
+      const btn = document.getElementById('btn-gas-push');
+      if (btn && !silent) { btn.disabled = true; btn.textContent = '⏳ 同期中...'; }
+
+      try {
+        const payload = {
+          action: 'push',
+          token,
+          exportedAt: new Date().toISOString(),
+          appVersion: state.version || 1,
+          state: buildSafeExportState(),
+          sheets: {
+            levels: buildLevelSummaryRows(),
+            daily: buildDailySummaryRows(),
+            workout: buildWorkoutDetailRows(),
+            reading: buildReadingLogRows(),
+            media: buildMediaLogRows()
+          }
+        };
+
+        // CORSプリフライト回避のため text/plain で送信（GAS側で e.postData.contents を JSON.parse）
+        const res = await fetchWithTimeout(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        }, 18000);
+
+        const rawText = await res.text();
+        let data = null;
+        try { data = JSON.parse(rawText); } catch (e) {}
+
+        if (!res.ok || (data && data.ok === false)) {
+          throw new Error(data?.error || `HTTP ${res.status}`);
+        }
+
+        state.gasConfig = {
+          ...(state.gasConfig || {}),
+          webAppUrl: url,
+          secretToken: token,
+          lastSyncAt: new Date().toISOString(),
+          lastSyncStatus: 'ok'
+        };
+        saveState(true);
+        renderSettingsTab();
+        if (!silent) showToast('☁️ Googleスプレッドシートへ同期しました！', 'success', 4000);
+        return true;
+      } catch (err) {
+        state.gasConfig = {
+          ...(state.gasConfig || {}),
+          lastSyncStatus: `エラー: ${err.message || '通信失敗'}`
+        };
+        saveState(true);
+        renderSettingsTab();
+        if (!silent) showToast(`スプレッドシート同期に失敗: ${err.message}`, 'error', 5000);
+        else showToast('☁️ 自動同期に失敗しました（設定タブでURL/トークンを確認）', 'error', 4000);
+        return false;
+      } finally {
+        gasSyncInFlight = false;
+        if (btn && !silent) { btn.disabled = false; btn.textContent = '📤 今すぐ同期 (Push)'; }
+      }
+    }
+
+    async function syncPullFromGas() {
+      const inputUrl = (document.getElementById('setting-gas-url')?.value || '').trim();
+      const inputToken = (document.getElementById('setting-gas-token')?.value || '').trim();
+      const url = (inputUrl || state.gasConfig?.webAppUrl || '').trim();
+      const token = (inputToken || state.gasConfig?.secretToken || '').trim();
+
+      if (!url || !/^https:\/\//.test(url)) {
+        return showToast('有効なGAS WebアプリURLを入力してください', 'error');
+      }
+
+      const btn = document.getElementById('btn-gas-pull');
+      if (btn) { btn.disabled = true; btn.textContent = '⏳ 取得中...'; }
+
+      try {
+        const sep = url.includes('?') ? '&' : '?';
+        const pullUrl = `${url}${sep}action=pull${token ? '&token=' + encodeURIComponent(token) : ''}`;
+        const res = await fetchWithTimeout(pullUrl, { method: 'GET' }, 18000);
+        const data = await res.json();
+        if (!res.ok || !data || data.ok === false || !data.state) {
+          throw new Error(data?.error || 'スプレッドシートに同期データが見つかりません');
+        }
+        const parsed = data.state;
+        if (!Array.isArray(parsed.workouts) || !Array.isArray(parsed.books)) {
+          throw new Error('同期データの形式が不正です');
+        }
+
+        const remoteRestDays = Array.isArray(parsed.restDays)
+          ? parsed.restDays
+          : (parsed.restDays && typeof parsed.restDays === 'object' ? Object.keys(parsed.restDays).filter(k => parsed.restDays[k]) : []);
+        const updatedLabel = data.updatedAt ? `（更新: ${formatSyncTimestamp(data.updatedAt)}）` : '';
+        openConfirmModal(
+          '☁️ スプレッドシートから復元',
+          `クラウドのデータ${updatedLabel}（筋トレ ${parsed.workouts.length}件・書籍 ${parsed.books.length}冊・映像 ${(parsed.mediaItems || []).length}本・休養日 ${remoteRestDays.length}日）でローカルを上書きしますか？（APIキーとGAS接続設定は維持されます）`,
+          () => {
+            const keepKey = state.aiConfig?.geminiApiKey || '';
+            const keepGas = {
+              webAppUrl: url,
+              secretToken: token,
+              autoSync: Boolean(state.gasConfig?.autoSync),
+              lastSyncAt: new Date().toISOString(),
+              lastSyncStatus: 'ok'
+            };
+            storageWriteProtected = false;
+            state = {
+              ...parsed,
+              version: parsed.version ?? 1,
+              theme: parsed.theme === 'light' ? 'light' : 'dark',
+              timerSound: parsed.timerSound !== false,
+              customExercises: Array.isArray(parsed.customExercises) ? parsed.customExercises : [],
+              workouts: parsed.workouts,
+              books: parsed.books,
+              readingLogs: Array.isArray(parsed.readingLogs) ? parsed.readingLogs : [],
+              dayMemos: parsed.dayMemos && typeof parsed.dayMemos === 'object' ? parsed.dayMemos : {},
+              mediaItems: Array.isArray(parsed.mediaItems) ? parsed.mediaItems : [],
+              mediaLogs: Array.isArray(parsed.mediaLogs) ? parsed.mediaLogs : [],
+              restDays: remoteRestDays,
+              weeklyGoalDays: Number(parsed.weeklyGoalDays) >= 1 && Number(parsed.weeklyGoalDays) <= 7 ? Number(parsed.weeklyGoalDays) : 5,
+              bodyWeightKg: Number(parsed.bodyWeightKg) >= 35 && Number(parsed.bodyWeightKg) <= 180 ? Number(parsed.bodyWeightKg) : 70,
+              aiConfig: { geminiApiKey: keepKey, geminiModel: parsed.aiConfig?.geminiModel || 'gemini-2.5-flash' },
+              gasConfig: keepGas
+            };
+            cachedAiEvalReport = null;
+            saveState(true);
+            renderAll();
+            showToast('☁️ スプレッドシートからデータを復元しました！', 'success', 4000);
+          }
+        );
+      } catch (err) {
+        showToast(`復元エラー: ${err.message}`, 'error', 5000);
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = '📥 復元 (Pull)'; }
+      }
+    }
+
+    function getGasTemplateCode() {
+      const tokenVal = (state.gasConfig?.secretToken || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+      return `// 筋トレ＆読書・映像ログ｜Googleスプレッドシート自動同期 GASスクリプト
+// 手順: 1) スプレッドシートの「拡張機能 → Apps Script」に貼り付け保存
+//       2)「デプロイ → 新しいデプロイ → ウェブアプリ（アクセス権: 全員）」で発行されたURLをアプリへ登録
+const SECRET_TOKEN = '${tokenVal}'; // 空文字なら認証なし（合言葉を設定する場合はアプリ側と同じ文字を入力）
+const CHUNK_SIZE = 40000;
+
+function jsonResponse(obj) {
+  return ContentService
+    .createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function verifyToken(token) {
+  if (!SECRET_TOKEN) return true;
+  return String(token || '') === SECRET_TOKEN;
+}
+
+function getOrCreateSheet(ss, name) {
+  return ss.getSheetByName(name) || ss.insertSheet(name);
+}
+
+function writeTableSheet(ss, name, rows) {
+  if (!Array.isArray(rows) || rows.length === 0) return;
+  const sheet = getOrCreateSheet(ss, name);
+  sheet.clearContents();
+  const cols = rows[0].length;
+  sheet.getRange(1, 1, rows.length, cols).setValues(rows);
+  sheet.setFrozenRows(1);
+  sheet.getRange(1, 1, 1, cols).setFontWeight('bold');
+}
+
+function doPost(e) {
+  try {
+    const body = JSON.parse(e.postData && e.postData.contents ? e.postData.contents : '{}');
+    if (!verifyToken(body.token)) {
+      return jsonResponse({ ok: false, error: 'トークンが一致しません' });
+    }
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    const updatedAt = new Date().toISOString();
+
+    // 1. 完全復元用 RAW_STATE シート（5万文字セル上限回避のため4万文字ずつ分割保存）
+    if (body.state) {
+      const rawJson = JSON.stringify(body.state);
+      const chunks = [];
+      for (let i = 0; i < rawJson.length; i += CHUNK_SIZE) {
+        chunks.push([rawJson.slice(i, i + CHUNK_SIZE)]);
+      }
+      const rawSheet = getOrCreateSheet(ss, 'RAW_STATE');
+      rawSheet.clearContents();
+      rawSheet.getRange(1, 1).setValue(JSON.stringify({ updatedAt: updatedAt, chunks: chunks.length, appVersion: body.appVersion || 1 }));
+      if (chunks.length > 0) {
+        rawSheet.getRange(2, 1, chunks.length, 1).setValues(chunks);
+      }
+    }
+
+    // 2. 人間・Geminiが直接読める整形シートを更新
+    const sheets = body.sheets || {};
+    writeTableSheet(ss, 'レベルサマリー', sheets.levels);
+    writeTableSheet(ss, '日別サマリー', sheets.daily);
+    writeTableSheet(ss, '筋トレログ', sheets.workout);
+    writeTableSheet(ss, '読書ログ', sheets.reading);
+    writeTableSheet(ss, '映像ログ', sheets.media);
+
+    return jsonResponse({ ok: true, updatedAt: updatedAt });
+  } catch (err) {
+    return jsonResponse({ ok: false, error: String(err && err.message ? err.message : err) });
+  }
+}
+
+function doGet(e) {
+  try {
+    const params = (e && e.parameter) || {};
+    if (!verifyToken(params.token)) {
+      return jsonResponse({ ok: false, error: 'トークンが一致しません' });
+    }
+    if (params.action === 'pull') {
+      const ss = SpreadsheetApp.getActiveSpreadsheet();
+      const rawSheet = ss.getSheetByName('RAW_STATE');
+      if (!rawSheet) return jsonResponse({ ok: false, error: 'RAW_STATEシートがまだありません' });
+      const metaRaw = rawSheet.getRange(1, 1).getValue();
+      if (!metaRaw) return jsonResponse({ ok: false, error: '保存データが空です' });
+      const meta = JSON.parse(metaRaw);
+      const count = Number(meta.chunks) || 0;
+      const values = count > 0 ? rawSheet.getRange(2, 1, count, 1).getValues() : [];
+      const joined = values.map(function(r) { return r[0] || ''; }).join('');
+      return jsonResponse({ ok: true, updatedAt: meta.updatedAt || '', state: JSON.parse(joined) });
+    }
+    return jsonResponse({ ok: true, status: 'ready' });
+  } catch (err) {
+    return jsonResponse({ ok: false, error: String(err && err.message ? err.message : err) });
+  }
+}`;
+    }
+
+    function openGasCodeModal() {
+      const pre = document.getElementById('gas-code-preview');
+      if (pre) pre.textContent = getGasTemplateCode();
+      openModal('gas-code-modal');
+    }
+
+    async function copyGasScript() {
+      const code = getGasTemplateCode();
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(code);
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = code;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        }
+        showToast('📋 GASコードをクリップボードにコピーしました！', 'success');
+      } catch (e) {
+        showToast('コピーに失敗しました。コード欄を手動で選択コピーしてください', 'error');
+      }
     }
 
     function toggleApiKeyVisibility() {
@@ -7000,10 +7967,10 @@ JSON配列のみを出力してください。`;
 
     function exportJSON() {
       const today = getTodayStr();
-      // 安全のためGemini APIキーはバックアップから除外
-      const safeClone = { ...state, aiConfig: { geminiApiKey: '', geminiModel: state.aiConfig?.geminiModel || 'gemini-2.5-flash' } };
+      // 安全のためGemini APIキー・GAS合言葉トークンはバックアップから除外
+      const safeClone = buildSafeExportState();
       triggerDownload(`habit-media-backup-${today}.json`, JSON.stringify(safeClone, null, 2), 'application/json;charset=utf-8');
-      showToast('JSONバックアップを書き出しました（APIキー除外済）', 'success');
+      showToast('JSONバックアップを書き出しました（APIキー・トークン除外済）', 'success');
     }
 
     function importJSON(event) {
@@ -7017,9 +7984,10 @@ JSON配列のみを出力してください。`;
           if (!parsed || !Array.isArray(parsed.workouts) || !Array.isArray(parsed.books)) throw new Error('形式不正');
           openConfirmModal(
             'JSONデータの読み込み',
-            `選択ファイル（筋トレ ${parsed.workouts.length}件・書籍 ${parsed.books.length}冊・映像 ${(parsed.mediaItems || []).length}本）で上書きしますか？（現在のAPIキーは維持されます）`,
+            `選択ファイル（筋トレ ${parsed.workouts.length}件・書籍 ${parsed.books.length}冊・映像 ${(parsed.mediaItems || []).length}本）で上書きしますか？（現在のAPIキーとGAS接続設定は維持されます）`,
             () => {
               const keepKey = state.aiConfig?.geminiApiKey || '';
+              const keepGas = { ...(state.gasConfig || { webAppUrl: '', secretToken: '', autoSync: false, lastSyncAt: '', lastSyncStatus: '' }) };
               storageWriteProtected = false;
               state = {
                 ...parsed,
@@ -7033,7 +8001,13 @@ JSON配列のみを出力してください。`;
                 dayMemos: parsed.dayMemos && typeof parsed.dayMemos === 'object' ? parsed.dayMemos : {},
                 mediaItems: Array.isArray(parsed.mediaItems) ? parsed.mediaItems : [],
                 mediaLogs: Array.isArray(parsed.mediaLogs) ? parsed.mediaLogs : [],
-                aiConfig: { geminiApiKey: keepKey, geminiModel: parsed.aiConfig?.geminiModel || 'gemini-2.5-flash' }
+                restDays: Array.isArray(parsed.restDays)
+                  ? parsed.restDays
+                  : (parsed.restDays && typeof parsed.restDays === 'object' ? Object.keys(parsed.restDays).filter(k => parsed.restDays[k]) : []),
+                weeklyGoalDays: Number(parsed.weeklyGoalDays) >= 1 && Number(parsed.weeklyGoalDays) <= 7 ? Number(parsed.weeklyGoalDays) : (state.weeklyGoalDays || 5),
+                bodyWeightKg: Number(parsed.bodyWeightKg) >= 35 && Number(parsed.bodyWeightKg) <= 180 ? Number(parsed.bodyWeightKg) : (state.bodyWeightKg || 70),
+                aiConfig: { geminiApiKey: keepKey, geminiModel: parsed.aiConfig?.geminiModel || 'gemini-2.5-flash' },
+                gasConfig: keepGas
               };
               cachedAiEvalReport = null;
               saveState(); renderAll();
@@ -7051,65 +8025,23 @@ JSON配列のみを出力してください。`;
 
     function exportCSV(kind) {
       const today = getTodayStr(), BOM = '\uFEFF';
-      let lines = [], filename = '';
+      let rows = [], filename = '';
 
       if (kind === 'daily') {
         filename = `daily-summary-${today}.csv`;
-        lines.push(['日付', '曜日', '筋トレ部位', '筋トレ要約', '総ボリューム(kg)', 'PR更新', '読書タイトル', '当日ページ数', '読書時間(分)', 'アニメ・ドラマ', '当日話数', '視聴時間(分)', 'ひとことメモ'].map(csvEscape).join(','));
-        const { prBySessionId } = computeWorkoutAnalytics();
-        const dates = Array.from(new Set([
-          ...state.workouts.map(w => w.date),
-          ...state.readingLogs.map(r => r.date),
-          ...state.mediaLogs.map(m => m.date),
-          ...Object.keys(state.dayMemos)
-        ])).sort((a, b) => b.localeCompare(a));
-
-        dates.forEach(d => {
-          const ws = state.workouts.filter(w => w.date === d);
-          const rs = state.readingLogs.filter(r => r.date === d);
-          const ms = state.mediaLogs.filter(m => m.date === d);
-          lines.push([
-            d, DOW_LABELS[getDowIndex(d)],
-            [...new Set(ws.map(w => getExerciseById(w.exerciseId).part))].join(' / '),
-            ws.map(w => `${getExerciseById(w.exerciseId).name}(${w.sets.length}set)`).join(' / '),
-            Math.round(ws.reduce((a, w) => a + (prBySessionId[w.id]?.volume || 0), 0)) || '',
-            ws.some(w => prBySessionId[w.id]?.isPR) ? 'PR更新' : '',
-            [...new Set(rs.map(r => getBookById(r.bookId)?.title || '不明'))].join(' / '),
-            rs.reduce((a, r) => a + (Number(r.pages) || 0), 0) || '',
-            rs.reduce((a, r) => a + (Number(r.minutes) || 0), 0) || '',
-            [...new Set(ms.map(m => getMediaById(m.mediaId)?.title || '不明'))].join(' / '),
-            ms.reduce((a, m) => a + (Number(m.episodesWatched) || 0), 0) || '',
-            ms.reduce((a, m) => a + (Number(m.minutes) || 0), 0) || '',
-            state.dayMemos[d] || ''
-          ].map(csvEscape).join(','));
-        });
+        rows = buildDailySummaryRows();
       } else if (kind === 'workout') {
         filename = `workout-detail-${today}.csv`;
-        lines.push(['日付', '曜日', '部位', '種目', 'セット番号', '重量(kg)', '回数(reps)', 'ボリューム(kg)', '推定1RM(kg)', 'PR更新', 'メモ'].map(csvEscape).join(','));
-        const { prBySessionId } = computeWorkoutAnalytics();
-        [...state.workouts].sort((a, b) => b.date.localeCompare(a.date)).forEach(w => {
-          const ex = getExerciseById(w.exerciseId);
-          const isPR = prBySessionId[w.id]?.isPR ? 'PR' : '';
-          w.sets.forEach((s, i) => {
-            lines.push([w.date, DOW_LABELS[getDowIndex(w.date)], ex.part, ex.name, i + 1, s.weight, s.reps, Math.round(s.weight * s.reps * 10) / 10, calcEpley1RM(s.weight, s.reps), isPR, s.memo || ''].map(csvEscape).join(','));
-          });
-        });
+        rows = buildWorkoutDetailRows();
       } else if (kind === 'reading') {
         filename = `reading-logs-${today}.csv`;
-        lines.push(['日付', '曜日', 'タイトル', '著者', 'ジャンル', '当日ページ数', '到達ページ数', '読書時間(分)', 'メモ'].map(csvEscape).join(','));
-        [...state.readingLogs].sort((a, b) => b.date.localeCompare(a.date)).forEach(r => {
-          const b = getBookById(r.bookId);
-          lines.push([r.date, DOW_LABELS[getDowIndex(r.date)], b ? b.title : '不明', b ? b.author : '', b ? b.genre : '', r.pages, r.reachedPage || '', r.minutes || 0, r.note || ''].map(csvEscape).join(','));
-        });
+        rows = buildReadingLogRows();
       } else if (kind === 'media') {
         filename = `media-logs-${today}.csv`;
-        lines.push(['日付', '曜日', '種別', '作品名', 'ジャンル', 'サービス', '当日話数', '到達話数', '視聴時間(分)', '感想メモ'].map(csvEscape).join(','));
-        [...state.mediaLogs].sort((a, b) => b.date.localeCompare(a.date)).forEach(m => {
-          const item = getMediaById(m.mediaId);
-          lines.push([m.date, DOW_LABELS[getDowIndex(m.date)], item ? (item.mediaType === 'drama' ? 'ドラマ' : 'アニメ') : '', item ? item.title : '不明', item ? item.genre : '', item ? item.platform : '', m.episodesWatched, m.reachedEpisode || '', m.minutes || 0, m.note || ''].map(csvEscape).join(','));
-        });
+        rows = buildMediaLogRows();
       }
 
+      const lines = rows.map(row => row.map(csvEscape).join(','));
       triggerDownload(filename, BOM + lines.join('\r\n'), 'text/csv;charset=utf-8');
       showToast(`CSV（${filename}）を出力しました`, 'success');
     }
@@ -7125,11 +8057,19 @@ JSON配列のみを出力してください。`;
     }
 
     function confirmResetSample() {
-      openConfirmModal('サンプルデータに戻す', '現在の記録を初期サンプルデータに戻しますか？（APIキーは維持されます）', () => {
-        const keepTheme = state.theme, keepAi = { ...state.aiConfig };
+      openConfirmModal('サンプルデータに戻す', '現在の記録を初期サンプルデータに戻しますか？（APIキー・GAS設定・体重基準は維持されます）', () => {
+        const keepTheme = state.theme;
+        const keepAi = { ...state.aiConfig };
+        const keepGas = { ...(state.gasConfig || {}) };
+        const keepBw = getBodyWeightKg();
+        const keepWg = state.weeklyGoalDays || 5;
         storageWriteProtected = false;
         state = createSampleState();
-        state.theme = keepTheme; state.aiConfig = keepAi;
+        state.theme = keepTheme;
+        state.aiConfig = keepAi;
+        state.gasConfig = keepGas;
+        state.bodyWeightKg = keepBw;
+        state.weeklyGoalDays = keepWg;
         cachedAiEvalReport = null;
         saveState(); ui.selectedMonth = getMonthKey(getTodayStr()); renderAll();
         showToast('初期サンプルデータに戻しました', 'info');
@@ -7137,10 +8077,10 @@ JSON配列のみを出力してください。`;
     }
 
     function confirmClearAll() {
-      openConfirmModal('全データの消去', '筋トレ・本棚・読書・アニメ・ドラマ・メモをすべて空にしますか？', () => {
+      openConfirmModal('全データの消去', '筋トレ・本棚・読書・アニメ・ドラマ・休養日・メモをすべて空にしますか？', () => {
         storageWriteProtected = false;
         state.workouts = []; state.books = []; state.readingLogs = [];
-        state.mediaItems = []; state.mediaLogs = []; state.dayMemos = {}; state.customExercises = [];
+        state.mediaItems = []; state.mediaLogs = []; state.dayMemos = {}; state.restDays = []; state.customExercises = [];
         cachedAiEvalReport = null;
         saveState(); renderAll();
         showToast('すべてのデータを消去しました', 'info');
